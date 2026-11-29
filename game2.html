@@ -1,0 +1,2046 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QARJY QUEST — Охотники за пирамидами</title>
+  <style>
+    :root {
+      --bg-dark: #0b1120;
+      --bg-panel: #131c31;
+      --bg-card: #1b2640;
+      --bg-hover: #243354;
+      --border: #2e4066;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --gold: #f59e0b;
+      --gold-glow: rgba(245, 158, 11, 0.25);
+      --cyan: #38bdf8;
+      --cyan-glow: rgba(56, 189, 248, 0.2);
+      --green: #10b981;
+      --green-bg: rgba(16, 185, 129, 0.14);
+      --red: #ef4444;
+      --red-bg: rgba(239, 68, 68, 0.14);
+      --yellow-bg: rgba(245, 158, 11, 0.14);
+      --radius: 16px;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background:
+        radial-gradient(circle at 15% 10%, rgba(56, 189, 248, 0.12), transparent 35%),
+        radial-gradient(circle at 85% 90%, rgba(245, 158, 11, 0.1), transparent 40%),
+        var(--bg-dark);
+      color: var(--text-main);
+      min-height: 100vh;
+      line-height: 1.55;
+      padding-bottom: 40px;
+    }
+
+    /* ===== TOP HUD ===== */
+    .hud {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(11, 17, 32, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+    }
+
+    .hud-inner {
+      max-width: 920px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      font-size: 1.05rem;
+    }
+
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--gold), #d97706);
+      color: #0b1120;
+      display: grid;
+      place-items: center;
+      font-size: 1.2rem;
+      box-shadow: 0 0 16px var(--gold-glow);
+    }
+
+    .brand span small {
+      display: block;
+      font-size: 0.68rem;
+      color: var(--cyan);
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .hud-stats {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .stat-pill {
+      position: relative;
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 6px 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.88rem;
+      transition: transform 0.25s, border-color 0.25s;
+    }
+
+    .stat-pill.flash-green {
+      border-color: var(--green);
+      box-shadow: 0 0 16px rgba(16, 185, 129, 0.45);
+      transform: scale(1.06);
+    }
+
+    .stat-pill.flash-red {
+      border-color: var(--red);
+      box-shadow: 0 0 16px rgba(239, 68, 68, 0.45);
+      transform: scale(1.06);
+    }
+
+    .stat-label {
+      color: var(--text-muted);
+      font-size: 0.72rem;
+      display: block;
+      line-height: 1.1;
+    }
+
+    .stat-value {
+      font-weight: 800;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.96rem;
+    }
+
+    .stat-money { color: var(--gold); }
+    .stat-points { color: var(--cyan); }
+    .stat-rank { color: var(--text-main); font-family: inherit; font-size: 0.84rem; }
+
+    .hud-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      border-radius: 10px;
+      padding: 8px 12px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s;
+    }
+
+    .icon-btn:hover {
+      background: var(--bg-hover);
+      border-color: var(--cyan);
+    }
+
+    /* ===== MAIN LAYOUT ===== */
+    .container {
+      max-width: 860px;
+      margin: 26px auto 0;
+      padding: 0 16px;
+    }
+
+    .screen {
+      display: none;
+      animation: fadeUp 0.35s ease;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ===== CARDS & PANELS ===== */
+    .panel {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    /* ===== START SCREEN ===== */
+    .hero {
+      text-align: center;
+      padding: 36px 24px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--cyan-glow);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      color: var(--cyan);
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.9rem, 5vw, 2.8rem);
+      line-height: 1.15;
+      margin-bottom: 12px;
+      background: linear-gradient(135deg, #ffffff 30%, var(--gold) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p.subtitle {
+      color: var(--text-muted);
+      font-size: 1.04rem;
+      max-width: 600px;
+      margin: 0 auto 28px;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+      margin-bottom: 30px;
+      text-align: left;
+    }
+
+    .feature-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .feature-box .f-icon {
+      font-size: 1.5rem;
+      margin-bottom: 8px;
+    }
+
+    .feature-box h3 {
+      font-size: 0.96rem;
+      margin-bottom: 4px;
+      color: var(--text-main);
+    }
+
+    .feature-box p {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    /* ===== BUTTONS ===== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: none;
+      border-radius: 12px;
+      padding: 14px 28px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--gold), #ea580c);
+      color: #0b1120;
+      box-shadow: 0 8px 24px rgba(245, 158, 11, 0.35);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(245, 158, 11, 0.48);
+    }
+
+    .btn-cyan {
+      background: linear-gradient(135deg, var(--cyan), #0284c7);
+      color: #0b1120;
+    }
+
+    .btn-cyan:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.08);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-main);
+    }
+
+    .btn-outline:hover {
+      background: var(--bg-hover);
+      border-color: var(--cyan);
+    }
+
+    /* ===== PROGRESS BAR ===== */
+    .progress-wrap {
+      margin-bottom: 18px;
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .progress-bar {
+      height: 8px;
+      background: var(--bg-card);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--cyan), var(--gold));
+      border-radius: 999px;
+      transition: width 0.45s ease;
+    }
+
+    /* ===== CASE HEADER ===== */
+    .case-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .case-tag {
+      display: inline-block;
+      font-family: ui-monospace, monospace;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: var(--yellow-bg);
+      color: var(--gold);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      margin-bottom: 6px;
+    }
+
+    .case-title {
+      font-size: 1.38rem;
+      font-weight: 800;
+    }
+
+    .case-type {
+      font-size: 0.8rem;
+      color: var(--cyan);
+      background: var(--cyan-glow);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    /* ===== EVIDENCE CARD STYLES ===== */
+    .evidence-box {
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 22px;
+      position: relative;
+    }
+
+    /* Messenger style */
+    .evidence-chat {
+      background: #0f1b2e;
+      border: 1px solid #263c5e;
+    }
+
+    .chat-top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1.05rem;
+      flex-shrink: 0;
+    }
+
+    .chat-sender strong { display: block; font-size: 0.96rem; }
+    .chat-sender span { font-size: 0.78rem; color: var(--green); }
+
+    .chat-bubble {
+      background: #1d2f4d;
+      border-radius: 4px 16px 16px 16px;
+      padding: 15px 18px;
+      font-size: 0.95rem;
+      border-left: 3px solid var(--cyan);
+    }
+
+    .chat-bubble ul {
+      margin: 10px 0 10px 18px;
+    }
+
+    .chat-bubble li { margin-bottom: 4px; }
+
+    .chat-time {
+      text-align: right;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-top: 8px;
+    }
+
+    /* Social ad style */
+    .evidence-social {
+      background: linear-gradient(145deg, #1f1635, #141c33);
+      border: 1px solid #4c2a7a;
+    }
+
+    .social-badge {
+      display: inline-block;
+      background: linear-gradient(90deg, #ec4899, #f59e0b);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+    }
+
+    /* Document / Flyer style */
+    .evidence-doc {
+      background: #172033;
+      border: 1px solid #3b4f78;
+      border-top: 4px solid var(--gold);
+    }
+
+    /* Official Bank style */
+    .evidence-bank {
+      background: linear-gradient(145deg, #10242c, #131c31);
+      border: 1px solid #1f545c;
+      border-top: 4px solid var(--green);
+    }
+
+    .highlight-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .highlight-item {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.86rem;
+    }
+
+    .highlight-item strong {
+      display: block;
+      color: var(--gold);
+      font-size: 0.98rem;
+    }
+
+    /* ===== DETECTIVE INVESTIGATION TOOLS ===== */
+    .section-title {
+      font-size: 0.88rem;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--cyan);
+      font-weight: 800;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .section-hint {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      text-transform: none;
+      letter-spacing: 0;
+      font-weight: 500;
+    }
+
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .tool-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      border-radius: 12px;
+      padding: 12px 14px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+
+    .tool-btn:hover:not(:disabled) {
+      border-color: var(--cyan);
+      background: var(--bg-hover);
+      transform: translateY(-1px);
+    }
+
+    .tool-btn.used {
+      border-color: rgba(16, 185, 129, 0.45);
+      background: rgba(16, 185, 129, 0.08);
+      color: var(--text-muted);
+      cursor: default;
+    }
+
+    .tool-btn .t-icon {
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+
+    .clues-log {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .clue-item {
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.88rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      animation: fadeUp 0.25s ease;
+    }
+
+    .clue-danger {
+      background: var(--red-bg);
+      border: 1px solid rgba(239, 68, 68, 0.4);
+    }
+
+    .clue-safe {
+      background: var(--green-bg);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+    }
+
+    .clue-warn {
+      background: var(--yellow-bg);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+    }
+
+    .clue-badge {
+      font-weight: 800;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      padding: 2px 7px;
+      border-radius: 6px;
+      white-space: nowrap;
+      margin-top: 2px;
+    }
+
+    .clue-danger .clue-badge { background: var(--red); color: #fff; }
+    .clue-safe .clue-badge { background: var(--green); color: #052e16; }
+    .clue-warn .clue-badge { background: var(--gold); color: #0b1120; }
+
+    /* ===== CHOICES ===== */
+    .choices-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .choice-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      border-radius: 13px;
+      padding: 15px 18px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 0.95rem;
+      transition: all 0.2s;
+    }
+
+    .choice-btn:hover:not(:disabled) {
+      border-color: var(--gold);
+      background: var(--bg-hover);
+      transform: translateX(4px);
+    }
+
+    .choice-btn:disabled {
+      cursor: default;
+      opacity: 0.65;
+    }
+
+    .choice-btn.selected-good {
+      opacity: 1;
+      border-color: var(--green);
+      background: var(--green-bg);
+    }
+
+    .choice-btn.selected-bad {
+      opacity: 1;
+      border-color: var(--red);
+      background: var(--red-bg);
+    }
+
+    .choice-btn.selected-neutral {
+      opacity: 1;
+      border-color: var(--gold);
+      background: var(--yellow-bg);
+    }
+
+    .choice-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 0.85rem;
+      flex-shrink: 0;
+      color: var(--gold);
+    }
+
+    /* ===== FEEDBACK PANEL ===== */
+    .feedback-box {
+      display: none;
+      margin-top: 22px;
+      border-radius: 14px;
+      padding: 20px;
+      animation: fadeUp 0.3s ease;
+    }
+
+    .feedback-box.show { display: block; }
+
+    .feedback-good {
+      background: var(--green-bg);
+      border: 1px solid var(--green);
+    }
+
+    .feedback-bad {
+      background: var(--red-bg);
+      border: 1px solid var(--red);
+    }
+
+    .feedback-neutral {
+      background: var(--yellow-bg);
+      border: 1px solid var(--gold);
+    }
+
+    .feedback-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .verdict-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .deltas {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .delta-chip {
+      font-family: ui-monospace, monospace;
+      font-weight: 800;
+      font-size: 0.86rem;
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+
+    .delta-pos { background: rgba(16, 185, 129, 0.25); color: #6ee7b7; }
+    .delta-neg { background: rgba(239, 68, 68, 0.25); color: #fca5a5; }
+    .delta-pts { background: rgba(56, 189, 248, 0.25); color: #7dd3fc; }
+
+    .feedback-text {
+      font-size: 0.94rem;
+      margin-bottom: 14px;
+      color: #e2e8f0;
+    }
+
+    .lesson-tip {
+      background: rgba(11, 17, 32, 0.55);
+      border-left: 3px solid var(--cyan);
+      padding: 10px 14px;
+      border-radius: 0 10px 10px 0;
+      font-size: 0.86rem;
+      color: #cbd5e1;
+      margin-bottom: 16px;
+    }
+
+    /* ===== QUIZ SCREEN ===== */
+    .quiz-question {
+      font-size: 1.18rem;
+      font-weight: 700;
+      margin-bottom: 18px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 18px;
+      border-radius: 14px;
+    }
+
+    /* ===== END SCREEN ===== */
+    .dossier-card {
+      text-align: center;
+    }
+
+    .rank-medal {
+      width: 90px;
+      height: 90px;
+      margin: 0 auto 16px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold), #ea580c);
+      display: grid;
+      place-items: center;
+      font-size: 2.8rem;
+      box-shadow: 0 0 32px var(--gold-glow);
+    }
+
+    .rank-medal.bankrupt {
+      background: linear-gradient(135deg, var(--red), #991b1b);
+      box-shadow: 0 0 32px rgba(239, 68, 68, 0.35);
+    }
+
+    .end-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin: 24px 0;
+    }
+
+    .end-stat {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .end-stat span {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .end-stat strong {
+      font-size: 1.28rem;
+      font-family: ui-monospace, monospace;
+    }
+
+    .summary-rules {
+      text-align: left;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin-bottom: 24px;
+    }
+
+    .summary-rules h3 {
+      font-size: 0.96rem;
+      color: var(--cyan);
+      margin-bottom: 10px;
+    }
+
+    .summary-rules ul {
+      margin-left: 18px;
+      font-size: 0.88rem;
+      color: #cbd5e1;
+    }
+
+    .summary-rules li { margin-bottom: 6px; }
+
+    /* ===== MODAL (DETECTIVE HANDBOOK) ===== */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 8, 18, 0.78);
+      backdrop-filter: blur(6px);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-overlay.open { display: flex; }
+
+    .modal-box {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      max-width: 620px;
+      width: 100%;
+      max-height: 85vh;
+      overflow-y: auto;
+      padding: 24px;
+      box-shadow: var(--shadow);
+      animation: fadeUp 0.25s ease;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .close-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 1.1rem;
+    }
+
+    .flag-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .flag-card {
+      background: var(--bg-card);
+      border-left: 3px solid var(--red);
+      border-radius: 0 10px 10px 0;
+      padding: 10px 14px;
+      font-size: 0.88rem;
+    }
+
+    .flag-card strong { color: #fca5a5; display: block; margin-bottom: 2px; }
+
+    .official-tip {
+      margin-top: 16px;
+      background: var(--green-bg);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.85rem;
+    }
+
+    /* ===== FLOATING TOAST ===== */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 90;
+      background: var(--bg-card);
+      border: 1px solid var(--cyan);
+      color: var(--text-main);
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: all 0.25s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 640px) {
+      .panel { padding: 18px; }
+      .hud-inner { justify-content: center; }
+      .brand { width: 100%; justify-content: center; }
+      .stat-pill { padding: 5px 10px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== TOP HUD ===== -->
+  <header class="hud">
+    <div class="hud-inner">
+      <div class="brand">
+        <div class="brand-icon">🕵️</div>
+        <span>
+          QARJY QUEST
+          <small>Охотники за пирамидами</small>
+        </span>
+      </div>
+
+      <div class="hud-stats">
+        <div class="stat-pill" id="pill-money">
+          <span>💰</span>
+          <div>
+            <span class="stat-label">Баланс</span>
+            <span class="stat-value stat-money" id="hud-money">100 000 ₸</span>
+          </div>
+        </div>
+        <div class="stat-pill" id="pill-points">
+          <span>⭐</span>
+          <div>
+            <span class="stat-label">Очки</span>
+            <span class="stat-value stat-points" id="hud-points">0</span>
+          </div>
+        </div>
+        <div class="stat-pill">
+          <span>🎖️</span>
+          <div>
+            <span class="stat-label">Звание</span>
+            <span class="stat-value stat-rank" id="hud-rank">Стажёр</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hud-actions">
+        <button class="icon-btn" id="btn-guide" title="Памятка детектива">📘 Памятка</button>
+        <button class="icon-btn" id="btn-sound" title="Звуковые эффекты">🔊</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== MAIN CONTAINER ===== -->
+  <main class="container">
+
+    <!-- START SCREEN -->
+    <section id="screen-start" class="screen active">
+      <div class="panel hero">
+        <div class="hero-badge">🔍 Детективный симулятор + викторина</div>
+        <h1>QARJY QUEST:<br>Охотники за пирамидами</h1>
+        <p class="subtitle">
+          На твоём счету <strong>100 000 тенге</strong>. Изучай подозрительные предложения, проверяй улики по базам, разоблачай финансовые пирамиды и отличи настоящие инвестиции от мошенников!
+        </p>
+
+        <div class="features-grid">
+          <div class="feature-box">
+            <div class="f-icon">🗂️</div>
+            <h3>5 реальных дел</h3>
+            <p>Крипто-боты, «раскрутка» в соцсетях, лже-кооперативы, фейк-работа и проверка на бдительность.</p>
+          </div>
+          <div class="feature-box">
+            <div class="f-icon">🔬</div>
+            <h3>Инструменты сыщика</h3>
+            <p>Проверяй лицензии АРРФР, читай мелкий шрифт договоров и получай бонусные очки за улики.</p>
+          </div>
+          <div class="feature-box">
+            <div class="f-icon">🎓</div>
+            <h3>Финальный экзамен</h3>
+            <p>Пройди блиц-викторину в конце и получи звание <strong>Эксперта по финансовой безопасности</strong>.</p>
+          </div>
+        </div>
+
+        <button class="btn btn-primary" id="btn-start">Начать расследование →</button>
+      </div>
+    </section>
+
+    <!-- GAME SCREEN (CASES) -->
+    <section id="screen-game" class="screen">
+      <div class="progress-wrap">
+        <div class="progress-meta">
+          <span id="progress-label">Этап 1 из 6</span>
+          <span id="progress-percent">0%</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="case-header">
+          <div>
+            <span class="case-tag" id="case-tag">ДЕЛО №1</span>
+            <h2 class="case-title" id="case-title">Заголовок дела</h2>
+          </div>
+          <span class="case-type" id="case-type">Категория</span>
+        </div>
+
+        <!-- Evidence Content -->
+        <div id="evidence-container"></div>
+
+        <!-- Detective Tools -->
+        <div class="section-title">
+          <span>🔎 Инструменты детектива</span>
+          <span class="section-hint">Каждая проверка даёт +20 очков и раскрывает улики</span>
+        </div>
+        <div class="tools-grid" id="tools-container"></div>
+        <div class="clues-log" id="clues-container"></div>
+
+        <!-- Decision Choices -->
+        <div class="section-title">
+          <span>⚖️ Прими решение</span>
+          <span class="section-hint">Ошибки стоят виртуальных тенге</span>
+        </div>
+        <div class="choices-list" id="choices-container"></div>
+
+        <!-- Verdict / Feedback -->
+        <div class="feedback-box" id="feedback-box">
+          <div class="feedback-top">
+            <div class="verdict-title" id="verdict-title">Вердикт</div>
+            <div class="deltas" id="verdict-deltas"></div>
+          </div>
+          <p class="feedback-text" id="verdict-text"></p>
+          <div class="lesson-tip" id="verdict-lesson"></div>
+          <button class="btn btn-cyan" id="btn-next">Следующее дело →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- FINAL QUIZ SCREEN -->
+    <section id="screen-quiz" class="screen">
+      <div class="progress-wrap">
+        <div class="progress-meta">
+          <span id="quiz-progress-label">Этап 6 из 6 — Финальный экзамен</span>
+          <span id="quiz-counter">Вопрос 1 из 3</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="quiz-progress-fill" style="width: 85%;"></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="case-header">
+          <div>
+            <span class="case-tag">ФИНАЛЬНАЯ ВИКТОРИНА</span>
+            <h2 class="case-title">Экзамен на эксперта безопасности</h2>
+          </div>
+          <span class="case-type">Блиц-проверка</span>
+        </div>
+
+        <div class="quiz-question" id="quiz-question">Текст вопроса</div>
+        <div class="choices-list" id="quiz-choices"></div>
+
+        <div class="feedback-box" id="quiz-feedback">
+          <div class="feedback-top">
+            <div class="verdict-title" id="quiz-verdict-title"></div>
+            <div class="deltas" id="quiz-deltas"></div>
+          </div>
+          <p class="feedback-text" id="quiz-verdict-text"></p>
+          <button class="btn btn-cyan" id="btn-quiz-next">Далее →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- END SCREEN -->
+    <section id="screen-end" class="screen">
+      <div class="panel dossier-card">
+        <div class="rank-medal" id="end-medal">🏆</div>
+        <div class="hero-badge" id="end-badge">ДОСЬЕ ЗАКРЫТО</div>
+        <h2 class="case-title" id="end-title" style="font-size: 1.75rem; margin-bottom: 8px;">Поздравляем!</h2>
+        <p style="color: var(--text-muted); max-width: 560px; margin: 0 auto;" id="end-subtitle"></p>
+
+        <div class="end-stats">
+          <div class="end-stat">
+            <span>Итоговый капитал</span>
+            <strong class="stat-money" id="end-money">100 000 ₸</strong>
+          </div>
+          <div class="end-stat">
+            <span>Очки детектива</span>
+            <strong class="stat-points" id="end-points">0</strong>
+          </div>
+          <div class="end-stat">
+            <span>Раскрыто дел</span>
+            <strong style="color: var(--green);" id="end-solved">0 / 5</strong>
+          </div>
+          <div class="end-stat">
+            <span>Собрано улик</span>
+            <strong style="color: var(--text-main);" id="end-clues">0 / 15</strong>
+          </div>
+        </div>
+
+        <div class="summary-rules">
+          <h3>🛡️ Золотые правила охотника за пирамидами:</h3>
+          <ul>
+            <li><strong>Нет гарантий сверхдохода:</strong> обещания 1–3% в день или «×5 за вечер» — 100% мошенничество.</li>
+            <li><strong>Проверяй лицензию:</strong> в Казахстане инвестиционные и банковские компании обязаны иметь лицензию АРРФР (проверить можно на <em>gov.kz</em> или <em>fingramota.kz</em>).</li>
+            <li><strong>Бонус за друзей = пирамида:</strong> если главный доход идёт не от продукта, а от привлечения новых вкладчиков, схема скоро рухнет.</li>
+            <li><strong>Не спеши под давлением:</strong> фразы «осталось 2 места», «акция до 20:00» созданы, чтобы отключить критическое мышление.</li>
+            <li><strong>Защищай карту:</strong> никогда не переводи деньги за «выкуп товара» на карты физлиц (дропперов) и не сообщай CVV/SMS-коды.</li>
+          </ul>
+        </div>
+
+        <button class="btn btn-primary" id="btn-restart">🔄 Пройти заново</button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== DETECTIVE GUIDE MODAL ===== -->
+  <div class="modal-overlay" id="modal-guide">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3>📘 Памятка детектива: признаки пирамиды</h3>
+        <button class="close-btn" id="btn-close-guide">✕</button>
+      </div>
+      <div class="flag-list">
+        <div class="flag-card">
+          <strong>1. Гарантия сверхдоходности</strong>
+          Обещают доход намного выше банковского депозита (например, 30–100% в месяц или 2–3% в день) и уверяют, что «рисков нет».
+        </div>
+        <div class="flag-card">
+          <strong>2. Отсутствие лицензии регулятора</strong>
+          Компания принимает деньги населения, но не имеет лицензии АРРФР РК. Часто зарегистрирована в офшоре или вообще без юрлица.
+        </div>
+        <div class="flag-card">
+          <strong>3. Обязательный взнос и реферальная система</strong>
+          Выплаты старым участникам идут за счёт денег новичков. За приглашение друзей дают огромные бонусы (10–30%).
+        </div>
+        <div class="flag-card">
+          <strong>4. Искусственная срочность и секретность</strong>
+          «Закрытый клуб», «секретный AI-бот», «набор закрывается сегодня в 20:00» — всё, чтобы ты не успел проверить факты.
+        </div>
+        <div class="flag-card">
+          <strong>5. Непрозрачные платежи</strong>
+          Деньги просят перевести на личную карту незнакомца (дроппера), на криптокошелёк или наличными без официального договора.
+        </div>
+      </div>
+      <div class="official-tip">
+        <strong>🇰🇿 Как проверить компанию в Казахстане:</strong><br>
+        Используй официальный список компаний с признаками нелегальной деятельности на сайте <strong>АРРФР</strong> (<em>fingramota.kz</em>) и сервис проверки Агентства по финансовому мониторингу (<strong>АФМ РК</strong> — Telegram-бот <em>«Baiqa, piramida!»</em>).
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast">Улика добавлена!</div>
+
+  <script>
+    /* ================= SOUND ENGINE (Web Audio API, offline) ================= */
+    const Sound = {
+      ctx: null,
+      enabled: true,
+      init() {
+        if (!this.ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) this.ctx = new AudioCtx();
+        }
+      },
+      play(type) {
+        if (!this.enabled) return;
+        try {
+          this.init();
+          if (!this.ctx) return;
+          if (this.ctx.state === 'suspended') this.ctx.resume();
+
+          const now = this.ctx.currentTime;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+
+          if (type === 'clue') {
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(520, now);
+            osc.frequency.exponentialRampToValueAtTime(780, now + 0.12);
+            gain.gain.setValueAtTime(0.08, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
+            osc.start(now);
+            osc.stop(now + 0.16);
+          } else if (type === 'good') {
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(523.25, now);
+            osc.frequency.setValueAtTime(659.25, now + 0.09);
+            osc.frequency.setValueAtTime(783.99, now + 0.18);
+            gain.gain.setValueAtTime(0.1, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+            osc.start(now);
+            osc.stop(now + 0.36);
+          } else if (type === 'bad') {
+            osc.type = 'sawtooth';
+            osc.frequency.setValueAtTime(220, now);
+            osc.frequency.linearRampToValueAtTime(130, now + 0.28);
+            gain.gain.setValueAtTime(0.08, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.32);
+            osc.start(now);
+            osc.stop(now + 0.33);
+          } else if (type === 'click') {
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(420, now);
+            gain.gain.setValueAtTime(0.05, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+            osc.start(now);
+            osc.stop(now + 0.07);
+          }
+        } catch (e) {}
+      }
+    };
+
+    /* ================= GAME DATA ================= */
+    const CASES = [
+      {
+        tag: "ДЕЛО №1",
+        title: "«Секретный клуб миллионеров»",
+        category: "Крипто-пирамида",
+        evidenceHtml: `
+          <div class="evidence-box evidence-chat">
+            <div class="chat-top">
+              <div class="avatar">А</div>
+              <div class="chat-sender">
+                <strong>Арман (старый знакомый)</strong>
+                <span>● в сети</span>
+              </div>
+            </div>
+            <div class="chat-bubble">
+              Привет! Наконец-то нашёл тему, где реально можно поднять денег! Проект называется <strong>Altyn-Crypto Club</strong>. Я уже закинул туда деньги и вчера вывел первые 15 000 ₸! Вот условия:
+              <ul>
+                <li>Вход от <strong>50 000 ₸</strong>;</li>
+                <li>Гарантированный доход <strong>3% в день</strong> (секретный AI-бот сам торгует криптовалютой);</li>
+                <li>Договор не нужен — мы закрытый международный клуб без лишней бюрократии;</li>
+                <li>Приведи троих друзей — сразу получишь <strong>20% от их вклада</strong> на карту!</li>
+              </ul>
+              Решайся быстрее, набор в группу закрывают сегодня в 20:00! 🔥
+              <div class="chat-time">11:42 ✓✓</div>
+            </div>
+          </div>
+        `,
+        tools: [
+          {
+            icon: "🏛️",
+            label: "Проверить лицензию АРРФР",
+            type: "danger",
+            badge: "Красный флаг",
+            text: "Компания «Altyn-Crypto Club» отсутствует в реестре лицензированных организаций АРРФР РК. Более того, похожий проект уже числится в списке организаций с признаками финансовой пирамиды."
+          },
+          {
+            icon: "📊",
+            label: "Посчитать доходность",
+            type: "danger",
+            badge: "Математика",
+            text: "3% в день — это более 1 000% годовых (а со сложным процентом — миллионы процентов!). Ни один реальный бизнес или торговый бот в мире не может гарантировать такой доход."
+          },
+          {
+            icon: "💳",
+            label: "Узнать, куда идут деньги",
+            type: "warn",
+            badge: "Подозрительно",
+            text: "Арман признался, что переводил 50 000 ₸ на личную карту «менеджера клуба». Первые выплаты в 15 000 ₸ — классическая приманка, чтобы жертва привела друзей."
+          }
+        ],
+        choices: [
+          {
+            text: "Вложить 50 000 ₸. Арман — знакомый человек, он же уже вывел 15 000 ₸!",
+            outcome: "bad",
+            moneyDelta: -50000,
+            pointsDelta: 0,
+            verdict: "Попался в ловушку пирамиды!",
+            explanation: "Через 4 дня чат клуба удалили, а сайт перестал открываться. Арман сам стал жертвой и потерял деньги. Первые маленькие выплаты пирамиды делают специально ради доверия.",
+            lesson: "Рекомендация друга или известного блогера не гарантирует надёжность проекта. Всегда проверяй лицензию и экономический смысл схемы."
+          },
+          {
+            text: "Вложить 25 000 ₸ вскладчину с другом, чтобы снизить риск.",
+            outcome: "bad",
+            moneyDelta: -25000,
+            pointsDelta: 0,
+            verdict: "Деньги потеряны!",
+            explanation: "Даже уменьшенная сумма ушла мошенникам. Вкладывать в пирамиду «на чуть-чуть» — значит финансировать аферистов и рисковать своими средствами.",
+            lesson: "Если у проекта явные признаки пирамиды (гарантия сверхдохода, нет договора, реферальные 20%), безопасной суммы для входа не существует."
+          },
+          {
+            text: "Отказаться, предупредить Армана и зафиксировать дело как «Финансовая пирамида».",
+            outcome: "good",
+            moneyDelta: 0,
+            pointsDelta: 150,
+            verdict: "Дело раскрыто! Пирамида обезврежена.",
+            explanation: "Ты идеально распознал классическую крипто-пирамиду: гарантированные 3% в день, отсутствие договора и лицензии, бонус 20% за друзей и искусственная спешка до 20:00.",
+            lesson: "Настоящие инвестиции никогда не гарантируют фиксированный сверхдоход и всегда подкреплены официальным договором с лицензированным брокером."
+          }
+        ]
+      },
+      {
+        tag: "ДЕЛО №2",
+        title: "«Раскрутка счёта за 3 часа»",
+        category: "Афера в соцсетях",
+        evidenceHtml: `
+          <div class="evidence-box evidence-social">
+            <span class="social-badge">Stories • Реклама</span>
+            <h3 style="margin-bottom: 8px;">@Aigerim_Lux_Invest ✨ (184 тыс. подписчиков)</h3>
+            <p style="font-size: 0.94rem; margin-bottom: 12px;">
+              «Ребята, беру сегодня только <strong>5 человек</strong> на личную раскрутку счёта! Работаю со своей командой трейдеров по халяль-стратегии, <strong>100% без риска</strong>! 💸
+            </p>
+            <div class="highlight-list">
+              <div class="highlight-item">Твой перевод:<strong>30 000 ₸</strong></div>
+              <div class="highlight-item">Выплата через 3 часа:<strong>180 000 ₸</strong></div>
+              <div class="highlight-item">Гарантия:<strong>«Отвечаю репутацией!»</strong></div>
+            </div>
+            <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 12px;">
+              В сторис — пачки купюр, фото у дорогой машины и десятки восторженных скриншотов переписок. Комментарии под постами закрыты.
+            </p>
+          </div>
+        `,
+        tools: [
+          {
+            icon: "🖼️",
+            label: "Проверить фото и отзывы",
+            type: "danger",
+            badge: "Фейк",
+            text: "Поиск по картинкам показал: фото авто взяты из дубайского проката, а «видео-отзывы» куплены на бирже фриланса за 2 000 ₸. Скриншоты переводов легко подделываются в генераторе."
+          },
+          {
+            icon: "💬",
+            label: "Проверить аккаунт блогера",
+            type: "danger",
+            badge: "Красный флаг",
+            text: "Комментарии отключены, чтобы обманутые люди не смогли написать правду. Часто такие аккаунты вообще взламывают или покупают с накрученными подписчиками."
+          },
+          {
+            icon: "🧠",
+            label: "Проверить логику схемы",
+            type: "warn",
+            badge: "Ловушка",
+            text: "Зачем человеку, умеющему делать ×6 за три часа, чужие 30 000 ₸? После перевода мошенник обычно пишет: «Выигрыш готов, но сначала оплатите налог/комиссию 15 000 ₸» — и так до нуля."
+          }
+        ],
+        choices: [
+          {
+            text: "Перевести 30 000 ₸ — у блогера почти 200 тысяч подписчиков, вряд ли обманет!",
+            outcome: "bad",
+            moneyDelta: -30000,
+            pointsDelta: 0,
+            verdict: "Ты стал жертвой «раскрутки счёта»!",
+            explanation: "Через 3 часа «блогер» прислал скрин якобы готовых 180 000 ₸, потребовал доплату за «комиссию банка», а после твоего отказа заблокировал тебя.",
+            lesson: "«Раскрутка счёта» — это на 100% мошенническая схема. Количество подписчиков и красивая жизнь в сторис ничего не доказывают."
+          },
+          {
+            text: "Перевести 30 000 ₸, а если попросят налог 15 000 ₸ — доплатить, чтобы точно забрать 180 000 ₸.",
+            outcome: "bad",
+            moneyDelta: -45000,
+            pointsDelta: 0,
+            verdict: "Двойная потеря! Классическое «выжимание» жертвы.",
+            explanation: "Мошенники специально выманивают дополнительные платежи под видом налогов, комиссий и верификаций, пока у жертвы не закончатся деньги.",
+            lesson: "Настоящие брокеры и банки никогда не требуют переводить «налог» заранее на личную карту перед выплатой."
+          },
+          {
+            text: "Ничего не переводить, пожаловаться на мошеннический аккаунт и закрыть дело.",
+            outcome: "good",
+            moneyDelta: 0,
+            pointsDelta: 150,
+            verdict: "Отличная работа! Афера раскрыта.",
+            explanation: "Ты не поддался на фальшивую роскошь и закрытые комментарии. Схема «раскрутка счёта» — одна из самых частых ловушек в соцсетях.",
+            lesson: "Если кто-то обещает умножить твои деньги в несколько раз за пару часов — сразу нажимай «Пожаловаться на мошенничество»."
+          }
+        ]
+      },
+      {
+        tag: "ДЕЛО №3",
+        title: "«Квартира под 0% — ПК „Шанырак-Удача“»",
+        category: "Жилищная пирамида",
+        evidenceHtml: `
+          <div class="evidence-box evidence-doc">
+            <h3 style="color: var(--gold); margin-bottom: 8px;">🏢 Потребительский кооператив «Шанырак-Удача»</h3>
+            <p style="font-size: 0.94rem;">
+              Устали от банковской ипотеки? Получите квартиру в новом ЖК <strong>под 0% годовых</strong>!
+            </p>
+            <div class="highlight-list">
+              <div class="highlight-item">Вступительный взнос:<strong>40 000 ₸</strong></div>
+              <div class="highlight-item">Переплата:<strong>0% навсегда!</strong></div>
+              <div class="highlight-item">Ускорение очереди:<strong>Приведи 3 пайщиков</strong></div>
+            </div>
+            <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 12px;">
+              Менеджер в офисе показывает фото 3 счастливых семей с ключами и предлагает подписать договор прямо сейчас, пока действует «скидка на взнос».
+            </p>
+          </div>
+        `,
+        tools: [
+          {
+            icon: "📄",
+            label: "Прочитать мелкий шрифт договора",
+            type: "danger",
+            badge: "Ловушка в договоре",
+            text: "В пункте 7.4 указано: «Вступительный взнос 40 000 ₸ является безвозвратным. Конкретная дата получения жилья не гарантируется и зависит от притока новых пайщиков»."
+          },
+          {
+            icon: "🏛️",
+            label: "Проверить статус организации",
+            type: "danger",
+            badge: "Нет надзора",
+            text: "Потребительские кооперативы не подпадают под лицензирование АРРФР, как банки, и взносы в них НЕ застрахованы государством. Этим часто пользуются организаторы пирамид."
+          },
+          {
+            icon: "📈",
+            label: "Проверить принцип очереди",
+            type: "danger",
+            badge: "Пирамида",
+            text: "Чтобы купить квартиру одному человеку, нужны взносы десятков новичков. Условие «приведи 3 друзей, чтобы подняться в очереди» — прямое доказательство пирамидальной структуры."
+          }
+        ],
+        choices: [
+          {
+            text: "Внести 40 000 ₸ — ключи же реально выдавали нескольким семьям!",
+            outcome: "bad",
+            moneyDelta: -40000,
+            pointsDelta: 0,
+            verdict: "Ты потерял взнос в жилищной пирамиде!",
+            explanation: "Первые 2–3 квартиры действительно покупают для красивой рекламы и привлечения сотен новых вкладчиков. Когда приток людей замедлился, офис закрылся, а деньги не вернули.",
+            lesson: "Всегда читай условия возврата взноса и гарантийные сроки в договоре. Если очередь движется только за счёт приглашения друзей — это пирамида."
+          },
+          {
+            text: "Внести половину (20 000 ₸) как «бронь места в очереди» и посмотреть, что будет.",
+            outcome: "bad",
+            moneyDelta: -20000,
+            pointsDelta: 0,
+            verdict: "«Бронь» оказалась невозвратной!",
+            explanation: "Мошенники с радостью принимают любые частичные платежи — в договоре они оформлены как «информационно-консультационные услуги», которые нельзя вернуть.",
+            lesson: "Никогда не плати за «бронь» в сомнительных кооперативах без чётких юридических гарантий и прозрачной финансовой отчётности."
+          },
+          {
+            text: "Отказаться от подписания договора и сообщить о признаках пирамиды в АФМ.",
+            outcome: "good",
+            moneyDelta: 0,
+            pointsDelta: 180,
+            verdict: "Блестящее расследование! Жилищная пирамида разоблачена.",
+            explanation: "Ты вовремя изучил мелкий шрифт и заметил главные красные флаги: невозвратный взнос, отсутствие сроков и зависимость от привлечения новых участников.",
+            lesson: "Помни: реальные жилищные программы в Казахстане работают через лицензированные банки и государственные институты, где права вкладчика защищены законом."
+          }
+        ]
+      },
+      {
+        tag: "ДЕЛО №4",
+        title: "«Проверка на бдительность: Срочный депозит»",
+        category: "Особое дело",
+        evidenceHtml: `
+          <div class="evidence-box evidence-bank">
+            <h3 style="color: var(--green); margin-bottom: 8px;">🏦 Предложение в приложении крупного банка РК</h3>
+            <p style="font-size: 0.94rem;">
+              Открытие несрочного банковского вклада в тенге с официальным электронным договором.
+            </p>
+            <div class="highlight-list">
+              <div class="highlight-item">Ставка (ГЭСВ):<strong style="color: var(--green);">14,5% годовых</strong></div>
+              <div class="highlight-item">Сумма открытия:<strong>от 10 000 ₸</strong></div>
+              <div class="highlight-item">Страхование:<strong>КФГД до 10 млн ₸</strong></div>
+            </div>
+            <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 12px;">
+              Бонусов за «приведи друзей» нет. Доход начисляется ежемесячно, снять деньги можно по условиям договора в любой момент.
+            </p>
+          </div>
+        `,
+        tools: [
+          {
+            icon: "🏛️",
+            label: "Проверить лицензию АРРФР",
+            type: "safe",
+            badge: "Проверено",
+            text: "У банка действующая бессрочная лицензия АРРФР РК на проведение банковских и иных операций. Компания работает на рынке более 15 лет."
+          },
+          {
+            icon: "🛡️",
+            label: "Проверить гарантию КФГД",
+            type: "safe",
+            badge: "Защищено",
+            text: "Банк является официальным участником системы обязательного гарантирования депозитов (КФГД). Вклады физлиц в тенге защищены государством."
+          },
+          {
+            icon: "📊",
+            label: "Сравнить ставку с рынком",
+            type: "safe",
+            badge: "Адекватно",
+            text: "14,5% ГОДОВЫХ (а не в день или месяц!) полностью соответствует рыночным условиям и базовой ставке Национального Банка РК."
+          }
+        ],
+        choices: [
+          {
+            text: "Объявить банк финансовой пирамидой и отправить жалобу!",
+            outcome: "neutral",
+            moneyDelta: 0,
+            pointsDelta: 0,
+            verdict: "Ложная тревога!",
+            explanation: "Ты не потерял деньги, но ошибся с вердиктом. Это абсолютно легальный и защищённый банковский продукт с лицензией АРРФР и гарантией КФГД.",
+            lesson: "Настоящий эксперт не боится любых финансов подряд — он умеет по фактам отличать мошенников от надёжных регулируемых инструментов."
+          },
+          {
+            text: "Разместить 30 000 ₸ на официальном депозите и получить честный процентный доход.",
+            outcome: "good",
+            moneyDelta: 4350,
+            pointsDelta: 200,
+            verdict: "Точный вердикт! Ты отличил легальный инструмент от аферы.",
+            explanation: "После проверки лицензии, КФГД и адекватной годовой ставки ты грамотно разместил часть капитала и заработал +4 350 ₸ честного дохода!",
+            lesson: "Финансовая грамотность — это умение и защищаться от мошенников, и безопасно приумножать деньги через проверенные лицензированные инструменты."
+          },
+          {
+            text: "Оставить деньги под подушкой и ничего не делать.",
+            outcome: "neutral",
+            moneyDelta: 0,
+            pointsDelta: 60,
+            verdict: "Безопасно, но упущена честная выгода.",
+            explanation: "Ты сохранил капитал, однако при наличии всех официальных гарантий и лицензий легальный депозит помогает защитить сбережения от инфляции.",
+            lesson: "Проверяй факты: если инструмент лицензирован и застрахован КФГД, им можно спокойно пользоваться."
+          }
+        ]
+      },
+      {
+        tag: "ДЕЛО №5",
+        title: "«VIP-задания на маркетплейсе»",
+        category: "Мошенничество с выкупами",
+        evidenceHtml: `
+          <div class="evidence-box evidence-chat">
+            <div class="chat-top">
+              <div class="avatar" style="background: linear-gradient(135deg, #ec4899, #f43f5e);">HR</div>
+              <div class="chat-sender">
+                <strong>Алина • Менеджер маркетплейса</strong>
+                <span>● неизвестный контакт</span>
+              </div>
+            </div>
+            <div class="chat-bubble">
+              Здравствуйте! Вы отлично справились с пробным заданием (лайки товаров) и уже получили от нас <strong>2 000 ₸</strong>! 🎉<br><br>
+              Теперь вам открыто <strong>VIP-задание с высоким доходом</strong>: нужно «выкупить» товар для поднятия рейтинга продавца.
+              <ul>
+                <li>Вы переводите <strong>35 000 ₸</strong> на карту нашего поставщика (физлицо);</li>
+                <li>Через 15 минут мы возвращаем вам <strong>45 000 ₸</strong> (+10 000 ₸ ваша прибыль!);</li>
+                <li>Также для привязки зарплатного кабинета пришлите фото карты с двух сторон.</li>
+              </ul>
+              <div class="chat-time">16:08 ✓✓</div>
+            </div>
+          </div>
+        `,
+        tools: [
+          {
+            icon: "🌐",
+            label: "Проверить ссылку на сайт",
+            type: "danger",
+            badge: "Фишинг",
+            text: "Сайт «market-vip-tasks.xyz» создан 4 дня назад и не имеет никакого отношения к настоящему маркетплейсу. Это фишинговая копия для обмана."
+          },
+          {
+            icon: "💳",
+            label: "Проверить реквизиты и запрос фото карты",
+            type: "danger",
+            badge: "Опасно!",
+            text: "Деньги просят перевести на карту случайного физлица («дроппера»). А запрос обратной стороны карты (CVV-кода) позволит мошенникам моментально обнулить весь твой счёт!"
+          },
+          {
+            icon: "📞",
+            label: "Проверить политику маркетплейса",
+            type: "danger",
+            badge: "Схема обмана",
+            text: "Крупные маркетплейсы никогда не рассылают предложения о «платных лайках и выкупах» в мессенджерах. Первая выплата 2 000 ₸ — приманка для усыпления бдительности."
+          }
+        ],
+        choices: [
+          {
+            text: "Перевести 35 000 ₸ — они же честно заплатили 2 000 ₸ за лайки!",
+            outcome: "bad",
+            moneyDelta: -35000,
+            pointsDelta: 0,
+            verdict: "Ты попался на схему «лже-выкупов»!",
+            explanation: "После перевода 35 000 ₸ мошенники заявили, что «задание состоит из цепочки из 3 выкупов» и потребовали ещё 80 000 ₸, чтобы якобы разблокировать деньги.",
+            lesson: "Настоящая работа никогда не требует вкладывать свои деньги на чужие карты, чтобы получить зарплату."
+          },
+          {
+            text: "Отправить фото карты с двух сторон, чтобы «быстрее получить зарплату».",
+            outcome: "bad",
+            moneyDelta: -60000,
+            pointsDelta: 0,
+            verdict: "Критическая ошибка! Данные карты скомпрометированы.",
+            explanation: "Получив номер, срок действия и CVV-код с обратной стороны карты, мошенники тут же списали 60 000 ₸ на чужие счета!",
+            lesson: "НИКОГДА и никому не передавай CVV-код (3 цифры сзади карты), ПИН-код и SMS-коды от банка — для получения перевода достаточно только номера карты или телефона."
+          },
+          {
+            text: "Прекратить общение, заблокировать контакт и не переходить по подозрительным ссылкам.",
+            outcome: "good",
+            moneyDelta: 0,
+            pointsDelta: 180,
+            verdict: "Превосходно! Фишинговая ловушка провалилась.",
+            explanation: "Ты распознал популярную схему с «выкупами товаров» и защитил данные своей банковской карты от кражи.",
+            lesson: "Даже если тебе сначала заплатили небольшую сумму (1–2 тыс. ₸), это лишь наживка, чтобы затем выманить десятки и сотни тысяч."
+          }
+        ]
+      }
+    ];
+
+    const QUIZ_QUESTIONS = [
+      {
+        question: "Какой государственный орган в Казахстане выдаёт лицензии банкам и брокерам, а также публикует список организаций с признаками нелегальной деятельности?",
+        options: [
+          "АРРФР — Агентство по регулированию и развитию финансового рынка",
+          "Министерство туризма и спорта РК",
+          "Любой популярный Telegram-канал об инвестициях"
+        ],
+        correct: 0,
+        explanation: "Верно! Именно АРРФР (Агентство по регулированию и развитию финансового рынка) лицензирует финорганизации и ведёт список компаний с признаками нелегальной деятельности на портале fingramota.kz."
+      },
+      {
+        question: "Какой главный признак на 100% отличает финансовую пирамиду от легального бизнеса?",
+        options: [
+          "У компании есть красивый сайт и современный офис в бизнес-центре",
+          "Доход старым участникам выплачивается за счёт взносов новых людей, а реальной прибыли от бизнеса нет",
+          "Компания просит предъявить удостоверение личности при подписании договора"
+        ],
+        correct: 1,
+        explanation: "Точно! В пирамиде деньги просто перераспределяются от новых участников к старым (и организаторам). Как только приток новичков падает — пирамида неизбежно рушится."
+      },
+      {
+        question: "Представь: человек всё-таки перевёл деньги мошенникам, а потом ему написали «юристы по возврату средств» и попросили 15 000 ₸ предоплаты за «чарджбэк». Как поступить правильно?",
+        options: [
+          "Заплатить «юристам» 15 000 ₸ — они точно вернут деньги за один день",
+          "Никому ничего не говорить, просто забыть и удалить переписку",
+          "Не платить лже-юристам (это повторный развод!), сохранить скриншоты/чеки, при необходимости заблокировать карту и обратиться в полицию / АФМ"
+        ],
+        correct: 2,
+        explanation: "Абсолютно верно! «Возврат денег от брокеров/пирамид за предоплату» — это вторая волна тех же мошенников. Действовать нужно только через свой банк и правоохранительные органы."
+      }
+    ];
+
+    /* ================= GAME STATE ================= */
+    const state = {
+      balance: 100000,
+      points: 0,
+      caseIndex: 0,
+      quizIndex: 0,
+      solvedCases: 0,
+      totalCluesFound: 0,
+      usedToolsInCase: new Set(),
+      answeredCurrent: false,
+      bankrupt: false
+    };
+
+    /* ================= DOM HELPERS ================= */
+    const $ = (id) => document.getElementById(id);
+
+    function formatMoney(num) {
+      return Math.max(0, Math.round(num)).toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " ₸";
+    }
+
+    function getRank(points, balance) {
+      if (balance <= 0) return "Банкрот";
+      if (points >= 1150 && balance >= 100000) return "Эксперт безопасности";
+      if (points >= 850) return "Старший следователь";
+      if (points >= 550) return "Инспектор";
+      if (points >= 250) return "Младший детектив";
+      return "Стажёр";
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = $("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 2000);
+    }
+
+    function flashPill(id, cls) {
+      const el = $(id);
+      el.classList.remove("flash-green", "flash-red");
+      void el.offsetWidth;
+      el.classList.add(cls);
+      setTimeout(() => el.classList.remove(cls), 650);
+    }
+
+    function updateHUD(moneyChange = 0, pointsChange = 0) {
+      $("hud-money").textContent = formatMoney(state.balance);
+      $("hud-points").textContent = state.points;
+      $("hud-rank").textContent = getRank(state.points, state.balance);
+
+      if (moneyChange > 0) flashPill("pill-money", "flash-green");
+      if (moneyChange < 0) flashPill("pill-money", "flash-red");
+      if (pointsChange > 0) flashPill("pill-points", "flash-green");
+    }
+
+    function switchScreen(screenId) {
+      document.querySelectorAll(".screen").forEach((s) => s.classList.remove("active"));
+      $(screenId).classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    /* ================= RENDER CASE ================= */
+    function renderCase() {
+      const c = CASES[state.caseIndex];
+      state.usedToolsInCase = new Set();
+      state.answeredCurrent = false;
+
+      const totalSteps = CASES.length + 1;
+      const pct = Math.round((state.caseIndex / totalSteps) * 100);
+      $("progress-label").textContent = `Этап ${state.caseIndex + 1} из ${totalSteps} — Расследование`;
+      $("progress-percent").textContent = pct + "%";
+      $("progress-fill").style.width = pct + "%";
+
+      $("case-tag").textContent = c.tag;
+      $("case-title").textContent = c.title;
+      $("case-type").textContent = c.category;
+      $("evidence-container").innerHTML = c.evidenceHtml;
+
+      // Render detective tools
+      const toolsEl = $("tools-container");
+      toolsEl.innerHTML = "";
+      $("clues-container").innerHTML = "";
+
+      c.tools.forEach((tool, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "tool-btn";
+        btn.innerHTML = `<span class="t-icon">${tool.icon}</span><span>${tool.label}</span>`;
+        btn.addEventListener("click", () => useTool(idx, btn));
+        toolsEl.appendChild(btn);
+      });
+
+      // Render choices
+      const choicesEl = $("choices-container");
+      choicesEl.innerHTML = "";
+
+      c.choices.forEach((choice, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "choice-btn";
+        btn.innerHTML = `<span class="choice-num">${idx + 1}</span><span>${choice.text}</span>`;
+        btn.addEventListener("click", () => selectChoice(idx, btn));
+        choicesEl.appendChild(btn);
+      });
+
+      // Hide feedback
+      const fb = $("feedback-box");
+      fb.className = "feedback-box";
+    }
+
+    function useTool(idx, btn) {
+      if (state.usedToolsInCase.has(idx) || state.answeredCurrent) return;
+      state.usedToolsInCase.add(idx);
+      state.totalCluesFound++;
+      state.points += 20;
+
+      Sound.play("clue");
+      updateHUD(0, 20);
+      showToast("🔎 Улика найдена! +20 очков");
+
+      btn.classList.add("used");
+      btn.disabled = true;
+      btn.querySelector(".t-icon").textContent = "✅";
+
+      const tool = CASES[state.caseIndex].tools[idx];
+      const clueDiv = document.createElement("div");
+      clueDiv.className = `clue-item clue-${tool.type}`;
+      clueDiv.innerHTML = `
+        <span class="clue-badge">${tool.badge}</span>
+        <div>${tool.text}</div>
+      `;
+      $("clues-container").appendChild(clueDiv);
+    }
+
+    function selectChoice(idx, clickedBtn) {
+      if (state.answeredCurrent) return;
+      state.answeredCurrent = true;
+
+      const c = CASES[state.caseIndex];
+      const choice = c.choices[idx];
+
+      // Disable tools & choices
+      document.querySelectorAll("#tools-container .tool-btn").forEach((b) => (b.disabled = true));
+      document.querySelectorAll("#choices-container .choice-btn").forEach((b) => (b.disabled = true));
+
+      if (choice.outcome === "good") {
+        clickedBtn.classList.add("selected-good");
+        state.solvedCases++;
+        Sound.play("good");
+      } else if (choice.outcome === "bad") {
+        clickedBtn.classList.add("selected-bad");
+        Sound.play("bad");
+      } else {
+        clickedBtn.classList.add("selected-neutral");
+        Sound.play("click");
+      }
+
+      // Apply balance & points
+      state.balance = Math.max(0, state.balance + choice.moneyDelta);
+      state.points += choice.pointsDelta;
+      if (state.balance <= 0) state.bankrupt = true;
+
+      updateHUD(choice.moneyDelta, choice.pointsDelta);
+
+      // Show feedback
+      const fb = $("feedback-box");
+      fb.className = `feedback-box show feedback-${choice.outcome}`;
+
+      const icon = choice.outcome === "good" ? "✅" : choice.outcome === "bad" ? "❌" : "⚠️";
+      $("verdict-title").textContent = `${icon} ${choice.verdict}`;
+
+      // Deltas chips
+      let deltasHtml = "";
+      if (choice.moneyDelta > 0) {
+        deltasHtml += `<span class="delta-chip delta-pos">+${formatMoney(choice.moneyDelta)}</span>`;
+      } else if (choice.moneyDelta < 0) {
+        deltasHtml += `<span class="delta-chip delta-neg">-${formatMoney(Math.abs(choice.moneyDelta))}</span>`;
+      } else {
+        deltasHtml += `<span class="delta-chip delta-pos">Деньги сохранены</span>`;
+      }
+
+      if (choice.pointsDelta > 0) {
+        deltasHtml += `<span class="delta-chip delta-pts">+${choice.pointsDelta} очков</span>`;
+      }
+      $("verdict-deltas").innerHTML = deltasHtml;
+
+      $("verdict-text").textContent = choice.explanation;
+      $("verdict-lesson").innerHTML = `<strong>💡 Урок детектива:</strong> ${choice.lesson}`;
+
+      const nextBtn = $("btn-next");
+      if (state.bankrupt) {
+        nextBtn.textContent = "Баланс обнулён — к итогам →";
+      } else if (state.caseIndex === CASES.length - 1) {
+        nextBtn.textContent = "Перейти к финальной викторине →";
+      } else {
+        nextBtn.textContent = "Следующее дело →";
+      }
+
+      fb.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    function nextStep() {
+      Sound.play("click");
+      if (state.bankrupt) {
+        showEndScreen();
+        return;
+      }
+
+      state.caseIndex++;
+      if (state.caseIndex < CASES.length) {
+        renderCase();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } else {
+        state.quizIndex = 0;
+        switchScreen("screen-quiz");
+        renderQuizQuestion();
+      }
+    }
+
+    /* ================= FINAL QUIZ ================= */
+    function renderQuizQuestion() {
+      const q = QUIZ_QUESTIONS[state.quizIndex];
+      state.answeredCurrent = false;
+
+      const pct = Math.round(((CASES.length + state.quizIndex / QUIZ_QUESTIONS.length) / (CASES.length + 1)) * 100);
+      $("quiz-counter").textContent = `Вопрос ${state.quizIndex + 1} из ${QUIZ_QUESTIONS.length}`;
+      $("quiz-progress-fill").style.width = pct + "%";
+
+      $("quiz-question").textContent = q.question;
+      const list = $("quiz-choices");
+      list.innerHTML = "";
+
+      q.options.forEach((opt, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "choice-btn";
+        btn.innerHTML = `<span class="choice-num">${idx + 1}</span><span>${opt}</span>`;
+        btn.addEventListener("click", () => answerQuiz(idx, btn));
+        list.appendChild(btn);
+      });
+
+      $("quiz-feedback").className = "feedback-box";
+    }
+
+    function answerQuiz(idx, clickedBtn) {
+      if (state.answeredCurrent) return;
+      state.answeredCurrent = true;
+
+      const q = QUIZ_QUESTIONS[state.quizIndex];
+      const allBtns = document.querySelectorAll("#quiz-choices .choice-btn");
+      allBtns.forEach((b) => (b.disabled = true));
+
+      const isCorrect = idx === q.correct;
+      const fb = $("quiz-feedback");
+
+      if (isCorrect) {
+        clickedBtn.classList.add("selected-good");
+        state.points += 100;
+        Sound.play("good");
+        updateHUD(0, 100);
+
+        fb.className = "feedback-box show feedback-good";
+        $("quiz-verdict-title").textContent = "✅ Верный ответ!";
+        $("quiz-deltas").innerHTML = `<span class="delta-chip delta-pts">+100 очков</span>`;
+      } else {
+        clickedBtn.classList.add("selected-bad");
+        allBtns[q.correct].classList.add("selected-good");
+        const penalty = Math.min(state.balance, 10000);
+        state.balance = Math.max(0, state.balance - 10000);
+        if (state.balance <= 0) state.bankrupt = true;
+        Sound.play("bad");
+        updateHUD(-penalty, 0);
+
+        fb.className = "feedback-box show feedback-bad";
+        $("quiz-verdict-title").textContent = "❌ Ошибка на экзамене!";
+        $("quiz-deltas").innerHTML = `<span class="delta-chip delta-neg">-${formatMoney(penalty)}</span>`;
+      }
+
+      $("quiz-verdict-text").textContent = q.explanation;
+
+      const nextBtn = $("btn-quiz-next");
+      if (state.bankrupt || state.quizIndex === QUIZ_QUESTIONS.length - 1) {
+        nextBtn.textContent = "Получить удостоверение и итоги →";
+      } else {
+        nextBtn.textContent = "Следующий вопрос →";
+      }
+    }
+
+    function nextQuiz() {
+      Sound.play("click");
+      if (state.bankrupt || state.quizIndex >= QUIZ_QUESTIONS.length - 1) {
+        showEndScreen();
+      } else {
+        state.quizIndex++;
+        renderQuizQuestion();
+      }
+    }
+
+    /* ================= END SCREEN ================= */
+    function showEndScreen() {
+      switchScreen("screen-end");
+      const rank = getRank(state.points, state.balance);
+      const medal = $("end-medal");
+
+      $("end-money").textContent = formatMoney(state.balance);
+      $("end-points").textContent = state.points;
+      $("end-solved").textContent = `${state.solvedCases} / ${CASES.length}`;
+      $("end-clues").textContent = `${state.totalCluesFound} / ${CASES.length * 3}`;
+
+      if (state.bankrupt) {
+        medal.className = "rank-medal bankrupt";
+        medal.textContent = "💸";
+        $("end-badge").textContent = "ИГРА ОКОНЧЕНА • БАНКРОТСТВО";
+        $("end-title").textContent = "Мошенники обнулили твой счёт!";
+        $("end-subtitle").textContent = "Не переживай — лучше потерять виртуальные тенге в игре, чем настоящие в жизни. Изучи памятку детектива и попробуй снова!";
+      } else if (rank === "Эксперт безопасности") {
+        medal.className = "rank-medal";
+        medal.textContent = "🏆";
+        $("end-badge").textContent = "ВЫСШЕЕ ЗВАНИЕ ПОЛУЧЕНО";
+        $("end-title").textContent = "Ты — Эксперт по финансовой безопасности!";
+        $("end-subtitle").textContent = "Блестящий результат! Ты сохранил и приумножил капитал, собрал улики и не оставил аферистам ни единого шанса.";
+        Sound.play("good");
+      } else if (state.balance >= 70000) {
+        medal.className = "rank-medal";
+        medal.textContent = "🎖️";
+        $("end-badge").textContent = `ЗВАНИЕ: ${rank.toUpperCase()}`;
+        $("end-title").textContent = "Отличная работа, детектив!";
+        $("end-subtitle").textContent = "Ты сохранил большую часть капитала и раскрыл опасные схемы. Попробуй пройти ещё раз без единой ошибки, чтобы стать Экспертом!";
+        Sound.play("good");
+      } else {
+        medal.className = "rank-medal";
+        medal.textContent = "🔎";
+        $("end-badge").textContent = `ЗВАНИЕ: ${rank.toUpperCase()}`;
+        $("end-title").textContent = "Расследование завершено с потерями";
+        $("end-subtitle").textContent = "Часть денег ушла аферистам, но ты получил ценный опыт! Используй все инструменты проверки перед принятием решений.";
+      }
+    }
+
+    function restartGame() {
+      Sound.play("click");
+      state.balance = 100000;
+      state.points = 0;
+      state.caseIndex = 0;
+      state.quizIndex = 0;
+      state.solvedCases = 0;
+      state.totalCluesFound = 0;
+      state.usedToolsInCase = new Set();
+      state.answeredCurrent = false;
+      state.bankrupt = false;
+
+      updateHUD();
+      switchScreen("screen-game");
+      renderCase();
+    }
+
+    /* ================= EVENT LISTENERS ================= */
+    $("btn-start").addEventListener("click", () => {
+      Sound.play("click");
+      switchScreen("screen-game");
+      renderCase();
+    });
+
+    $("btn-next").addEventListener("click", nextStep);
+    $("btn-quiz-next").addEventListener("click", nextQuiz);
+    $("btn-restart").addEventListener("click", restartGame);
+
+    // Detective Handbook modal
+    $("btn-guide").addEventListener("click", () => {
+      Sound.play("click");
+      $("modal-guide").classList.add("open");
+    });
+
+    $("btn-close-guide").addEventListener("click", () => {
+      $("modal-guide").classList.remove("open");
+    });
+
+    $("modal-guide").addEventListener("click", (e) => {
+      if (e.target === $("modal-guide")) $("modal-guide").classList.remove("open");
+    });
+
+    // Sound toggle
+    $("btn-sound").addEventListener("click", () => {
+      Sound.enabled = !Sound.enabled;
+      $("btn-sound").textContent = Sound.enabled ? "🔊" : "🔇";
+      if (Sound.enabled) Sound.play("click");
+    });
+  </script>
+<style>.qg-back{position:fixed;z-index:9999;bottom:max(12px,env(safe-area-inset-bottom));left:12px;display:inline-flex;align-items:center;gap:7px;text-decoration:none!important;font:700 13px/1.2 system-ui,sans-serif;color:#eaf7ff!important;background:#13263a;border:1px solid #55728a;border-radius:12px;padding:12px 15px;box-shadow:0 4px 20px #0005}.qg-back:focus-visible{outline:3px solid #79ebc6;outline-offset:3px}body{padding-bottom:76px!important}</style><a class="qg-back" href="index.html" aria-label="Вернуться к выбору игр">← Все игры</a></body>
+</html>
