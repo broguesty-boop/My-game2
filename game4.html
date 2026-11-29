@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QARJY QUEST — Охотники за пирамидами</title>
+<style>
+  :root {
+    --bg: #070b14;
+    --card: #111827;
+    --card2: #0f172a;
+    --text: #e5e7eb;
+    --muted: #94a3b8;
+    --accent: #22d3ee;
+    --accent2: #f59e0b;
+    --good: #22c55e;
+    --bad: #ef4444;
+    --border: rgba(148, 163, 184, .25);
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    color: var(--text);
+    background:
+      radial-gradient(circle at top left, rgba(34, 211, 238, .14), transparent 30%),
+      radial-gradient(circle at bottom right, rgba(245, 158, 11, .12), transparent 30%),
+      var(--bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+
+  .game {
+    width: min(920px, 100%);
+  }
+
+  .top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 16px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+  }
+
+  h1 {
+    margin: 0;
+    font-size: clamp(22px, 4vw, 34px);
+    letter-spacing: .5px;
+  }
+
+  h1 span {
+    color: var(--accent);
+  }
+
+  .subtitle {
+    color: var(--muted);
+    font-size: 14px;
+    margin-top: 4px;
+  }
+
+  .stats {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .stat {
+    background: rgba(15, 23, 42, .82);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 10px 14px;
+    min-width: 120px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, .25);
+  }
+
+  .stat-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: .12em;
+    color: var(--muted);
+  }
+
+  .stat-value {
+    font-size: 20px;
+    font-weight: 700;
+    margin-top: 2px;
+  }
+
+  .card {
+    background: linear-gradient(180deg, rgba(17, 24, 39, .98), rgba(15, 23, 42, .98));
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: clamp(18px, 4vw, 32px);
+    box-shadow: 0 24px 80px rgba(0, 0, 0, .45);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(120deg, rgba(34, 211, 238, .08), transparent 35%, rgba(245, 158, 11, .06));
+    pointer-events: none;
+  }
+
+  .case-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--accent);
+    font-size: 12px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+
+  .case-tag::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 14px var(--accent);
+  }
+
+  .case-title {
+    margin: 0 0 10px;
+    font-size: clamp(20px, 3vw, 28px);
+    line-height: 1.2;
+  }
+
+  .case-text {
+    color: #cbd5e1;
+    line-height: 1.65;
+    font-size: 16px;
+    margin: 0 0 20px;
+    white-space: pre-line;
+  }
+
+  .choices {
+    display: grid;
+    gap: 10px;
+  }
+
+  .choice {
+    text-align: left;
+    width: 100%;
+    background: rgba(2, 6, 23, .45);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px 16px;
+    font-size: 15px;
+    line-height: 1.45;
+    cursor: pointer;
+    transition: .18s;
+    font-family: inherit;
+  }
+
+  .choice:hover:not(:disabled) {
+    border-color: var(--accent);
+    transform: translateY(-1px);
+    background: rgba(34, 211, 238, .08);
+  }
+
+  .choice:disabled {
+    cursor: default;
+    opacity: .9;
+  }
+
+  .choice.correct {
+    border-color: var(--good);
+    background: rgba(34, 197, 94, .12);
+  }
+
+  .choice.wrong {
+    border-color: var(--bad);
+    background: rgba(239, 68, 68, .12);
+  }
+
+  .feedback {
+    margin-top: 18px;
+    border-radius: 14px;
+    padding: 14px 16px;
+    line-height: 1.55;
+    font-size: 15px;
+    display: none;
+    border: 1px solid var(--border);
+  }
+
+  .feedback.show {
+    display: block;
+  }
+
+  .feedback.good {
+    border-color: rgba(34, 197, 94, .5);
+    background: rgba(34, 197, 94, .09);
+  }
+
+  .feedback.bad {
+    border-color: rgba(239, 68, 68, .5);
+    background: rgba(239, 68, 68, .09);
+  }
+
+  .footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+  }
+
+  .hint {
+    color: var(--muted);
+    font-size: 13px;
+  }
+
+  .btn {
+    background: linear-gradient(135deg, var(--accent), #0891b2);
+    color: #03111a;
+    border: 0;
+    border-radius: 12px;
+    padding: 12px 22px;
+    font-weight: 800;
+    font-size: 15px;
+    cursor: pointer;
+    font-family: inherit;
+    transition: .18s;
+    box-shadow: 0 8px 24px rgba(34, 211, 238, .22);
+  }
+
+  .btn:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.08);
+  }
+
+  .btn.secondary {
+    background: linear-gradient(135deg, var(--accent2), #d97706);
+    color: #1f1300;
+    box-shadow: 0 8px 24px rgba(245, 158, 11, .18);
+  }
+
+  .btn.hidden {
+    display: none;
+  }
+
+  .result {
+    text-align: center;
+    padding: 10px 0;
+  }
+
+  .result h2 {
+    font-size: clamp(26px, 5vw, 42px);
+    margin: 0 0 8px;
+  }
+
+  .result .rank {
+    color: var(--accent);
+    font-weight: 800;
+  }
+
+  .result p {
+    color: #cbd5e1;
+    line-height: 1.6;
+  }
+
+  .result .final-stats {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin: 22px 0;
+  }
+
+  .progress {
+    height: 8px;
+    background: rgba(148, 163, 184, .18);
+    border-radius: 999px;
+    overflow: hidden;
+    margin: 18px 0 4px;
+  }
+
+  .progress > div {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    transition: width .35s;
+  }
+
+  .small {
+    color: var(--muted);
+    font-size: 12px;
+  }
+
+  @media (max-width: 620px) {
+    .stat {
+      flex: 1;
+      min-width: 100px;
+    }
+
+    .footer {
+      align-items: stretch;
+    }
+
+    .btn {
+      width: 100%;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="game">
+  <header class="top">
+    <div>
+      <h1>QARJY QUEST <span>— Охотники за пирамидами</span></h1>
+      <div class="subtitle">Детективный симулятор финансовой безопасности</div>
+    </div>
+
+    <div class="stats">
+      <div class="stat">
+        <div class="stat-label">Деньги</div>
+        <div class="stat-value" id="money">100 000 ₸</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Очки</div>
+        <div class="stat-value" id="points">0</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Дело</div>
+        <div class="stat-value" id="caseCounter">1 / 6</div>
+      </div>
+    </div>
+  </header>
+
+  <main class="card" id="app">
+    <div class="progress"><div id="progressBar"></div></div>
+    <div id="gameContent"></div>
+  </main>
+</div>
+
+<script>
+  const cases = [
+    {
+      id: 1,
+      title: "«Гарантированный доход за 10 дней»",
+      tag: "Дело №1 · Подозрительное сообщение",
+      text: "Вам пишут в WhatsApp:\n\n«Здравствуйте! Только сегодня вход в закрытый инвестиционный клуб. Вложите 50 000 ₸ — через 10 дней получите 80 000 ₸. Доход гарантирован! Мест осталось 3. Для брони срочно переведите депозит по номеру телефона. Никому не рассказывайте, это закрытая insider-информация».",
+      question: "Ваши действия?",
+      choices: [
+        {
+          text: "A) Перевести 50 000 ₸ — обещают же гарантированную прибыль.",
+          correct: false,
+          money: -50000,
+          points: -10,
+          feedback: "Гарантированная сверхприбыль без риска — классический признак мошенничества. Деньги ушли на личный номер, вернуть их будет почти невозможно."
+        },
+        {
+          text: "B) Не переводить деньги, проверить организатора: лицензию, договор, отзывы, реквизиты.",
+          correct: true,
+          money: 0,
+          points: 20,
+          feedback: "Верно. Настоящие инвестиционные организации имеют лицензию, договор и реквизиты юрлица. Спешка и секретность — тревожные сигналы."
+        },
+        {
+          text: "C) Перевести всю сумму 100 000 ₸, чтобы получить максимальную прибыль.",
+          correct: false,
+          money: -100000,
+          points: -25,
+          feedback: "Это максимальный риск. Мошенники специально давят на жадность и ограничение времени. Вы потеряли весь стартовый капитал."
+        },
+        {
+          text: "D) Написать «персональному менеджеру» и попросить объяснить схему, но не переводить деньги.",
+          correct: false,
+          money: 0,
+          points: -5,
+          feedback: "Лучше не вступать в диалог с мошенниками. Они умеют манипулировать, а ваши данные и номер уже попали к ним."
+        }
+      ]
+    },
+    {
+      id: 2,
+      title: "Пирамида с реферальными бонусами",
+      tag: "Дело №2 · Финансовая пирамида",
+      text: "Знакомый предлагает проект: «Внеси 30 000 ₸, приведи двух друзей — получишь 90 000 ₸. Продукта нет, но система сама генерирует выплаты. Чем больше участников, тем выше доход. Главное — успеть».",
+      question: "Что вы сделаете?",
+      choices: [
+        {
+          text: "A) Внесу 30 000 ₸: схема с рефералами звучит логично.",
+          correct: false,
+          money: -30000,
+          points: -10,
+          feedback: "Выплаты за счёт новых участников — признак финансовой пирамиды. Когда приток людей остановится, выплаты прекратятся."
+        },
+        {
+          text: "B) Откажусь и предупрежу знакомого о признаках пирамиды.",
+          correct: true,
+          money: 0,
+          points: 20,
+          feedback: "Верно. Нет реального продукта, доход зависит только от привлечения новых людей — это пирамида. Лучше предупредить близких."
+        },
+        {
+          text: "C) Внесу 30 000 ₸ и приведу друзей — риск разделю с ними.",
+          correct: false,
+          money: -30000,
+          points: -15,
+          feedback: "Вы не только теряете деньги, но и втягиваете других. В пирамиде проигрывает большинство участников."
+        },
+        {
+          text: "D) Попрошу показать договор и бухгалтерскую отчётность, но внесу деньги после.",
+          correct: false,
+          money: -10000,
+          points: -5,
+          feedback: "Правильная идея — проверить документы, но вносить деньги до проверки нельзя. Мошенники могут показать красивую «отчётность»."
+        }
+      ]
+    },
+    {
+      id: 3,
+      title: "СМС от «банка»",
+      tag: "Дело №3 · Фишинг",
+      text: "Приходит СМС: «Ваша карта заблокирована. Для разблокировки перейдите по ссылке bank-security-kz.info и введите номер карты, CVV и код из СМС». На экране — логотип, похожий на ваш банк.",
+      question: "Как поступить?",
+      choices: [
+        {
+          text: "A) Перейти по ссылке и ввести данные — иначе карта останется заблокированной.",
+          correct: false,
+          money: -40000,
+          points: -15,
+          feedback: "Это фишинг. Мошенники получили данные вашей карты и списали деньги. Банк никогда не просит CVV и код из СМС в СМС-сообщениях."
+        },
+        {
+          text: "B) Не переходить по ссылке, позвонить в банк по официальному номеру с обратной стороны карты.",
+          correct: true,
+          money: 0,
+          points: 20,
+          feedback: "Верно. Официальный номер банка указан на карте или сайте. Не переходите по сомнительным ссылкам и не сообщайте CVV/коды."
+        },
+        {
+          text: "C) Перейти по ссылке, но ввести только номер карты — CVV не сообщать.",
+          correct: false,
+          money: -15000,
+          points: -10,
+          feedback: "Даже номер карты и данные из СМС опасны. Фишинговая страница может собирать введённые данные по частям."
+        },
+        {
+          text: "D) Ответить на СМС и спросить, действительно ли это банк.",
+          correct: false,
+          money: 0,
+          points: -5,
+          feedback: "Ответ подтвердит мошенникам, что номер активен. Не вступайте в переписку — звоните в банк только по официальному номеру."
+        }
+      ]
+    },
+    {
+      id: 4,
+      title: "Крипто-гуру в Telegram",
+      tag: "Дело №4 · Инвестиционный чат",
+      text: "В Telegram-канале «Крипто-профит» обещают 300% за неделю. Администратор просит перевести USDT на кошелёк и обещает ежедневные выплаты. В чате много скриншотов «успешных» людей и сообщений «я уже получил прибыль».",
+      question: "Выберите действие:",
+      choices: [
+        {
+          text: "A) Переведу небольшую сумму — вдруг это настоящий шанс.",
+          correct: false,
+          money: -20000,
+          points: -10,
+          feedback: "Скриншоты и отзывы легко подделать. Обещание 300% за неделю — нереалистично и типично для скама."
+        },
+        {
+          text: "B) Проверю организатора, лицензию, кошелёк и отзывы независимых источников; без подтверждения переводить не буду.",
+          correct: true,
+          money: 0,
+          points: 20,
+          feedback: "Верно. Анонимные «гуру» и переводы на частные кошельки — высокий риск. Настоящие инвестиции не гарантируют сверхдоход."
+        },
+        {
+          text: "C) Переведу USDT на кошелёк администратора — так быстрее.",
+          correct: false,
+          money: -30000,
+          points: -15,
+          feedback: "Перевод на частный кошелёк почти невозможно вернуть. Это классическая мошенническая схема."
+        },
+        {
+          text: "D) Попрошу у администратора паспорт и лицензию в личных сообщениях.",
+          correct: false,
+          money: 0,
+          points: -5,
+          feedback: "Мошенники могут прислать поддельные документы. Проверять нужно через официальные реестры, а не по документам из чата."
+        }
+      ]
+    },
+    {
+      id: 5,
+      title: "«Мама, я попал в беду»",
+      tag: "Дело №5 · Телефонное мошенничество",
+      text: "Вам звонит неизвестный: «Ваш сын попал в ДТП, срочно нужны 70 000 ₸ на лечение. Переведите на этот номер, иначе будет поздно. Не звоните ему — он в операционной».",
+      question: "Что делать?",
+      choices: [
+        {
+          text: "A) Срочно перевести 70 000 ₸ — речь может идти о жизни близкого.",
+          correct: false,
+          money: -70000,
+          points: -20,
+          feedback: "Это классическая схема «родственник в беде». Мошенники давят на эмоции и запрещают проверять информацию."
+        },
+        {
+          text: "B) Прервать разговор и перезвонить родственнику по известному номеру, при необходимости — в больницу/полицию.",
+          correct: true,
+          money: 0,
+          points: 20,
+          feedback: "Верно. Не действуйте в панике. Свяжитесь с родственником напрямую или через других близких, проверьте информацию."
+        },
+        {
+          text: "C) Перевести часть суммы — 20 000 ₸, чтобы проверить, «настоящая ли это помощь».",
+          correct: false,
+          money: -20000,
+          points: -10,
+          feedback: "Любая сумма уйдёт мошенникам. Проверять нужно не переводом, а звонком родственнику."
+        },
+        {
+          text: "D) Записать номер и продолжить разговор, чтобы выяснить детали.",
+          correct: false,
+          money: 0,
+          points: -5,
+          feedback: "Разговор нужен мошенникам для давления. Лучше прервать его и самостоятельно связаться с родственником."
+        }
+      ]
+    },
+    {
+      id: 6,
+      title: "Красивый договор, личная карта",
+      tag: "Дело №6 · Псевдоинвестиции",
+      text: "Компания присылает договор инвестиционного займа с гарантией 40% годовых. Всё выглядит солидно: логотип, печать, менеджер в костюме. Но деньги просят перевести на личную карту директора, а не на расчётный счёт компании.",
+      question: "Ваше решение?",
+      choices: [
+        {
+          text: "A) Подписать договор и перевести деньги на карту директора — так быстрее.",
+          correct: false,
+          money: -50000,
+          points: -20,
+          feedback: "Перевод на личную карту — красный флаг. Договор может быть красивым, но деньги уйдут частному лицу без прозрачного учёта."
+        },
+        {
+          text: "B) Отказаться и потребовать оплату только на расчётный счёт компании с проверкой лицензии и реквизитов.",
+          correct: true,
+          money: 0,
+          points: 20,
+          feedback: "Верно. Платежи должны идти на счёт организации, а деятельность — проверяться по официальным реестрам. Личная карта — признак риска."
+        },
+        {
+          text: "C) Перевести 50 000 ₸, но сохранить переписку и договор как доказательство.",
+          correct: false,
+          money: -50000,
+          points: -10,
+          feedback: "Доказательства помогут после потери, но лучше не терять деньги. Личная карта и гарантия 40% — серьёзные тревожные сигналы."
+        },
+        {
+          text: "D) Попросить менеджера прислать ещё один договор с другой печатью для надёжности.",
+          correct: false,
+          money: 0,
+          points: -5,
+          feedback: "Количество печатей не делает схему легальной. Проверять нужно лицензию, реестры и реквизиты, а не оформление."
+        }
+      ]
+    }
+  ];
+
+  const state = {
+    money: 100000,
+    points: 0,
+    current: 0,
+    answered: false,
+    correctCount: 0,
+    wrongCount: 0
+  };
+
+  const $ = (id) => document.getElementById(id);
+  const moneyEl = $("money");
+  const pointsEl = $("points");
+  const caseCounterEl = $("caseCounter");
+  const progressBar = $("progressBar");
+  const gameContent = $("gameContent");
+
+  function formatMoney(value) {
+    return new Intl.NumberFormat("ru-RU").format(Math.max(0, value)) + " ₸";
+  }
+
+  function updateStats() {
+    moneyEl.textContent = formatMoney(state.money);
+    pointsEl.textContent = state.points;
+    caseCounterEl.textContent = `${Math.min(state.current + 1, cases.length)} / ${cases.length}`;
+    const progress = (state.current / cases.length) * 100;
+    progressBar.style.width = progress + "%";
+  }
+
+  function renderCase() {
+    const item = cases[state.current];
+
+    if (!item) {
+      renderResult();
+      return;
+    }
+
+    state.answered = false;
+    updateStats();
+
+    gameContent.innerHTML = `
+      <div class="case-tag">${item.tag}</div>
+      <h2 class="case-title">${item.title}</h2>
+      <p class="case-text">${item.text}</p>
+      <p class="case-text" style="font-weight:700; color:#f8fafc; margin-bottom:12px;">${item.question}</p>
+      <div class="choices" id="choices"></div>
+      <div class="feedback" id="feedback"></div>
+      <div class="footer">
+        <div class="hint" id="hint">Выберите один вариант. За правильное решение — очки, за ошибку — потеря денег.</div>
+        <button class="btn hidden" id="nextBtn">Следующее дело →</button>
+      </div>
+    `;
+
+    const choicesEl = $("choices");
+
+    item.choices.forEach((choice, index) => {
+      const btn = document.createElement("button");
+      btn.className = "choice";
+      btn.type = "button";
+      btn.textContent = choice.text;
+      btn.addEventListener("click", () => answer(index));
+      choicesEl.appendChild(btn);
+    });
+
+    $("nextBtn").addEventListener("click", nextCase);
+  }
+
+  function answer(choiceIndex) {
+    if (state.answered) return;
+
+    state.answered = true;
+
+    const item = cases[state.current];
+    const choice = item.choices[choiceIndex];
+    const buttons = [...document.querySelectorAll(".choice")];
+    const feedback = $("feedback");
+    const nextBtn = $("nextBtn");
+    const hint = $("hint");
+
+    buttons.forEach((btn, idx) => {
+      btn.disabled = true;
+      const c = item.choices[idx];
+
+      if (c.correct) btn.classList.add("correct");
+      if (idx === choiceIndex && !c.correct) btn.classList.add("wrong");
+    });
+
+    state.money = Math.max(0, state.money + choice.money);
+    state.points += choice.points;
+
+    if (choice.correct) state.correctCount++;
+    else state.wrongCount++;
+
+    feedback.textContent = choice.feedback;
+    feedback.className = "feedback show " + (choice.correct ? "good" : "bad");
+
+    const lossText = choice.money < 0
+      ? "−" + formatMoney(Math.abs(choice.money))
+      : "0 ₸";
+
+    hint.textContent = choice.correct
+      ? `Верно! +${Math.max(0, choice.points)} очков.`
+      : `Ошибка. Деньги: ${lossText}, очки: ${choice.points}.`;
+
+    nextBtn.classList.remove("hidden");
+    updateStats();
+
+    if (state.money <= 0) {
+      hint.textContent = "Вы потеряли весь капитал, но дело всё ещё можно завершить и сделать выводы.";
+    }
+  }
+
+  function nextCase() {
+    state.current++;
+
+    if (state.current >= cases.length) {
+      renderResult();
+    } else {
+      renderCase();
+    }
+  }
+
+  function renderResult() {
+    progressBar.style.width = "100%";
+    caseCounterEl.textContent = `${cases.length} / ${cases.length}`;
+    updateStats();
+
+    let rank = "Новичок";
+    let message = "Вы сделали первые шаги в финансовой безопасности. Изучите признаки мошенничества и попробуйте снова.";
+
+    if (state.points >= 100 && state.money >= 80000) {
+      rank = "Эксперт по финансовой безопасности";
+      message = "Отлично! Вы распознали почти все схемы и сохранили капитал. Мошенникам будет сложно вас обмануть.";
+    } else if (state.points >= 70 && state.money >= 50000) {
+      rank = "Бдительный детектив";
+      message = "Хороший результат. Вы замечаете большинство красных флагов, но стоит ещё потренироваться на сложных схемах.";
+    } else if (state.points >= 40) {
+      rank = "Начинающий охотник";
+      message = "Вы уже видите часть признаков обмана, но мошенники всё ещё могут вас запутать. Повторите правила проверки.";
+    } else {
+      rank = "Лёгкая добыча мошенников";
+      message = "Мошенники часто давят на эмоции и спешку. Запомните: гарантированная сверхприбыль, секретность и перевод на личную карту — красные флаги.";
+    }
+
+    gameContent.innerHTML = `
+      <div class="result">
+        <h2>Игра завершена</h2>
+        <p>Ваш ранг: <span class="rank">${rank}</span></p>
+        <p>${message}</p>
+
+        <div class="final-stats">
+          <div class="stat">
+            <div class="stat-label">Итоговый капитал</div>
+            <div class="stat-value">${formatMoney(state.money)}</div>
+          </div>
+
+          <div class="stat">
+            <div class="stat-label">Очки</div>
+            <div class="stat-value">${state.points}</div>
+          </div>
+
+          <div class="stat">
+            <div class="stat-label">Верных решений</div>
+            <div class="stat-value">${state.correctCount}</div>
+          </div>
+
+          <div class="stat">
+            <div class="stat-label">Ошибок</div>
+            <div class="stat-value">${state.wrongCount}</div>
+          </div>
+        </div>
+
+        <button class="btn secondary" id="restartBtn">Пройти заново</button>
+
+        <p class="small" style="margin-top:18px;">
+          Помните: гарантированная сверхприбыль, спешка, секретность
+          и переводы на личные карты — типичные признаки мошенничества.
+        </p>
+      </div>
+    `;
+
+    $("restartBtn").addEventListener("click", restart);
+  }
+
+  function restart() {
+    state.money = 100000;
+    state.points = 0;
+    state.current = 0;
+    state.answered = false;
+    state.correctCount = 0;
+    state.wrongCount = 0;
+    renderCase();
+  }
+
+  renderCase();
+</script>
+
+<style>.qg-back{position:fixed;z-index:9999;bottom:max(12px,env(safe-area-inset-bottom));left:12px;display:inline-flex;align-items:center;gap:7px;text-decoration:none!important;font:700 13px/1.2 system-ui,sans-serif;color:#eaf7ff!important;background:#13263a;border:1px solid #55728a;border-radius:12px;padding:12px 15px;box-shadow:0 4px 20px #0005}.qg-back:focus-visible{outline:3px solid #79ebc6;outline-offset:3px}body{padding-bottom:76px!important}</style><a class="qg-back" href="index.html" aria-label="Вернуться к выбору игр">← Все игры</a></body>
+</html>
