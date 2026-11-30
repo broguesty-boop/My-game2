@@ -933,7 +933,7 @@
       .stat-pill { padding: 5px 10px; }
     }
   </style>
-</head>
+<link rel="stylesheet" href="polish.css"></head>
 <body>
 
   <!-- ===== TOP HUD ===== -->
@@ -1182,7 +1182,7 @@
   <!-- TOAST -->
   <div class="toast" id="toast">Улика добавлена!</div>
 
-  <script>
+  <script src="config.js"></script><script src="game-results.js"></script><script>
     /* ================= SOUND ENGINE (Web Audio API, offline) ================= */
     const Sound = {
       ctx: null,
@@ -1954,7 +1954,7 @@
     }
 
     /* ================= END SCREEN ================= */
-    function showEndScreen() {
+    function showEndScreen() {window.QG_recordResult?.("game2.html",state.points);
       switchScreen("screen-end");
       const rank = getRank(state.points, state.balance);
       const medal = $("end-medal");
