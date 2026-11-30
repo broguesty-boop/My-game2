@@ -1,2 +1,2 @@
-// Заполнить после создания проекта Supabase. Только публичный ключ (anon/publishable), НЕ service_role.
-window.QARJY_CONFIG = { supabaseUrl: "", publicKey: "" };
+// Public Supabase configuration. Never put secret or service_role keys here.
+window.QARJY_CONFIG = { supabaseUrl: "https://dxzxxrtbakomvtapyujv.supabase.co", publicKey: "sb_publishable_eXeG201XKE8KGLzYNZPwaA_4ATor1mO" };
