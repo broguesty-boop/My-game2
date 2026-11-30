@@ -318,7 +318,7 @@
     }
   }
 </style>
-</head>
+<link rel="stylesheet" href="polish.css"></head>
 <body>
 
 <div class="game">
@@ -350,7 +350,7 @@
   </main>
 </div>
 
-<script>
+<script src="config.js"></script><script src="game-results.js"></script><script>
   const cases = [
     {
       id: 1,
@@ -697,7 +697,7 @@
     }
   }
 
-  function renderResult() {
+  function renderResult() {window.QG_recordResult?.("game4.html",state.points);
     progressBar.style.width = "100%";
     caseCounterEl.textContent = `${cases.length} / ${cases.length}`;
     updateStats();
