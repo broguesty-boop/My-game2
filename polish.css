@@ -19,3 +19,13 @@ body.qg-home{background:radial-gradient(ellipse at 85% 0%,#163e43 0,transparent 
 .qg-action:focus-visible,.qg-input:focus-visible{outline:3px solid #80edc6;outline-offset:3px}
 @media(max-width:600px){.qg-home .hero{min-height:0}.qg-home .art{height:170px}.qg-home .number strong{font-size:29px}.qg-home .hero h1{font-size:clamp(35px,10vw,46px)}.qg-home .qg-nav{width:100%}.qg-home .qg-nav a{flex:1}.qg-tags{margin-top:14px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+
+/* 4.0 — lighter effects on touch devices, opt-in economical mode */
+.qg-home #catalog,.qg-home #leaders{content-visibility:auto;contain-intrinsic-size:auto 650px}
+.qg-home .game{contain:layout paint}.qg-controls button:disabled{opacity:.45;cursor:not-allowed;transform:none}.qg-version{color:#a6c8d1;font-size:11px;letter-spacing:.1em}.qg-economy{font-size:12px;display:flex;align-items:center;gap:7px;color:#afc5d4}.qg-economy input{accent-color:#80edc6}
+.qg-home .qg-nav a,.qg-action{transition:transform .2s,background-color .2s,border-color .2s}
+@media(hover:none),(max-width:600px){.qg-home{background-attachment:scroll!important}.qg-home:before,.qg-home .hero-art:before{animation:none!important}.qg-home .hero-art svg{filter:none}.qg-home .art svg{filter:none}.qg-home .game,.qg-panel{box-shadow:0 6px 20px #0002}.qg-home .game:hover{transform:none}.qg-home .art:after{display:none}}
+.qg-lite *, .qg-lite *::before,.qg-lite *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important;filter:none!important;backdrop-filter:none!important}
+.qg-lite{scroll-behavior:auto!important}.qg-lite .hero-art:before,.qg-lite .art:after,.qg-lite.qg-home:before{display:none!important}
+.qg-lite .game,.qg-lite .qg-panel{box-shadow:none!important}
