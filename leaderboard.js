@@ -1,0 +1,7 @@
+(()=>{
+const cfg=window.QARJY_CONFIG||{},online=!!(cfg.supabaseUrl&&cfg.publicKey),$=id=>document.getElementById(id),body=$('leaderRows'),select=$('leaderGame'),status=$('leaderStatus');
+function read(k,f){try{return JSON.parse(localStorage.getItem(k))||f}catch{return f}}
+function cell(row,t){const td=document.createElement('td');td.textContent=t;row.append(td)}
+async function refresh(){body.replaceChildren();status.textContent='Загрузка…';try{let rows;if(online){let r=await fetch(cfg.supabaseUrl.replace(/\/$/,'')+'/rest/v1/rpc/qarjy_leaders',{method:'POST',headers:{apikey:cfg.publicKey,...(cfg.publicKey.startsWith('eyJ')?{Authorization:'Bearer '+cfg.publicKey}:{}),'Content-Type':'application/json'},body:JSON.stringify({p_game:select.value})});if(!r.ok)throw Error();rows=await r.json();status.textContent='Общий рейтинг · только результаты, одобренные администратором'}else{rows=read('qarjy-results-v3:demo',[]).filter(x=>x.game===select.value).sort((a,b)=>b.score-a.score).slice(0,100).map(x=>({alias:'Игрок '+x.id.slice(0,8),score:x.score}));status.textContent='Учебный рейтинг · только этот браузер · результаты не проверены'}if(!rows.length){let tr=body.insertRow();let td=tr.insertCell();td.colSpan=3;td.textContent='Пока нет результатов. Пройди игру!'}rows.forEach((x,i)=>{let tr=body.insertRow();cell(tr,['🥇','🥈','🥉'][i]||String(i+1));cell(tr,x.alias);cell(tr,x.score)})}catch{status.textContent='Рейтинг недоступен. Проверь подключение базы.'}}
+select.addEventListener('change',refresh);$('refreshLeader').addEventListener('click',refresh);refresh();
+})();
