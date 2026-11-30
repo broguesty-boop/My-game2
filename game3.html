@@ -709,7 +709,7 @@
       }
     }
   </style>
-</head>
+<link rel="stylesheet" href="polish.css"></head>
 
 <body>
   <div class="app">
@@ -850,7 +850,7 @@
     </footer>
   </div>
 
-  <script>
+  <script src="config.js"></script><script src="game-results.js"></script><script>
     const gameCases = [
       {
         tag: "Финансовая пирамида",
@@ -1393,7 +1393,7 @@
       }
     }
 
-    function finishGame() {
+    function finishGame() {window.QG_recordResult?.("game3.html",state.score);
       $("gameScreen").hidden = true;
       $("endScreen").hidden = false;
       $("hud").hidden = true;
