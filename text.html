@@ -280,7 +280,7 @@
   }
   .tips b { color: #f5c542; display: block; margin-bottom: 8px; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; }
 </style>
-</head>
+<link rel="stylesheet" href="polish.css"></head>
 <body>
 <div class="app">
   <div class="hud">
@@ -292,7 +292,7 @@
   <div id="screen"></div>
 </div>
 
-<script>
+<script src="config.js"></script><script src="game-results.js"></script><script>
 /* ============================================================
    ДАННЫЕ ИГРЫ
    ============================================================ */
@@ -566,7 +566,7 @@ function getRank() {
            desc: 'Мошенники любят таких, как ты: спешащих, вежливых и верящих на слово. Но теперь ты знаешь их приёмы — и это меняет всё.' };
 }
 
-function renderEnd() {
+function renderEnd() {window.QG_recordResult?.("text.html",state.score);
   barEl.style.width = '100%';
   roundEl.textContent = rounds.length;
   const rank = getRank();
