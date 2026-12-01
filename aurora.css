@@ -37,3 +37,13 @@ body.qg-home{background:radial-gradient(ellipse at 85% 0%,#163e43 0,transparent 
 @media(prefers-reduced-motion:reduce){.qg5-reveal,.qg-home .hero-art svg{animation:none!important}.qg5-scroll{display:none}}
 .qg-lite .qg-home .game,.qg-lite .qg-home .game:hover{transform:none!important}.qg-lite .qg5-scroll{display:none}
 @media print{.qg5-interface .qg-panel{background:white!important}}
+
+/* Game controls and mobile admin access */
+body.qg5-game .qg-back{transition:background-color .22s,transform .22s,border-color .22s}
+body.qg5-game .qg-back:hover{background:#1f403e;border-color:#88f2ce;transform:translateY(-2px)}
+body.qg5-game button:not(:disabled){transition:transform .2s var(--qg-ease),background-color .2s,border-color .2s}
+body.qg5-game button:not(:disabled):active{transform:scale(.985)}
+body.qg5-game button:focus-visible,body.qg5-game a:focus-visible{outline:3px solid #88f2ce;outline-offset:3px}
+@media(max-width:620px){.qg-home .top .qg-nav>a[href="admin.html"]{display:inline-flex;font-size:10px;padding:6px}.qg-home .top .qg-version{display:none}}
+@media(prefers-reduced-motion:reduce){body.qg5-game *,body.qg5-game *::before,body.qg5-game *::after{transition:none!important;animation:none!important}}
+.qg-lite body.qg5-game *, .qg-lite body.qg5-game *::before,.qg-lite body.qg5-game *::after{transition:none!important;animation:none!important}
