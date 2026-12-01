@@ -1,0 +1,31 @@
+(()=>{
+const cfg=window.QARJY_CONFIG||{},mode=cfg.supabaseUrl&&cfg.publicKey?'online':'demo',pk='qarjy-participants-v2:'+mode,ck='qarjy-certificates-v1:'+mode;
+const names={'text.html':['Быстрая викторина','Жедел викторина'],'game2.html':['Академия детектива','Детектив академиясы'],'game3.html':['Деньги под защитой','Ақша қорғауда'],'game4.html':['Финансовый вызов','Қаржылық сын-қатер'],'qarjy_quest_deluxe.html':['Досье финансового детектива','Қаржы детективінің деректері']};
+function read(k,f){try{return JSON.parse(localStorage.getItem(k))||f}catch{return f}}
+function current(){const s=read(pk,{});return s.players?.find(p=>p.id===s.active&&p.confirmed)}
+function lang(){try{return document.documentElement.lang==='kk'||localStorage.getItem('qarjy-lang')==='kk'?1:0}catch{return 0}}
+const tr=(ru,kk)=>lang()?kk:ru;
+function certificates(){const p=current();return p?read(ck,[]).filter(x=>x.id===p.id&&names[x.game]):[]}
+function record(game,score){const p=current();if(!p||!names[game]||!Number.isSafeInteger(score)||score<0)return;const list=read(ck,[]);const old=list.find(x=>x.id===p.id&&x.game===game);if(!old||score>old.score){const row={id:p.id,game,score,at:new Date().toISOString()};try{localStorage.setItem(ck,JSON.stringify(list.filter(x=>!(x.id===p.id&&x.game===game)).concat(row)))}catch{ return }}setTimeout(()=>{if(document.getElementById('qgCertLink'))return;const link=document.createElement('a');link.id='qgCertLink';link.className='qg-action qg-cert-float';link.href='certificate.html?game='+encodeURIComponent(game);link.textContent=tr('🏅 Сертификат','🏅 Сертификат');document.body.append(link)},0)}
+window.QG_certificateRecord=record;
+function certificatePage(){const list=document.getElementById('certificateList');if(!list)return;const p=current(),rows=certificates();const back=document.getElementById('certBack');back.href=lang()?'index-kk.html':'index.html';
+const k=lang();document.documentElement.lang=k?'kk':'ru';document.getElementById('certTitle').textContent=tr('Мои сертификаты','Менің сертификаттарым');document.getElementById('certDescription').textContent=tr('Учебные сертификаты за завершённые игры. Сохраняются в этом браузере.','Аяқталған ойындар үшін оқу сертификаттары. Осы браузерде сақталады.');document.getElementById('certBack').textContent=tr('← Все игры','← Барлық ойындар');document.getElementById('certDownload').textContent=tr('Скачать PNG','PNG жүктеу');document.getElementById('certPrint').textContent=tr('Печать / PDF','Басып шығару / PDF');document.getElementById('certLang').value=k?'kk':'ru';
+document.getElementById('certLang').addEventListener('change',e=>{try{localStorage.setItem('qarjy-lang',e.target.value)}catch{} location.reload()});
+if(!p||!rows.length){list.textContent=tr('Зарегистрируйся и заверши хотя бы одну игру.','Тіркеліп, кемінде бір ойынды аяқта.');return}
+const selection=new URLSearchParams(location.search).get('game'),select=document.getElementById('certGame');rows.forEach(r=>{const o=document.createElement('option');o.value=r.game;o.textContent=names[r.game][k];select.append(o)});if(rows.length===5){const o=document.createElement('option');o.value='all';o.textContent=tr('Все пять игр','Барлық бес ойын');select.append(o)}if([...select.options].some(o=>o.value===selection))select.value=selection;
+const panel=document.getElementById('certPanel'),canvas=document.getElementById('certCanvas'),ctx=canvas.getContext('2d');panel.hidden=false;
+function draw(){const row=rows.find(r=>r.game===select.value),all=select.value==='all';if(!row&&!all)return;const when=all?new Date(Math.max(...rows.map(r=>Date.parse(r.at)))):new Date(row.at);const W=1600,H=1120;
+ctx.clearRect(0,0,W,H);ctx.fillStyle='#f8f5ec';ctx.fillRect(0,0,W,H);
+ctx.strokeStyle='#123d50';ctx.lineWidth=24;ctx.strokeRect(37,37,W-74,H-74);ctx.strokeStyle='#b4904b';ctx.lineWidth=3;ctx.strokeRect(62,62,W-124,H-124);ctx.strokeRect(76,76,W-152,H-152);
+ctx.fillStyle='#123d50';ctx.fillRect(110,110,W-220,135);ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#fff';ctx.font='bold 42px system-ui, sans-serif';ctx.fillText('QARJY GAMES',W/2,162);ctx.font='23px system-ui, sans-serif';ctx.fillStyle='#d5e8e5';ctx.fillText(tr('ФИНАНСОВАЯ ГРАМОТНОСТЬ','ҚАРЖЫЛЫҚ САУАТТЫЛЫҚ'),W/2,208);
+ctx.strokeStyle='#b4904b';ctx.lineWidth=4;ctx.beginPath();ctx.arc(W/2,318,44,0,Math.PI*2);ctx.stroke();ctx.fillStyle='#b4904b';ctx.font='bold 48px system-ui, sans-serif';ctx.fillText('✓',W/2,318);
+ctx.fillStyle='#123d50';ctx.font='bold 78px system-ui, sans-serif';ctx.fillText('СЕРТИФИКАТ',W/2,420);ctx.font='28px system-ui, sans-serif';ctx.fillText(tr('Настоящий учебный сертификат подтверждает, что','Осы оқу сертификаты'),W/2,495);
+const name=p.last+' '+p.first;let fs=58;do{ctx.font='bold '+fs+'px system-ui, sans-serif';if(ctx.measureText(name).width<=1300)break;fs-=2}while(fs>20);ctx.fillText(name,W/2,573,1300);
+ctx.strokeStyle='#b4904b';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(220,625);ctx.lineTo(1380,625);ctx.stroke();
+ctx.font='30px system-ui, sans-serif';ctx.fillText(tr('завершил(а) обучающую игру','оқу ойынын аяқтағанын растайды'),W/2,680);ctx.font='bold 39px system-ui, sans-serif';ctx.fillText(all?tr('Все пять игр QARJY GAMES','QARJY GAMES бес ойыны'):names[row.game][k],W/2,741,1350);
+ctx.font='27px system-ui, sans-serif';ctx.fillText(all?tr('Пройдено: 5 из 5','Аяқталды: 5 / 5'):tr('Игровые очки: ','Ойын ұпайы: ')+row.score,W/2,805);ctx.fillText(tr('Дата: ','Күні: ')+when.toLocaleDateString(k?'kk-KZ':'ru-RU'),W/2,861);
+ctx.font='20px system-ui, sans-serif';ctx.fillStyle='#53646a';ctx.fillText(tr('Учебный результат из браузера · не является официальным документом','Браузердегі оқу нәтижесі · ресми құжат емес'),W/2,976,1380);ctx.font='18px system-ui, sans-serif';ctx.fillText('QARJY GAMES  /  FINANCIAL SAFETY',W/2,1015)}
+select.addEventListener('change',draw);draw();document.getElementById('certDownload').addEventListener('click',()=>{canvas.toBlob(blob=>{if(!blob)return;const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='QARJY-certificate.png';a.click();setTimeout(()=>URL.revokeObjectURL(url),3000)},'image/png')});document.getElementById('certPrint').addEventListener('click',()=>window.print());
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',certificatePage);else certificatePage();
+})();
