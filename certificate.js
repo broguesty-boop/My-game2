@@ -13,7 +13,7 @@ const k=lang();document.documentElement.lang=k?'kk':'ru';document.getElementById
 document.getElementById('certLang').addEventListener('change',e=>{try{localStorage.setItem('qarjy-lang',e.target.value)}catch{} location.reload()});
 if(!p||!rows.length){list.textContent=tr('Зарегистрируйся и заверши хотя бы одну игру.','Тіркеліп, кемінде бір ойынды аяқта.');return}
 const selection=new URLSearchParams(location.search).get('game'),select=document.getElementById('certGame');rows.forEach(r=>{const o=document.createElement('option');o.value=r.game;o.textContent=names[r.game][k];select.append(o)});if(rows.length===5){const o=document.createElement('option');o.value='all';o.textContent=tr('Все пять игр','Барлық бес ойын');select.append(o)}if([...select.options].some(o=>o.value===selection))select.value=selection;
-const panel=document.getElementById('certPanel'),canvas=document.getElementById('certCanvas'),ctx=canvas.getContext('2d');panel.hidden=false;
+const panel=document.getElementById('certPanel'),canvas=document.getElementById('certCanvas'),ctx=canvas.getContext('2d');panel.hidden=false;const emblem=new Image();emblem.onload=()=>draw();emblem.src='afm-emblem.svg?v=1';
 function draw(){
  const row=rows.find(r=>r.game===select.value),all=select.value==='all';
  if(!row&&!all)return;
@@ -40,9 +40,7 @@ function draw(){
  ctx.textAlign='center';ctx.textBaseline='middle';
  text('QARJY GAMES',142,52,'#f2d58e','bold');
  text(tr('ФИНАНСОВАЯ ГРАМОТНОСТЬ','ҚАРЖЫЛЫҚ САУАТТЫЛЫҚ'),196,25,'#e6e9f0','bold','system-ui, sans-serif');
- ctx.beginPath();ctx.arc(800,309,55,0,Math.PI*2);ctx.fillStyle=navy;ctx.fill();ctx.lineWidth=5;ctx.strokeStyle='#d9b86a';ctx.stroke();
- polygon([[800,270],[830,282],[830,308],[824,326],[800,346],[776,326],[770,308],[770,282]],null,'#e8c678',3);
- ctx.strokeStyle='#e8c678';ctx.lineWidth=5;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(786,306);ctx.lineTo(796,317);ctx.lineTo(816,293);ctx.stroke();
+ if(emblem.complete&&emblem.naturalWidth){ctx.drawImage(emblem,722,231,156,156)}else{ctx.beginPath();ctx.arc(800,309,55,0,Math.PI*2);ctx.fillStyle=navy;ctx.fill();ctx.strokeStyle=gold;ctx.lineWidth=5;ctx.stroke();text('Q',309,52,'#f2d58e','bold')}
  text('СЕРТИФИКАТ',421,92,navy,'bold');
  line(280,480,1320,480,'#bd984e',3);polygon([[800,470],[810,480],[800,490],[790,480]],gold);
  text(tr('Настоящий учебный сертификат подтверждает, что','Осы оқу сертификаты'),523,30);
