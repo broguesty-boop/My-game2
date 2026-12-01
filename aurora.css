@@ -75,3 +75,23 @@ body.qg5-game button:focus-visible,body.qg5-game a:focus-visible{outline:3px sol
 @media(max-width:620px){.qg5-dock{grid-template-columns:repeat(5,minmax(0,1fr));gap:2px}.qg5-dock a{font-size:9px;min-width:0;overflow-wrap:anywhere}.qg-home .qg5-award{scroll-margin-top:15px}.qg5-game .qg-back,.qg5-game .qg-cert-float{max-width:48vw}.qg-home .qg5-progress .qg-action{width:100%}}
 @media(prefers-reduced-motion:reduce){.qg5-game .rank-medal,.qg5-game .rank-icon,.qg5-game .final-icon,.qg5-game .medal{animation:none!important}}
 @media print{.qg5-interface #certPanel{border:0!important;box-shadow:none!important;background:white!important}.qg5-interface #certPanel canvas{box-shadow:none!important}}
+
+/* Aurora 5.1 — small screen layout, idle rendering, motion safeguards */
+.qg-home .hero-art .qg-orbit{position:absolute;inset:8% 14%;border-radius:50%;border:1px dashed #a0d7ce44;pointer-events:none;animation:qg-orbit 38s linear infinite}
+.qg-home .hero-art .qg-orbit:before,.qg-home .hero-art .qg-orbit:after{content:"";position:absolute;width:7px;height:7px;left:50%;top:-4px;border-radius:50%;background:#89efce;box-shadow:0 0 12px #89efce}
+.qg-home .hero-art .qg-orbit:after{top:auto;bottom:-4px;background:#eac780;box-shadow:0 0 12px #eac780}
+@keyframes qg-orbit{to{transform:rotate(360deg)}}
+.qg-home .game .play span{transition:transform .3s var(--qg-ease)}.qg-home .game .play:hover span{transform:translate(2px,-2px)}
+.qg-home .qg5-award img{transition:transform .5s var(--qg-ease)}.qg-home .qg5-award img:hover{transform:scale(1.012)}
+.qg-home .qg5-progress .qg-action{font-size:12px;min-height:36px;padding:7px 11px}
+.qg-home .qg5-progress{scroll-margin-top:110px}.qg-home #awards{scroll-margin-top:110px}
+.qg5-interface .qg-action,.qg5-interface .qg-nav a{transition:transform .25s var(--qg-ease),background .2s,border-color .2s}
+.qg5-interface .qg-back,.qg5-interface .qg-cert-float{border-radius:14px!important;transition:transform .3s var(--qg-ease),background .2s}
+.qg5-interface .qg-back:hover,.qg5-interface .qg-cert-float:hover{transform:translateY(-2px)}
+.qg5-interface .qg-cert-float{background:linear-gradient(130deg,#24554b,#183d39);color:#c5ffeb}
+.qg5-screen-enter{animation:qg5-screen-in .36s var(--qg-ease) both}@keyframes qg5-screen-in{from{opacity:.6;translate:0 7px}to{opacity:1;translate:0 0}}
+.qg5-paused .hero-art svg,.qg5-paused .qg-orbit,.qg5-paused.qg-home:before,.qg5-paused .hero-art:before{animation-play-state:paused!important}
+@media(max-width:1050px){.qg-home #awards,.qg-home .qg5-progress{scroll-margin-top:15px}}
+@media(max-width:620px){.qg5-dock{grid-template-columns:repeat(5,minmax(0,1fr))}.qg5-dock a{font-size:clamp(8px,2.5vw,10px);overflow-wrap:anywhere}.qg-home .qg5-award img:hover{transform:none}.qg-home .hero-art .qg-orbit{display:none}}
+@media(prefers-reduced-motion:reduce){.qg5-screen-enter,.qg-orbit{animation:none!important}.qg-orbit{display:none}}
+.qg-lite .qg-orbit{display:none!important}.qg-lite .qg5-screen-enter{animation:none!important}.qg-lite .qg5-award img:hover{transform:none!important}
