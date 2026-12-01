@@ -47,3 +47,31 @@ body.qg5-game button:focus-visible,body.qg5-game a:focus-visible{outline:3px sol
 @media(max-width:620px){.qg-home .top .qg-nav>a[href="admin.html"]{display:inline-flex;font-size:10px;padding:6px}.qg-home .top .qg-version{display:none}}
 @media(prefers-reduced-motion:reduce){body.qg5-game *,body.qg5-game *::before,body.qg5-game *::after{transition:none!important;animation:none!important}}
 .qg-lite body.qg5-game *, .qg-lite body.qg5-game *::before,.qg-lite body.qg5-game *::after{transition:none!important;animation:none!important}
+
+/* 5.0 refinements — controls, touch, game transitions, readable admin tables */
+.qg-home .qg-nav a:focus-visible,.qg5-dock a:focus-visible{outline:2px solid #a6f5dc;outline-offset:2px}
+.qg-home .qg5-award{scroll-margin-top:110px}
+.qg-home .qg-table tbody tr:nth-child(2n){background:#ffffff03}
+.qg-home .qg-table th{background:#152c3b;color:#bde8df}
+.qg-home .qg-table tbody td{transition:background-color .2s}
+.qg-home .game .play span{transition:translate .25s var(--qg-ease)}
+.qg-home .game .play:hover span{translate:2px -2px}
+.qg-home .game .meta span:first-child{background:#091523;border-radius:8px;padding:4px 8px}
+.qg-home .game .meta span:nth-child(2){padding:4px 0}
+.qg-home .game .art-label{font-size:11px}
+.qg-home .qg5-reveal{animation-name:qg5-enter-safe}
+@keyframes qg5-enter-safe{from{opacity:.55;translate:0 12px}to{opacity:1;translate:0 0}}
+.qg5-game button:not(:disabled),.qg5-game .qg-back,.qg5-game .qg-cert-float{transition:transform .22s var(--qg-ease),background-color .22s,border-color .22s,box-shadow .22s}
+.qg5-game button:not(:disabled):active{scale:.98}
+.qg5-game .qg-back{border-radius:14px!important;background:#152a40!important;border-color:#55778a!important}
+.qg5-game .qg-cert-float{border-radius:14px!important;background:linear-gradient(135deg,#f5d78f,#c39847)!important;color:#17243c!important;border-color:#f4d785!important}
+.qg5-game .progress-fill,.qg5-game #bar,.qg5-game #progressBar,.qg5-game #progressFill{transition:width .4s var(--qg-ease)}
+.qg5-game .rank-medal,.qg5-game .rank-icon,.qg5-game .final-icon,.qg5-game .medal{animation:qg5-medal .65s var(--qg-ease) both}
+@keyframes qg5-medal{0%{opacity:.55;scale:.8}70%{scale:1.06}100%{opacity:1;scale:1}}
+.qg5-admin .qg-table{max-height:65vh}.qg5-admin .qg-table th{position:sticky;top:0;z-index:1}
+.qg5-interface .qg-action{min-height:42px}.qg5-interface .qg-table button{min-height:32px}
+.qg-lite .qg-home .game,.qg-lite .qg-home .game:hover{transform:none!important}
+.qg-lite .qg-home .hero-art svg{animation:none!important}
+@media(max-width:620px){.qg5-dock{grid-template-columns:repeat(5,minmax(0,1fr));gap:2px}.qg5-dock a{font-size:9px;min-width:0;overflow-wrap:anywhere}.qg-home .qg5-award{scroll-margin-top:15px}.qg5-game .qg-back,.qg5-game .qg-cert-float{max-width:48vw}.qg-home .qg5-progress .qg-action{width:100%}}
+@media(prefers-reduced-motion:reduce){.qg5-game .rank-medal,.qg5-game .rank-icon,.qg5-game .final-icon,.qg5-game .medal{animation:none!important}}
+@media print{.qg5-interface #certPanel{border:0!important;box-shadow:none!important;background:white!important}.qg5-interface #certPanel canvas{box-shadow:none!important}}
