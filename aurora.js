@@ -37,5 +37,5 @@ function scrollUpdate(){pending=false;const y=window.scrollY,max=Math.max(1,root
 function queue(){if(!pending&&!d.hidden){pending=true;requestAnimationFrame(scrollUpdate)}}
 window.addEventListener('scroll',queue,{passive:true});window.addEventListener('resize',queue,{passive:true});queue();
 if(fine.matches)for(const card of cards){let frame=0,pt=null;function reset(){pt=null;if(frame)cancelAnimationFrame(frame);frame=0;for(const k of ['--rx','--ry','--sx','--sy'])card.style.removeProperty(k)}card.addEventListener('pointermove',e=>{if(light()||e.pointerType!=='mouse')return;pt={x:e.clientX,y:e.clientY};if(frame)return;frame=requestAnimationFrame(()=>{frame=0;if(!pt)return;const r=card.getBoundingClientRect(),x=Math.max(-.5,Math.min(.5,(pt.x-r.left)/r.width-.5)),y=Math.max(-.5,Math.min(.5,(pt.y-r.top)/r.height-.5));card.style.setProperty('--rx',(-y*6).toFixed(2)+'deg');card.style.setProperty('--ry',(x*6).toFixed(2)+'deg');card.style.setProperty('--sx',(x*12).toFixed(1)+'px');card.style.setProperty('--sy',(y*12).toFixed(1)+'px')})},{passive:true});card.addEventListener('pointerleave',reset);card.addEventListener('pointercancel',reset)}
-const sample=by('qg5AwardImage');if(sample){const im=new Image();im.onload=()=>{sample.src=im.src};im.src='certificate-sample.webp'}
+
 })();
