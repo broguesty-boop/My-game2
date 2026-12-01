@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QARJY QUEST — Қаржы пирамидасын әшкерелеушілер</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: radial-gradient(circle at 20% 0%, #1b2140 0%, #0c0f1d 45%, #080a13 100%);
+    background-attachment: fixed;
+    color: #e8e9f3;
+    min-height: 100vh;
+    padding: 16px;
+    display: flex;
+    justify-content: center;
+  }
+
+  .app { width: 100%; max-width: 720px; padding-top: 8px; padding-bottom: 40px; }
+
+  /* ---------- HUD ---------- */
+  .hud {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    background: rgba(30, 35, 60, .75);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,.08);
+    border-radius: 14px;
+    padding: 12px 16px;
+    font-size: 13px;
+    position: sticky;
+    top: 8px;
+    z-index: 10;
+    margin-bottom: 12px;
+  }
+  .hud div { display: flex; align-items: center; gap: 5px; white-space: nowrap; }
+  .hud .v { color: #f5c542; font-weight: 700; font-size: 14px; }
+
+  .progress {
+    height: 6px;
+    background: rgba(255,255,255,.08);
+    border-radius: 99px;
+    overflow: hidden;
+    margin-bottom: 20px;
+  }
+  #bar {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #f5c542, #ff9f45);
+    transition: width .45s cubic-bezier(.4,0,.2,1);
+    border-radius: 99px;
+  }
+
+  /* ---------- Card ---------- */
+  .card {
+    background: linear-gradient(160deg, rgba(33,39,68,.9), rgba(19,23,42,.95));
+    border: 1px solid rgba(255,255,255,.08);
+    border-radius: 20px;
+    padding: 24px;
+    box-shadow: 0 20px 60px -20px rgba(0,0,0,.85);
+    animation: fadeIn .35s ease;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: none; }
+  }
+
+  /* ---------- Start screen ---------- */
+  .hero { text-align: center; }
+  .badge {
+    display: inline-block;
+    font-size: 11px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: #f5c542;
+    border: 1px solid rgba(245,197,66,.35);
+    background: rgba(245,197,66,.07);
+    padding: 6px 14px;
+    border-radius: 99px;
+    margin-bottom: 20px;
+  }
+  h1 {
+    font-size: clamp(30px, 8vw, 46px);
+    letter-spacing: -.02em;
+    line-height: 1.05;
+    background: linear-gradient(100deg, #ffffff 20%, #f5c542 80%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .subtitle {
+    font-size: clamp(15px, 4vw, 18px);
+    color: #f5c542;
+    font-weight: 600;
+    margin-top: 8px;
+    letter-spacing: .02em;
+  }
+  .desc {
+    color: #9aa0b5;
+    font-size: 14.5px;
+    line-height: 1.65;
+    margin: 20px auto 0;
+    max-width: 480px;
+    text-align: left;
+  }
+  .desc b { color: #e8e9f3; }
+
+  .start-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin: 26px 0;
+  }
+  .start-stats > div {
+    background: rgba(255,255,255,.04);
+    border: 1px solid rgba(255,255,255,.07);
+    border-radius: 14px;
+    padding: 14px 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .start-stats .big { font-size: clamp(15px, 4vw, 19px); font-weight: 800; color: #f5c542; }
+  .start-stats .cap { font-size: 11px; color: #7d8399; line-height: 1.3; }
+
+  /* ---------- Buttons ---------- */
+  .btn {
+    font-family: inherit;
+    font-size: 15.5px;
+    font-weight: 700;
+    border: none;
+    border-radius: 14px;
+    padding: 16px 28px;
+    cursor: pointer;
+    transition: transform .12s ease, box-shadow .2s ease, background .2s;
+    width: 100%;
+  }
+  .btn.primary {
+    background: linear-gradient(100deg, #f5c542, #ff9f45);
+    color: #17130a;
+    box-shadow: 0 10px 28px -10px rgba(245,197,66,.7);
+  }
+  .btn.primary:hover { transform: translateY(-2px); box-shadow: 0 14px 34px -10px rgba(245,197,66,.85); }
+  .btn.primary:active { transform: translateY(0) scale(.99); }
+
+  /* ---------- Round ---------- */
+  .round-label {
+    font-size: 11.5px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: #f5c542;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .round-title {
+    font-size: clamp(19px, 5vw, 24px);
+    font-weight: 800;
+    margin-bottom: 18px;
+    letter-spacing: -.01em;
+  }
+  .scenario {
+    white-space: pre-line;
+    font-size: 14.5px;
+    line-height: 1.7;
+    color: #c3c8da;
+    background: rgba(255,255,255,.035);
+    border-left: 3px solid rgba(245,197,66,.5);
+    border-radius: 4px 12px 12px 4px;
+    padding: 16px 18px;
+    margin-bottom: 20px;
+  }
+  .question {
+    font-weight: 700;
+    font-size: 15px;
+    margin-bottom: 12px;
+    color: #fff;
+  }
+
+  /* ---------- Options ---------- */
+  .options { display: flex; flex-direction: column; gap: 10px; }
+  .opt {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    text-align: left;
+    font-family: inherit;
+    font-size: 14.2px;
+    line-height: 1.55;
+    color: #dfe2ee;
+    background: rgba(255,255,255,.04);
+    border: 1px solid rgba(255,255,255,.09);
+    border-radius: 14px;
+    padding: 14px 16px;
+    cursor: pointer;
+    transition: all .16s ease;
+    width: 100%;
+  }
+  .opt:hover {
+    background: rgba(245,197,66,.09);
+    border-color: rgba(245,197,66,.45);
+    transform: translateX(3px);
+  }
+  .opt:active { transform: scale(.99); }
+  .letter {
+    flex: 0 0 26px;
+    height: 26px;
+    border-radius: 8px;
+    background: rgba(245,197,66,.14);
+    color: #f5c542;
+    font-weight: 800;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* ---------- Feedback ---------- */
+  .feedback.ok  { border-color: rgba(74,222,128,.35); }
+  .feedback.bad { border-color: rgba(255,90,90,.35); }
+  .fb-title {
+    font-size: 20px;
+    font-weight: 800;
+    margin-bottom: 14px;
+  }
+  .feedback.ok  .fb-title { color: #4ade80; }
+  .feedback.bad .fb-title { color: #ff5a5a; }
+  .fb-text {
+    font-size: 14.5px;
+    line-height: 1.7;
+    color: #c3c8da;
+    margin-bottom: 20px;
+  }
+  .deltas { display: flex; gap: 10px; margin-bottom: 22px; flex-wrap: wrap; }
+  .delta {
+    font-size: 14px;
+    font-weight: 700;
+    padding: 9px 16px;
+    border-radius: 11px;
+    background: rgba(255,255,255,.05);
+    border: 1px solid rgba(255,255,255,.08);
+  }
+  .delta.plus  { color: #4ade80; border-color: rgba(74,222,128,.3); }
+  .delta.minus { color: #ff5a5a; border-color: rgba(255,90,90,.3); }
+  .delta.zero  { color: #9aa0b5; }
+
+  /* ---------- End screen ---------- */
+  .end { text-align: center; }
+  .end .rank-icon { font-size: 58px; line-height: 1; margin-bottom: 14px; }
+  .end h2 { font-size: clamp(21px, 5.5vw, 27px); margin-bottom: 10px; letter-spacing: -.01em; }
+  .end .rank-desc { color: #9aa0b5; font-size: 14.5px; line-height: 1.65; max-width: 460px; margin: 0 auto 26px; }
+  .end-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 26px;
+  }
+  .end-stats > div {
+    background: rgba(255,255,255,.04);
+    border: 1px solid rgba(255,255,255,.07);
+    border-radius: 14px;
+    padding: 18px 10px;
+  }
+  .end-stats .big { display: block; font-size: 24px; font-weight: 800; color: #f5c542; }
+  .end-stats .cap { font-size: 11.5px; color: #7d8399; letter-spacing: .06em; text-transform: uppercase; }
+
+  .tips {
+    text-align: left;
+    background: rgba(245,197,66,.06);
+    border: 1px solid rgba(245,197,66,.18);
+    border-radius: 16px;
+    padding: 18px 20px;
+    margin-bottom: 24px;
+    font-size: 13.5px;
+    line-height: 1.75;
+    color: #c3c8da;
+  }
+  .tips b { color: #f5c542; display: block; margin-bottom: 8px; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; }
+</style>
+<link rel="stylesheet" href="polish.css?v=4.1"></head>
+<body>
+<div class="app">
+  <div class="hud">
+    <div>💰 <span class="v" id="money">100 000</span> ₸</div>
+    <div>⭐ <span class="v" id="score">0</span> ұпай</div>
+    <div>Кезең <span class="v" id="roundNum">1</span>/<span class="v" id="total">8</span></div>
+  </div>
+  <div class="progress"><div id="bar"></div></div>
+  <div id="screen"></div>
+</div>
+
+<script src="config.js?v=4.1"></script><script src="certificate.js?v=4.1"></script><script src="game-results.js?v=4.0"></script><script>
+/* ============================================================
+   ДАННЫЕ ИГРЫ
+   ============================================================ */
+const rounds = [
+  {
+    title: "Алтын кені",
+    scenario: "WhatsApp арқылы бейтаныс менеджер жазады:\n\n«Сәлеметсіз бе! QARJY GOLD INVEST компаниясы бірегей мүмкіндік ұсынады: алтын өндіруге ақша салып, 15 күнде +40% табыс алыңыз. Кепілдік беріледі! Төлем теңгемен. Орын шектеулі, бүгін шешім қабылдау керек. Ең аз сома — 50 000 ₸. Лицензиямыз бар, бәрі ресми. Досыңызды ұсынсаңыз, 10 000 ₸ бонус аласыз».\n\nБір минуттан кейін ол әдемі сайтты, алтын құймаларының суреттерін және пікірлерді жібереді. Бірақ құжатта лицензия нөмірі жоқ, сайтта тек WhatsApp көрсетілген.",
+    options: [
+      { text: "50 000 ₸ саламын: барлық ақшам емес, тәуекелге баруға болады, табыс жоғары.", money: -50000, score: -20,
+        feedback: "Ақша алаяқтарға кетті. Басты қауіпті белгі — «15 күнде кепілді +40%»: бұл қарапайым есеппен жылына шамамен 3 000%. Заңды құрал мұндай кепілдік бермейді. Екінші белгі — бүгін шешім қабылдауға асықтыру, тексеруге уақыт бермеу." },
+      { text: "Орын барда 100 000 ₸ түгел саламын, досымды шақырып, бонус аламын.", money: -100000, score: -30,
+        feedback: "Барлық ақшаңнан айырылдың және досыңды да тарттың. Шақырғаны үшін бонус — пирамиданың классикалық белгісі: төлем жаңа қатысушылардың ақшасынан жасалады." },
+      { text: "Ақша салмаймын. Компанияны қаржы ұйымдарының тізілімінен тексеріп, лицензия нөмірін, шартты және деректемелерді сұраймын.", correct: true, money: 0, score: 25,
+        feedback: "Дұрыс! Лицензиясы бар компанияны Қаржы нарығын реттеу және дамыту агенттігінің (ҚНРДА) тізілімінен іздеуге болады. Лицензияны, БСН-ды, шартты және деректемелерді тексер." },
+      { text: "Менеджерден 10 000 ₸ сынақ жарнасына келісуін сұраймын. Төлесе, тағы саламын.", money: -10000, score: -10,
+        feedback: "Сынақ жарнасы да жоғалуы мүмкін. Алаяқтар сенімге кіріп, көбірек ақша алу үшін шағын сомаларды қабылдайды. Кейде алғашқы табысты жаңа жарналар есебінен төлейді." }
+    ]
+  },
+  {
+    title: "Үш адамды шақыр",
+    scenario: "Танысың «QARJY NETWORK» жүйесіне шақырады:\n\n«30 000 ₸ жарна төлесең, жүйеге кіресің. Шақырған әр адамнан 20% табыс аласың. Тауар сатып алудың қажеті жоқ, тек адамдарды шақыр. Мен алғашқы 40 000 ₸ шығарып алдым!»\n\nСайтта табысты адамдардың суреттері, өсу графиктері және «қабылдау 2 күннен кейін жабылады» деген таймер бар.",
+    options: [
+      { text: "Қосылып, достарымды шақырамын. Табыс шынымен бар ғой.", money: -30000, score: -25,
+        feedback: "Достарыңды шақыру құқығы үшін 30 000 ₸ төледің. Тауардан немесе қызметтен табыс жоқ, тек жаңа жарналардан. Бұл — қаржы пирамидасы." },
+      { text: "Бас тартамын. Кіру жарнасы және шақырылған адамдардан ғана табыс — қаржы пирамидасы.", correct: true, money: 0, score: 25,
+        feedback: "Дұрыс! Белгілері: кіру жарнасы, шақырған адамнан табыс, нақты тауардың болмауы, оңай ақша уәдесі. Қазақстанда қаржы пирамидасын құру үшін қылмыстық жауаптылық қарастырылған." },
+      { text: "Қосыламын, бірақ ешкімді шақырмай, ішінен қарап көремін.", money: -30000, score: -15,
+        feedback: "Жай ғана қарап көру де 30 000 ₸ тұрады. Нақты өнімсіз кіру жарнасы — қауіпті белгі. Ішінде адамдарды шақыруға қысым жасалады." },
+      { text: "Менеджерден мұның заңды екенін сұраймын.", money: 0, score: 5,
+        feedback: "Сұрау пайдалы, бірақ менеджер мүдделі тарап. Ол бұл пирамида екенін айтпауы мүмкін. Сатушыға емес, ресми тізілімдерге сүйен." }
+    ]
+  },
+  {
+    title: "Қауіпсіздік қызметі",
+    scenario: "Саған «банктің қауіпсіздік қызметі» қоңырау шалады:\n\n«Сәлеметсіз бе! Шотыңыздан күдікті ақша аудару әрекеті анықталды. Операцияны тоқтату үшін SMS-тегі кодты айтыңыз. Үлгермесек, ақша алаяқтарға кетеді. Қызметкеріміз қаражатты қауіпсіз резервтік шотқа аударуға көмектеседі».\n\nНөмір бейтаныс, бірақ экранда «Bank Service» деп тұр. Қоңырау шалушы асықтырады.",
+    options: [
+      { text: "SMS кодын айтамын, банктен қоңырау шалып тұр, шұғыл екен.", money: -80000, score: -30,
+        feedback: "SMS коды — ақшаңа қол жеткізудің кілті. Банк оны телефон арқылы сұрамайды. Шотыңнан ақшаның көп бөлігі алынды." },
+      { text: "Ақшаны «қауіпсіз шотқа» аударамын, банк сұрап тұр ғой.", money: -100000, score: -35,
+        feedback: "Бұл — алаяқтық. Нағыз банк ақшаны сақтау үшін бейтаныс шотқа аударуды сұрамайды." },
+      { text: "Тұтқаны қоямын да, картаның артындағы нөмір бойынша банкке өзім хабарласамын.", correct: true, money: 0, score: 25,
+        feedback: "Дұрыс! Тұтқаны қойып, картаның артындағы нөмірге немесе ресми қосымша арқылы банкке хабарлас. Қоңырау шалушы айтқан нөмірді пайдаланба." },
+      { text: "Операция туралы толығырақ білу үшін сөйлесе беремін.", money: 0, score: -5,
+        feedback: "Алаяқ қысымын жалғастырады, айтқан мәліметтеріңді өз пайдасына қолдануы мүмкін. Дұрысы — бірден тұтқаны қою." }
+    ]
+  },
+  {
+    title: "Көлік ұтып алдың",
+    scenario: "Телефоныңа SMS келеді:\n\n«Құттықтаймыз! Сіздің нөміріңіз QARJY LOTTERY ұтыс ойынында Toyota Camry автокөлігін ұтып алды. Сыйлықты алу үшін qarjy-prize.kz сілтемесі арқылы 45 000 ₸ салық төлеңіз. Мерзімі — 24 сағат».\n\nСен ешқандай ұтыс ойынына қатысқан жоқсың.",
+    options: [
+      { text: "45 000 ₸ салық төлеймін, көлік әлдеқайда қымбат.", money: -45000, score: -25,
+        feedback: "Ақша алаяқтарға кетті. Ұтысты алу үшін алдын ала ақы талап ету — алаяқтықтың қауіпті белгісі." },
+      { text: "SMS-ті өшіремін және сілтемені ашпаймын.", correct: true, money: 0, score: 20,
+        feedback: "Дұрыс! «Ұттыңыз — салықты немесе жеткізу ақысын төлеңіз» — кең тараған алаяқтық. Қатыспаған ұтыс ойынында ұту мүмкін емес." },
+      { text: "Сілтемені ашамын, бірақ ақша төлемеймін.", money: 0, score: 5,
+        feedback: "Төлемегенің дұрыс, бірақ сілтеме фишингтік сайтқа апаруы немесе зиянды бағдарлама орнатуға себеп болуы мүмкін. Оны ашпаған қауіпсіз." },
+      { text: "SMS-тегі нөмірге қоңырау шалып, анықтаймын.", money: 0, score: -10,
+        feedback: "SMS-тегі нөмір алаяқтікі болуы мүмкін. Ол төлем жасауға тағы да үгіттейді. Күдікті хабарламадағы байланыс деректерін пайдаланба." }
+    ]
+  },
+  {
+    title: "Лицензия көрсетілген",
+    scenario: "Instagram желісіндегі жарнама:\n\n«QARJY INVEST — БАӘ жылжымайтын мүлкіне инвестиция. Жылдық табыстылық 15%. ҚНРДА лицензиясы № 12-3456-А. Жарна 60 000 ₸-ден басталады. Төлем ай сайын».\n\nСайт сенімді көрінеді: Астанадағы кеңсе, команда, құжаттар. Лицензия нөмірі сайттың төменгі жағында ұсақ әріппен көрсетілген.",
+    options: [
+      { text: "60 000 ₸ саламын: лицензия, құжаттар бар, сайты сенімді.", money: -60000, score: -20,
+        feedback: "Лицензия нөмірі жалған болып шықты. Алаяқтар ешкім тексермейді деп үміттеніп, жалған нөмірді жиі жазады." },
+      { text: "Лицензия нөмірін ҚНРДА немесе Ұлттық банктің ресми тізілімінен тексеремін.", correct: true, money: 0, score: 25,
+        feedback: "Дұрыс! Лицензияны реттеушінің ресми тізілімінен тексеру керек. Компания ол жерде жоқ болса, әдемі сайтқа сенбе." },
+      { text: "Интернеттегі пікірлерді оқып, соларға қарап шешемін.", money: 0, score: 5,
+        feedback: "Пікірлерді сатып алуға немесе жасанды көбейтуге болады. Лицензия туралы сенімді дереккөз — реттеушінің ресми тізілімі." },
+      { text: "Алдымен 20 000 ₸ салып, іс жүзінде тексеремін.", money: -20000, score: -12,
+        feedback: "Шағын жарнаның өзі алаяқтарға кетуі мүмкін. Ақша салу — компанияны тексеру тәсілі емес." }
+    ]
+  },
+  {
+    title: "Криптовалютаны екі еселеу",
+    scenario: "«QARJY CRYPTO» Telegram арнасында хабарлама:\n\n«Ірі биржаның акциясы! Әмиянға 50 000 ₸-ден бастап USDT жібер — екі есе қайтарамыз. Тек бүгін, іске қосылу құрметіне. 20 орын қалды!»\n\nАрнада 50 мың жазылушы бар. Пікірлерде «төлемдердің» скриншоттары көрсетілген.",
+    options: [
+      { text: "50 000 ₸ жіберемін, биржа акция өткізіп жатыр, екі есе қайтарады.", money: -50000, score: -25,
+        feedback: "Ақша жібердің, ештеңе алмадың. «Екі еселеу» — кең тараған алаяқтық тәсіл." },
+      { text: "Тексеру үшін 5 000 ₸ жіберемін, қайтарса, көбірек жіберемін.", money: -5000, score: -15,
+        feedback: "5 000 ₸ де алаяқтарға кетеді. Тексеру аударымы — тексеру емес. Жазылушылар мен төлем скриншоттарын сатып алуға болады." },
+      { text: "Ештеңе жібермеймін. «Екі еселеу» — классикалық алаяқтық тәсіл.", correct: true, money: 0, score: 25,
+        feedback: "Дұрыс! Ақшаны екі еселеуді уәде етсе, сенбе. Нағыз биржалар жеке хабарламада акция үшін криптовалюта жіберуді сұрамайды." },
+      { text: "Акцияны Telegram-нан емес, биржаның ресми сайтынан тексеремін.", money: 0, score: 10,
+        feedback: "Дұрыс бағыт! Нағыз акция ақшаны кейін қайтару үшін алдын ала аударуды талап етпеуі керек." }
+    ]
+  },
+  {
+    title: "Бас тартусыз несие",
+    scenario: "Жарнама: «QARJY CREDIT — 500 000 ₸ несие, бас тартусыз, 0%, 15 минутта!»\n\nӨтінімді толтырған соң бір минуттан кейін қоңырау шалып: «Мақұлданды! 15 000 ₸ сақтандыру ақысын төлесеңіз, ақша бірден картаңызға түседі» дейді.",
+    options: [
+      { text: "15 000 ₸ төлеп, 500 000 ₸ аламын. Тиімді ғой.", money: -15000, score: -25,
+        feedback: "15 000 ₸ төледің, бірақ несие алмадың. Несие беру үшін алдын ала ақша сұрау — қауіпті белгі." },
+      { text: "Бас тартамын. Нағыз кредитор несие беру үшін күдікті алдын ала төлем сұрамайды.", correct: true, money: 0, score: 25,
+        feedback: "Дұрыс! «Алдын ала төлеммен бас тартусыз несие» — алаяқтық белгісі. Заңды ұйымның төлемдері шартта көрсетіледі." },
+      { text: "Төлеймін, кейін сот арқылы ақшамды қайтаруды талап етемін.", money: -15000, score: -20,
+        feedback: "Алаяқтар төлемнен кейін жоғалып кетуі мүмкін. Ақшаны қайтару қиын болуы ықтимал, сондықтан алдын ала төлем жасама." },
+      { text: "Төлемес бұрын компанияны ресми тізілімнен тексеремін.", money: 0, score: 10,
+        feedback: "Лицензияны тексеру дұрыс қадам. Несие алу үшін белгісіз адамға алдын ала ақша аударма." }
+    ]
+  },
+  {
+    title: "Маған төлеп қойды!",
+    scenario: "Құрбың Айгерім айтады:\n\n«QARJY CAPITAL компаниясына 50 000 ₸ салдым — бір айдан кейін 30% алып, ақшамды шығарып алдым! Екі рет болды. Бірге қатысайық, кемінде 80 000 ₸ салу керек».\n\nОл аударымның скриншотын көрсетеді. Компания «биржада сауда жасау есебінен» айына 30% уәде етеді.",
+    options: [
+      { text: "80 000 ₸ саламын. Құрбыма төлеген, демек жұмыс істейді.", money: -80000, score: -30,
+        feedback: "80 000 ₸-ні пирамидаға салдың. Құрбыңа төлем жасалғаны адалдықтың дәлелі емес: алғашқы қатысушыларға кейінгілердің жарнасынан төленуі мүмкін." },
+      { text: "Бас тартамын. Жаңа қатысушылар есебінен алғашқы төлемдер — пирамиданың белгісі.", correct: true, money: 0, score: 30,
+        feedback: "Дұрыс! Алғашқы қатысушыларға жаңаларының есебінен төлеу — Понци схемасы. Жаңа салымшылар азайғанда, көпшілік ақшасынан айырылады. Айына 30% — күрделі пайызбен жылына шамамен 2 230% өсім, өте күмәнді." },
+      { text: "20 000 ₸ саламын, сома аз, тәуекелге барамын.", money: -20000, score: -15,
+        feedback: "20 000 ₸ де пирамидаға кетуі мүмкін. «Шағын сома» — алаяқтар жиі пайдаланатын сылтау." },
+      { text: "Құрбымнан қанша адам шақырғанын сұраймын.", money: 0, score: 5,
+        feedback: "Мәліметті анықтау орынды, бірақ құрбыңның жауабы тексеру емес. Алғашқы төлемдер Понци схемасына тән болуы мүмкін. Компанияны реттеушінің ресми тізілімінен тексер." }
+    ]
+  }
+];
+
+/* ============================================================
+   СОСТОЯНИЕ И ЛОГИКА
+   ============================================================ */
+let state = { money: 100000, score: 0, round: 0 };
+
+const screenEl  = document.getElementById('screen');
+const moneyEl   = document.getElementById('money');
+const scoreEl   = document.getElementById('score');
+const roundEl   = document.getElementById('roundNum');
+const totalEl   = document.getElementById('total');
+const barEl     = document.getElementById('bar');
+
+totalEl.textContent = rounds.length;
+
+function fmt(n) {
+  return Math.round(n).toLocaleString('ru-RU').replace(/\u00A0/g, ' ');
+}
+
+function updateHUD() {
+  moneyEl.textContent = fmt(state.money);
+  scoreEl.textContent = state.score;
+  roundEl.textContent = Math.min(state.round + 1, rounds.length);
+  barEl.style.width = (state.round / rounds.length * 100) + '%';
+}
+
+/* ---------- Старт ---------- */
+function renderStart() {
+  screenEl.innerHTML = `
+    <div class="card hero">
+      <div class="badge">🎯 Қаржылық қауіпсіздік</div>
+      <h1>QARJY QUEST</h1>
+      <div class="subtitle">Қаржы пирамидасын әшкерелеушілер</div>
+      <p class="desc">
+        Ойын басында сенде <b>100 000 ₸</b>. Сені <b>8 күдікті ұсыныс</b> —
+        — «алтын» инвестициялардан «банк» қоңырауларына дейін — күтеді.
+        Дұрыс шешім үшін ұпай беріледі, қате үшін виртуалды ақша азаяды.
+        Барлық ақшаңды сақтап, <b>қаржылық қауіпсіздік сарапшысы</b> бола аласың ба?
+      </p>
+      <div class="start-stats">
+        <div><span class="big">100 000 ₸</span><span class="cap">бастапқы капитал</span></div>
+        <div><span class="big">8</span><span class="cap">сынақ</span></div>
+        <div><span class="big">200</span><span class="cap">ең көп ұпай</span></div>
+      </div>
+      <button class="btn primary" id="startBtn">Ойынды бастау →</button>
+    </div>
+  `;
+  document.getElementById('startBtn').onclick = startGame;
+}
+
+function startGame() {
+  state = { money: 100000, score: 0, round: 0 };
+  updateHUD();
+  renderRound();
+}
+
+/* ---------- Кезең ---------- */
+function renderRound() {
+  const r = rounds[state.round];
+  updateHUD();
+
+  const letters = ['A', 'B', 'C', 'D'];
+  const optsHtml = r.options.map((o, i) => `
+    <button class="opt" data-i="${i}">
+      <span class="letter">${letters[i]}</span>
+      <span class="opt-text">${o.text}</span>
+    </button>
+  `).join('');
+
+  screenEl.innerHTML = `
+    <div class="card">
+      <div class="round-label">Кезең ${state.round + 1} / ${rounds.length}</div>
+      <div class="round-title">${r.title}</div>
+      <div class="scenario">${r.scenario}</div>
+      <div class="question">Не істейсің?</div>
+      <div class="options">${optsHtml}</div>
+    </div>
+  `;
+
+  screenEl.querySelectorAll('.opt').forEach(btn => {
+    btn.addEventListener('click', () => choose(parseInt(btn.dataset.i, 10)));
+  });
+}
+
+/* ---------- Выбор ---------- */
+function choose(idx) {
+  const r = rounds[state.round];
+  const opt = r.options[idx];
+
+  const beforeMoney = state.money;
+  const beforeScore = state.score;
+
+  state.money = Math.max(0, state.money + opt.money);
+  state.score = Math.max(0, state.score + opt.score);
+
+  const dMoney = state.money - beforeMoney;
+  const dScore = state.score - beforeScore;
+
+  updateHUD();
+  renderFeedback(opt, dMoney, dScore);
+}
+
+/* ---------- Фидбэк ---------- */
+function renderFeedback(opt, dMoney, dScore) {
+  const ok = !!opt.correct;
+
+  const moneyCls = dMoney > 0 ? 'plus' : dMoney < 0 ? 'minus' : 'zero';
+  const scoreCls = dScore > 0 ? 'plus' : dScore < 0 ? 'minus' : 'zero';
+  const moneyTxt = (dMoney > 0 ? '+' : '') + fmt(dMoney) + ' ₸';
+  const scoreTxt = (dScore > 0 ? '+' : '') + dScore;
+
+  const isLast = state.round === rounds.length - 1;
+
+  screenEl.innerHTML = `
+    <div class="card feedback ${ok ? 'ok' : 'bad'}">
+      <div class="fb-title">${ok ? '✅ Дұрыс!' : '❌ Қате'}</div>
+      <p class="fb-text">${opt.feedback}</p>
+      <div class="deltas">
+        <div class="delta ${moneyCls}">💰 ${moneyTxt}</div>
+        <div class="delta ${scoreCls}">⭐ ${scoreTxt} ұпай</div>
+      </div>
+      <button class="btn primary" id="nextBtn">${isLast ? 'Нәтижені көрсету →' : 'Келесі →'}</button>
+    </div>
+  `;
+
+  document.getElementById('nextBtn').onclick = nextRound;
+}
+
+function nextRound() {
+  state.round++;
+  if (state.round >= rounds.length) {
+    renderEnd();
+  } else {
+    renderRound();
+  }
+}
+
+/* ---------- Финал ---------- */
+function getRank() {
+  const s = state.score, m = state.money;
+  if (s >= 180 && m >= 100000)
+    return { icon: '🏆', title: 'Қаржылық қауіпсіздік сарапшысы',
+             desc: 'Алаяқтық схемаларды бірден танып, ақшаңды сақтадың. Енді кеңесің өзгелердің жинағын сақтауға көмектеседі.' };
+  if (s >= 140 && m >= 80000)
+    return { icon: '🥇', title: 'Тәжірибелі детектив',
+             desc: 'Алаяқтардың айлаларын жақсы байқап, ақшаңды сақтай аласың. Кейбір тұстарға әлі назар аудар.' };
+  if (s >= 90 && m >= 50000)
+    return { icon: '🥈', title: 'Сақ инвестор',
+             desc: 'Күдікті белгілерді байқайсың, бірақ кейде әдемі уәдеге сенесің. Асықпа, ресми тізілімдерден тексер.' };
+  if (s >= 40)
+    return { icon: '🥉', title: 'Бастауыш детектив',
+             desc: 'Пирамида мен инвестицияны ажыратуды үйреніп жүрсің. Бұл ойындағы қателер виртуалды ақшаға ғана әсер етеді.' };
+  return { icon: '🎯', title: 'Қосымша тәжірибе қажет',
+           desc: 'Алаяқтар асықтырып, сенімге кіргісі келеді. Енді олардың айлаларын білесің — алған біліміңді қолдан.' };
+}
+
+function renderEnd() {window.QG_recordResult?.("text.html",state.score);window.QG_certificateRecord?.("text.html",state.score);
+  barEl.style.width = '100%';
+  roundEl.textContent = rounds.length;
+  const rank = getRank();
+
+  screenEl.innerHTML = `
+    <div class="card end">
+      <div class="rank-icon">${rank.icon}</div>
+      <h2>${rank.title}</h2>
+      <p class="rank-desc">${rank.desc}</p>
+
+      <div class="end-stats">
+        <div><span class="big">${fmt(state.money)} ₸</span><span class="cap">сақталды</span></div>
+        <div><span class="big">${state.score}</span><span class="cap">200 ұпайдың ішінен</span></div>
+      </div>
+
+      <div class="tips">
+        <b>Есіңде сақта</b>
+        • «Кепілді» жоғары табыс уәдесі — алаяқтық белгісі.<br>
+        • Алдын ала ақша (салық, сақтандыру, сынақ жарнасы) сұраса, бас тарт.<br>
+        • «Бүгін шеш» деп асықтырса, тексеруге уақыт бөл.<br>
+        • SMS кодын айтпа және «қауіпсіз шотқа» ақша аударма.<br>
+        • Лицензияны компания сайтынан емес, ҚНРДА немесе Ұлттық банктің ресми тізілімінен тексер.<br>
+        • Алғашқы қатысушыларға төлем — адалдықтың дәлелі емес, пирамида белгісі болуы мүмкін.
+      </div>
+
+      <button class="btn primary" id="restartBtn">Қайта ойнау ↻</button>
+    </div>
+  `;
+
+  document.getElementById('restartBtn').onclick = () => {
+    state = { money: 100000, score: 0, round: 0 };
+    updateHUD();
+    renderStart();
+  };
+}
+
+/* ---------- Инициализация ---------- */
+updateHUD();
+renderStart();
+</script>
+<style>.qg-back{position:fixed;z-index:9999;bottom:max(12px,env(safe-area-inset-bottom));left:12px;display:inline-flex;align-items:center;gap:7px;text-decoration:none!important;font:700 13px/1.2 system-ui,sans-serif;color:#eaf7ff!important;background:#13263a;border:1px solid #55728a;border-radius:12px;padding:12px 15px;box-shadow:0 4px 20px #0005}.qg-back:focus-visible{outline:3px solid #79ebc6;outline-offset:3px}body{padding-bottom:76px!important}</style><a class="qg-back" href="index-kk.html" aria-label="Ойындар тізіміне оралу">← Барлық ойындар</a><script src="performance.js?v=4.0"></script><script src="language.js?v=4.1"></script></body>
+</html>
