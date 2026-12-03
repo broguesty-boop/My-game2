@@ -15,7 +15,7 @@ function updateProgress(){
  const completed=new Set(id?read('qarjy-certificates-v1:'+mode,[]).filter(x=>x.id===id).map(x=>x.game):[]);
  let count=0;
  for(const card of cards){
-  const link=card.querySelector('.play'),name=link?.getAttribute('href')?.split('?')[0].replace('text-kk.html','text.html');
+  const link=card.querySelector('.play'),name=link?.getAttribute('href')?.split('?')[0].replace('text-kk.html','text.html').replace('game2-kk.html','game2.html');
   const yes=completed.has(name);if(yes)count++;
   let badge=card.querySelector('.qg5-complete');
   if(yes&&!badge){badge=d.createElement('span');badge.className='qg5-complete';badge.textContent=tr('✓ Игра завершена','✓ Ойын аяқталды');card.querySelector('.content').prepend(badge)}
