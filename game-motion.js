@@ -12,7 +12,7 @@ function reveal(el){
  motion.set(el,a);
 }
 function schedule(el){if(!el||frames.has(el)||!allow())return;frames.set(el,requestAnimationFrame(()=>{frames.delete(el);reveal(el)}))}
-const page=location.pathname.split('/').pop();
+const page=location.pathname.split('/').pop().replace('game2-kk.html','game2.html');
 const childIds={
  'text.html':['screen'],'text-kk.html':['screen'],'game2.html':['choices-container','quiz-choices'],'game3.html':['answers','finalStats'],'game4.html':['gameContent'],'qarjy_quest_deluxe.html':['choices','report']
 }[page]||[];
