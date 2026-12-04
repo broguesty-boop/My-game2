@@ -987,7 +987,7 @@
         <div class="hero-badge">🔍 Детектив симуляторы және викторина</div>
         <h1>QARJY QUEST:<br>Қаржылық пирамидаларды әшкереле</h1>
         <p class="subtitle">
-          Шотыңда <strong>100 000 теңге</strong> бар. Күмәнді ұсыныстарды зертте, деректер базасынан айғақтарды тексер, қаржы пирамидаларын әшкереле және шынайы инвестицияны алаяқтықтан ажырат!
+          Шотыңда <strong>100 000 теңге</strong> бар. Күмәнді ұсыныстарды зертте, деректер базасынан айғақтарды тексер, қаржылық пирамидаларын әшкереле және шынайы инвестицияны алаяқтықтан ажырат!
         </p>
 
         <div class="features-grid">
@@ -1256,7 +1256,7 @@
         "label": "ҚНРДА лицензиясын тексеру",
         "type": "danger",
         "badge": "Қауіпті белгі",
-        "text": "Ойын сценарийінде «Altyn-Crypto Club» компаниясы ҚР ҚНРДА лицензия берген ұйымдар тізімінде жоқ. Осыған ұқсас жобада қаржы пирамидасының белгілері бар."
+        "text": "Ойын сценарийінде «Altyn-Crypto Club» компаниясы ҚР ҚНРДА лицензия берген ұйымдар тізімінде жоқ. Осыған ұқсас жобада қаржылық пирамидасының белгілері бар."
       },
       {
         "icon": "📊",
@@ -1279,8 +1279,8 @@
         "outcome": "bad",
         "moneyDelta": -50000,
         "pointsDelta": 0,
-        "verdict": "Қаржы пирамидасының тұзағына түстің!",
-        "explanation": "4 күннен кейін клубтың чаты жабылып, сайты ашылмай қалды. Арман да алданып, ақшасынан айырылды. Қаржы пирамидалары сенімге кіру үшін басында әдейі аздап ақша төлейді.",
+        "verdict": "Қаржылық пирамидасының тұзағына түстің!",
+        "explanation": "4 күннен кейін клубтың чаты жабылып, сайты ашылмай қалды. Арман да алданып, ақшасынан айырылды. Қаржылық пирамидалары сенімге кіру үшін басында әдейі аздап ақша төлейді.",
         "lesson": "Досың немесе танымал блогер ұсынса да, бұл жобаның сенімді екенін білдірмейді. Әрдайым лицензиясын тексеріп, табыстың қайдан келетінін түсініп ал."
       },
       {
@@ -1297,7 +1297,7 @@
         "outcome": "good",
         "moneyDelta": 0,
         "pointsDelta": 150,
-        "verdict": "Істің беті ашылды! Қаржы пирамидасы тоқтатылды.",
+        "verdict": "Істің беті ашылды! Қаржылық пирамидасы тоқтатылды.",
         "explanation": "Сен негізгі белгілерді дәл таныдың: күніне 3% табысқа кепілдік беру, келісімшарт пен лицензияның болмауы, достарыңды шақырғаның үшін 20% сыйақы және асықтыру.",
         "lesson": "Нағыз инвестицияда тұрақты әрі тым жоғары табысқа ешкім кепілдік бермейді."
       }
@@ -1841,11 +1841,11 @@ const QUIZ_QUESTIONS = [
         updateHUD(-penalty, 0);
 
         fb.className = "feedback-box show feedback-bad";
-        $("quiz-verdict-title").textContent = "❌ Сынақтағы қате!";
+        $("quiz-verdict-title").textContent = "❌ Қате жауап!";
         $("quiz-deltas").innerHTML = `<span class="delta-chip delta-neg">-${formatMoney(penalty)}</span>`;
       }
 
-      $("quiz-verdict-text").textContent = isCorrect ? q.explanation : ("Дұрыс жауап: " + q.options[q.correct] + ". " + q.explanation);
+      $("quiz-verdict-text").textContent = isCorrect ? q.explanation : ("Дұрыс жауап: " + q.options[q.correct] + ". Түсіндірме: " + q.explanation);
 
       const nextBtn = $("btn-quiz-next");
       if (state.bankrupt || state.quizIndex === QUIZ_QUESTIONS.length - 1) {
@@ -1954,5 +1954,5 @@ const QUIZ_QUESTIONS = [
       if (Sound.enabled) Sound.play("click");
     });
   </script>
-<style>.qg-back{position:fixed;z-index:9999;bottom:max(12px,env(safe-area-inset-bottom));left:12px;display:inline-flex;align-items:center;gap:7px;text-decoration:none!important;font:700 13px/1.2 system-ui,sans-serif;color:#eaf7ff!important;background:#13263a;border:1px solid #55728a;border-radius:12px;padding:12px 15px;box-shadow:0 4px 20px #0005}.qg-back:focus-visible{outline:3px solid #79ebc6;outline-offset:3px}body{padding-bottom:76px!important}</style><a class="qg-back" href="index-kk.html" aria-label="Ойындар тізіміне оралу">← Барлық ойындар</a><script src="performance.js?v=4.0"></script><script src="language.js?v=4.1"></script><script src="game-motion.js?v=7.1"></script></body>
+<style>.qg-back{position:relative;margin:16px 12px 24px;display:inline-flex;align-items:center;gap:7px;text-decoration:none!important;font:700 13px/1.2 system-ui,sans-serif;color:#eaf7ff!important;background:#13263a;border:1px solid #55728a;border-radius:12px;padding:12px 15px;box-shadow:0 4px 20px #0005}.qg-back:focus-visible{outline:3px solid #79ebc6;outline-offset:3px}body{padding-bottom:16px!important}</style><a class="qg-back" href="index-kk.html" aria-label="Ойындар тізіміне оралу">← Барлық ойындар</a><script src="performance.js?v=4.0"></script><script src="language.js?v=4.1"></script><script src="game-motion.js?v=7.1"></script></body>
 </html>
