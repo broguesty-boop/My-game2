@@ -23,7 +23,7 @@ function draw(){
  const when=all?new Date(Math.max(...dates)):new Date(row.at);
  const date=Number.isFinite(when.getTime())?when.toLocaleDateString(k?'kk-KZ':'ru-RU'):'—';
  const score=all?rows.reduce((n,r)=>n+(Number.isSafeInteger(r.score)?r.score:0),0):row.score;
- const svg=window.QG_awardSVG({kk:!!k,award,name:String(p.last||'')+' '+String(p.first||''),games:all?5:1,score,date,gameName:all?'':names[row.game][k]});
+ const svg=window.QG_awardSVG({kk:!!k,award,name:String(p.last||'')+' '+String(p.first||''),games:rows.length,score,date,gameName:all?'':names[row.game][k]});
  const id=++serial,img=new Image();ready=false;download.disabled=print.disabled=true;
  img.onload=()=>{if(id!==serial)return;ctx.clearRect(0,0,canvas.width,canvas.height);ctx.drawImage(img,0,0,canvas.width,canvas.height);ready=true;download.disabled=print.disabled=false;list.textContent=''};
  img.onerror=()=>{if(id===serial)list.textContent=tr('Не удалось отрисовать награду. Обнови страницу.','Марапатты көрсету мүмкін болмады. Бетті жаңарт.')};
