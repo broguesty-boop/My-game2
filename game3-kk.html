@@ -794,7 +794,7 @@
           <section class="evidence-panel">
             <h3 class="panel-title">
               <span>🔎 Айғақтарды тап</span>
-              <span class="bonus">+10 ұпай әр айғақ үшін</span>
+              <span class="bonus">Әр айғақ үшін +10 ұпай</span>
             </h3>
             <p class="panel-description">
               Тек нақты қауіпті белгілерді таңда. Бұл қадам міндетті емес.
@@ -1307,7 +1307,7 @@
         state.cluesFound += 1;
         button.classList.add("is-flag");
         mark.textContent = "+10";
-        $("evidenceStatus").textContent = `✓ ${item.note} 10 ұпай алынды.`;
+        $("evidenceStatus").textContent = `✓ ${item.note} 10 ұпай қосылды.`;
       } else {
         button.classList.add("is-neutral");
         mark.textContent = "—";
@@ -1470,5 +1470,5 @@
     $("restartBtn").addEventListener("click", startGame);
     $("nextBtn").addEventListener("click", nextCase);
   </script>
-<style>.qg-back{position:fixed;z-index:9999;bottom:max(12px,env(safe-area-inset-bottom));left:12px;display:inline-flex;align-items:center;gap:7px;text-decoration:none!important;font:700 13px/1.2 system-ui,sans-serif;color:#eaf7ff!important;background:#13263a;border:1px solid #55728a;border-radius:12px;padding:12px 15px;box-shadow:0 4px 20px #0005}.qg-back:focus-visible{outline:3px solid #79ebc6;outline-offset:3px}body{padding-bottom:76px!important}</style><a class="qg-back" href="index-kk.html" aria-label="Ойындар тізіміне оралу">← Барлық ойындар</a><script src="performance.js?v=4.0"></script><script src="language.js?v=4.1"></script><script src="game-motion.js?v=7.1"></script></body>
+<style>.qg-back{position:relative;margin:16px 12px 24px;display:inline-flex;align-items:center;gap:7px;text-decoration:none!important;font:700 13px/1.2 system-ui,sans-serif;color:#eaf7ff!important;background:#13263a;border:1px solid #55728a;border-radius:12px;padding:12px 15px;box-shadow:0 4px 20px #0005}.qg-back:focus-visible{outline:3px solid #79ebc6;outline-offset:3px}body{padding-bottom:16px!important}</style><a class="qg-back" href="index-kk.html" aria-label="Ойындар тізіміне оралу">← Барлық ойындар</a><script src="performance.js?v=4.0"></script><script src="language.js?v=4.1"></script><script src="game-motion.js?v=7.1"></script></body>
 </html>
