@@ -1,6 +1,6 @@
 (()=>{
 const cfg=window.QARJY_CONFIG||{},mode=cfg.supabaseUrl&&cfg.publicKey?'online':'demo',pk='qarjy-participants-v2:'+mode,ck='qarjy-certificates-v1:'+mode;
-const names={'text.html':['Быстрая викторина','Жедел викторина'],'game2.html':['Академия детектива','Детектив академиясы'],'game3.html':['Деньги под защитой','Ақша қорғауда'],'game4.html':['Финансовый вызов','Қаржылық сын-қатер'],'qarjy_quest_deluxe.html':['Досье финансового детектива','Қаржы детективінің деректері']};
+const names={'text.html':['Быстрая викторина','Жедел викторина'],'game2.html':['Академия детектива','Детектив академиясы'],'game3.html':['Деньги под защитой','Ақша қорғауда'],'game4.html':['Финансовый вызов','Қаржылық сын-қатер'],'qarjy_quest_deluxe.html':['Досье финансового детектива','Қаржы детективінің іс материалдары']};
 function read(k,f){try{return JSON.parse(localStorage.getItem(k))||f}catch{return f}}
 function current(){const s=read(pk,{});return s.players?.find(p=>p.id===s.active&&p.confirmed)}
 function lang(){try{const explicit=new URLSearchParams(location.search).get('lang');if(explicit==='ru'||explicit==='kk')return explicit==='kk'?1:0;return document.documentElement.lang==='kk'||localStorage.getItem('qarjy-lang')==='kk'?1:0}catch{return 0}}
