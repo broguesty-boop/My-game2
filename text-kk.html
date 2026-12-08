@@ -604,6 +604,7 @@ function startGame() {
 
 /* ---------- Кезең ---------- */
 function renderRound() {
+  state.answered = false;
   const r = rounds[state.round];
   updateHUD();
 
@@ -632,8 +633,11 @@ function renderRound() {
 
 /* ---------- Выбор ---------- */
 function choose(idx) {
+  if (state.answered) return;
   const r = rounds[state.round];
-  const opt = r.options[idx];
+  const opt = r?.options[idx];
+  if (!opt) return;
+  state.answered = true;
 
   const beforeMoney = state.money;
   const beforeScore = state.score;
@@ -662,7 +666,7 @@ function renderFeedback(opt, dMoney, dScore) {
   screenEl.innerHTML = `
     <div class="card feedback ${ok ? 'ok' : 'bad'}">
       <div class="fb-title">${ok ? '✅ Дұрыс!' : '❌ Қате'}</div>
-      <p class="fb-text">${opt.feedback}</p>
+      <p class="fb-text">${opt.feedback}</p>${ok ? '' : '<p class="fb-text"><strong>Дұрыс жауап: </strong>'+rounds[state.round].options.find(o=>o.correct).text+'</p>'}
       <div class="deltas">
         <div class="delta ${moneyCls}">💰 ${moneyTxt}</div>
         <div class="delta ${scoreCls}">⭐ ${scoreTxt} ұпай</div>
