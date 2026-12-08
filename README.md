@@ -21,3 +21,7 @@ Update 3.0.
 
 ## International source review (7.7)
 The optional international resources section links to English-language originals from OECD/EU, SEC, FTC, FBI, FCA and Scamwatch. These are general educational references, not Kazakhstan legal guidance. Existing RU/KK game content and scoring are unchanged by this release. Shared UI styles improve target size, visible focus, wrapping, mobile navigation and reduced-motion handling, informed by [WCAG 2.2](https://www.w3.org/TR/WCAG22/). This is not a claim of full WCAG conformity.
+
+
+## School edition 8.0
+Главные страницы используют editorial.css; игровые страницы, сертификаты и администрирование — school-games.css. Сохранены прежние сценарии, подсчёт результатов, URL и протокол Supabase. Перед публикацией для школьников проверьте законность сбора ФИО, согласия законных представителей и место хранения данных. Клиентские результаты и сертификаты не являются защищённым экзаменационным подтверждением; публичный рейтинг требует проверки администратором. Не используйте настоящие данные для тестирования.

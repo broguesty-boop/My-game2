@@ -280,11 +280,11 @@
   }
   .tips b { color: #f5c542; display: block; margin-bottom: 8px; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; }
 </style>
-<link rel="stylesheet" href="polish.css?v=4.1"><link rel="stylesheet" href="aurora.css?v=7.7"><style>#quiz-verdict-text{white-space:pre-line;overflow-wrap:anywhere}.qg-back{max-width:calc(100% - 24px)}@media(max-width:700px){.qg-back{position:relative!important;inset:auto!important;display:inline-flex!important;margin:12px!important}.qg-cert-float{position:relative!important;inset:auto!important;display:table!important;margin:12px!important}}</style></head>
+<link rel="stylesheet" href="polish.css?v=4.1"><link rel="stylesheet" href="aurora.css?v=7.7"><link rel="stylesheet" href="school-games.css?v=8.0"><style>#quiz-verdict-text{white-space:pre-line;overflow-wrap:anywhere}.qg-back{max-width:calc(100% - 24px)}@media(max-width:700px){.qg-back{position:relative!important;inset:auto!important;display:inline-flex!important;margin:12px!important}.qg-cert-float{position:relative!important;inset:auto!important;display:table!important;margin:12px!important}}</style></head>
 <body class="qg5-game">
 <div class="app">
   <div class="hud">
-    <div>💰 <span class="v" id="money">100 000</span> ₸</div>
+    <div> <span class="v" id="money">100 000</span> ₸</div>
     <div>⭐ <span class="v" id="score">0</span> ұпай</div>
     <div>Кезең <span class="v" id="roundNum">1</span>/<span class="v" id="total">8</span></div>
   </div>
@@ -292,7 +292,7 @@
   <div id="screen"></div>
 </div>
 
-<script src="config.js?v=4.1"></script><script src="certificate.js?v=7.5"></script><script src="game-results.js?v=4.1"></script><script>
+<script src="config.js?v=4.1"></script><script src="certificate.js?v=7.5"></script><script src="game-results.js?v=8.0"></script><script>
 /* ============================================================
    ДАННЫЕ ИГРЫ
    ============================================================ */
@@ -576,7 +576,7 @@ function updateHUD() {
 function renderStart() {
   screenEl.innerHTML = `
     <div class="card hero">
-      <div class="badge">🎯 Қаржылық қауіпсіздік</div>
+      <div class="badge"> Қаржылық қауіпсіздік</div>
       <h1>QARJY QUEST</h1>
       <div class="subtitle">Қаржылық пирамидаларды әшкерелеушілер</div>
       <p class="desc">
@@ -665,10 +665,10 @@ function renderFeedback(opt, dMoney, dScore) {
 
   screenEl.innerHTML = `
     <div class="card feedback ${ok ? 'ok' : 'bad'}" role="status" aria-live="polite">
-      <div class="fb-title">${ok ? '✅ Дұрыс!' : '❌ Қате'}</div>
+      <div class="fb-title">${ok ? '✓ Дұрыс!' : '× Қате'}</div>
       <p class="fb-text">${opt.feedback}</p>${ok ? '' : '<p class="fb-text"><strong>Дұрыс жауап: </strong>'+rounds[state.round].options.find(o=>o.correct).text+'</p>'}
       <div class="deltas">
-        <div class="delta ${moneyCls}">💰 ${moneyTxt}</div>
+        <div class="delta ${moneyCls}"> ${moneyTxt}</div>
         <div class="delta ${scoreCls}">⭐ ${scoreTxt} ұпай</div>
       </div>
       <button class="btn primary" id="nextBtn">${isLast ? 'Нәтижені көрсету →' : 'Келесі →'}</button>
@@ -691,18 +691,18 @@ function nextRound() {
 function getRank() {
   const s = state.score, m = state.money;
   if (s >= 180 && m >= 100000)
-    return { icon: '🏆', title: 'Қаржылық қауіпсіздік сарапшысы',
+    return { icon: '', title: 'Қаржылық қауіпсіздік сарапшысы',
              desc: 'Алаяқтық схемаларды бірден танып, ақшаңды сақтадың. Енді кеңесің өзгелердің жинағын сақтауға көмектеседі.' };
   if (s >= 140 && m >= 80000)
-    return { icon: '🥇', title: 'Тәжірибелі детектив',
+    return { icon: '', title: 'Тәжірибелі детектив',
              desc: 'Алаяқтардың айлаларын жақсы байқап, ақшаңды сақтай аласың. Кейбір тұстарға әлі назар аудар.' };
   if (s >= 90 && m >= 50000)
-    return { icon: '🥈', title: 'Сақ инвестор',
+    return { icon: '', title: 'Сақ инвестор',
              desc: 'Күдікті белгілерді байқайсың, бірақ кейде әдемі уәдеге сенесің. Асықпа, ресми тізілімдерден тексер.' };
   if (s >= 40)
-    return { icon: '🥉', title: 'Бастауыш детектив',
+    return { icon: '', title: 'Бастауыш детектив',
              desc: 'Пирамида мен инвестицияны ажыратуды үйреніп жүрсің. Бұл ойындағы қателер виртуалды ақшаға ғана әсер етеді.' };
-  return { icon: '🎯', title: 'Қосымша тәжірибе қажет',
+  return { icon: '', title: 'Қосымша тәжірибе қажет',
            desc: 'Алаяқтар асықтырып, сенімге кіргісі келеді. Енді олардың айлаларын білесің — алған біліміңді қолдан.' };
 }
 

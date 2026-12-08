@@ -1,0 +1,27 @@
+/* School edition — retain gameplay layout, give every game the same matte palette. */
+:root{color-scheme:dark;--bg:#121212;--bg-dark:#121212;--bg-panel:#1b1b1b;--bg-card:#21221f;--bg-hover:#292c27;--panel:#1b1b1b;--panel-light:#23241f;--card:#1b1b1b;--card2:#23241f;--border:#45473f;--line:#45473f;--text:#eceae4;--text-main:#eceae4;--muted:#b7b6af;--text-muted:#b7b6af;--accent:#a2c8a9;--accent2:#a2c8a9;--gold:#a2c8a9;--cyan:#a2c8a9;--blue:#a2c8a9;--green:#a2c8a9;--good:#a2c8a9;--red:#e7ad9d;--bad:#e7ad9d;--green-bg:#23332a;--red-bg:#352a26;--yellow-bg:#282d26;--gold-glow:transparent;--cyan-glow:transparent;--shadow:none;--radius:3px}
+body.qg5-game,body.qg5-interface{background:#121212!important;color:#eceae4!important;font-family:Manrope,system-ui,-apple-system,sans-serif!important;line-height:1.6}
+body.qg5-game::before,body.qg5-game::after,body.qg5-interface::before,body.qg5-interface::after{display:none!important}
+.qg5-game *, .qg5-interface *{box-shadow:none!important;text-shadow:none!important;backdrop-filter:none!important}
+.qg5-game :where(h1,h2,h3),.qg5-interface :where(h1,h2,h3){letter-spacing:-.035em}
+.qg5-game h1,.qg5-interface h1{background:none!important;color:#eceae4!important;-webkit-text-fill-color:currentColor!important;background-clip:border-box!important}
+.qg5-game :is(.card,.panel,.hero,.dossier,.decision-panel,.case-card,.final-card,.hud,.topbar,.stat,.stat-pill,.feature,.feature-box,.offer,.scene,.sidebar,.modal-box,.evidence-panel,.evidence-box,.toast),.qg5-interface :is(.qg-panel,.qg-statgrid>div){background:#1b1b1b!important;border:1px solid #45473f!important;border-radius:3px!important;color:#eceae4}
+.qg5-game :is(.card,.panel,.hero,.dossier,.decision-panel,.final-card)::before,.qg5-game :is(.card,.panel,.hero,.dossier,.decision-panel,.final-card)::after{display:none!important}
+.qg5-game :is(.btn.primary,.btn-primary,.btn-cyan,.primary,.btn:not(.secondary),.next-button),.qg5-interface .qg-action:not(.qg-danger){background:#a2c8a9!important;color:#14251a!important;border:1px solid #a2c8a9!important;border-radius:3px!important}
+.qg5-game :is(.btn.primary,.btn-primary,.btn-cyan,.primary,.btn:not(.secondary),.next-button):not(:disabled):hover,.qg5-interface .qg-action:not(.qg-danger):hover{background:#c1d8c4!important}
+.qg5-game :is(.secondary,.smallbtn,.opt,.choice,.choice-btn,.tool-btn,.icon-btn,.clue,.qg-back,.qg-cert-float),.qg5-interface :is(.qg-input,.qg-nav a){border:1px solid #45473f!important;border-radius:3px!important}
+.qg5-game :is(.secondary,.smallbtn,.qg-back,.qg-cert-float),.qg5-interface :is(.qg-input,.qg-nav a){background:#21221f!important;color:#eceae4!important}
+.qg5-game :is(.progress-fill,#bar,.progress>div){background:#a2c8a9!important;border-radius:0!important}
+.qg5-game :is(.avatar,.offer-avatar,.brand-icon,.brand-mark,.logo,.rank-medal,.social-badge){background:#23241f!important;border-color:#45473f!important;border-radius:3px!important;color:#a2c8a9!important}
+.qg5-game :is(.rank-icon,.rank-medal,.f-icon,.dossier-icon,.final-icon){display:none!important}
+.qg5-game :is(.t-icon,.hero-art){background:none!important}
+.qg5-game .icon-btn{width:auto;min-width:44px;padding:8px 12px;font-size:12px}
+.qg5-game :is(.feedback.ok,.feedback-box.good,.feedback.good,.choice.correct,.choice-btn.correct,.opt.correct){border-color:#a2c8a9!important}
+.qg5-game :is(.feedback.bad,.feedback-box.bad,.choice.wrong,.choice-btn.wrong,.opt.wrong){border-color:#e7ad9d!important}
+.qg5-game :is(button,a,input,select,summary):focus-visible,.qg5-interface :is(button,a,input,select,summary):focus-visible{outline:2px solid #a2c8a9!important;outline-offset:3px}
+.qg5-game :is(button,a),.qg5-interface :is(button,a){transition:background-color .15s,border-color .15s,color .15s!important}
+.qg5-game :is(.case-title,.round-title,.case-text,.scenario,.feedback,.choice,.choice-btn,.opt),.qg5-interface :is(.qg-panel,.qg-table){overflow-wrap:anywhere}
+.qg5-game :is(.screen,.app,.container,.game,.panel,.card,.case-layout,.layout,.case-card,.decision-panel){min-width:0}
+.qg5-interface canvas{background:white!important}
+@media(max-width:560px){.qg5-game :is(.panel,.card,.hero,.case-card,.decision-panel){border-radius:2px!important}.qg5-game .hud-inner{flex-wrap:wrap}.qg5-interface .qg-controls>*{max-width:100%}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}

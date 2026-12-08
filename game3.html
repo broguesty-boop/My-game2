@@ -709,7 +709,7 @@
       }
     }
   </style>
-<link rel="stylesheet" href="polish.css?v=4.1"><link rel="stylesheet" href="aurora.css?v=7.7"><style>#quiz-verdict-text{white-space:pre-line;overflow-wrap:anywhere}.qg-back{max-width:calc(100% - 24px)}@media(max-width:700px){.qg-back{position:relative!important;inset:auto!important;display:inline-flex!important;margin:12px!important}.qg-cert-float{position:relative!important;inset:auto!important;display:table!important;margin:12px!important}}</style></head>
+<link rel="stylesheet" href="polish.css?v=4.1"><link rel="stylesheet" href="aurora.css?v=7.7"><link rel="stylesheet" href="school-games.css?v=8.0"><style>#quiz-verdict-text{white-space:pre-line;overflow-wrap:anywhere}.qg-back{max-width:calc(100% - 24px)}@media(max-width:700px){.qg-back{position:relative!important;inset:auto!important;display:inline-flex!important;margin:12px!important}.qg-cert-float{position:relative!important;inset:auto!important;display:table!important;margin:12px!important}}</style></head>
 
 <body class="qg5-game">
   <div class="app">
@@ -754,7 +754,7 @@
         </div>
 
         <aside class="dossier">
-          <div class="dossier-icon" aria-hidden="true">🕵️</div>
+          <div class="dossier-icon" aria-hidden="true"></div>
           <h2>Памятка детектива</h2>
           <ul class="mission-list">
             <li>Не торопись: давление — частый инструмент мошенников.</li>
@@ -793,7 +793,7 @@
 
           <section class="evidence-panel">
             <h3 class="panel-title">
-              <span>🔎 Найди улики</span>
+              <span> Найди улики</span>
               <span class="bonus">+10 за улику</span>
             </h3>
             <p class="panel-description">
@@ -829,7 +829,7 @@
       <!-- Финальный экран -->
       <section class="screen" id="endScreen" hidden>
         <div class="final-card">
-          <div class="final-icon" id="finalIcon" aria-hidden="true">🛡️</div>
+          <div class="final-icon" id="finalIcon" aria-hidden="true"></div>
           <div class="eyebrow">Расследование завершено</div>
           <h2 id="finalRank"></h2>
           <p class="final-description" id="finalDescription"></p>
@@ -850,13 +850,13 @@
     </footer>
   </div>
 
-  <script src="config.js?v=4.1"></script><script src="certificate.js?v=7.5"></script><script src="game-results.js?v=4.1"></script><script>
+  <script src="config.js?v=4.1"></script><script src="certificate.js?v=7.5"></script><script src="game-results.js?v=8.0"></script><script>
     const gameCases = [
   {
     "tag": "Финансовая пирамида",
     "title": "Гарантированная прибыль",
     "brief": "Незнакомый куратор обещает быстрый доход и торопит с переводом.",
-    "icon": "💸",
+    "icon": "",
     "sender": "Túlıp Digital · инвестиционный куратор",
     "channel": "Сообщение в мессенджере · сейчас",
     "message": [
@@ -864,7 +864,7 @@
       "Минимальный вклад — 10 000 ₸. Пригласи друга и получи бонус 5 000 ₸.",
       "Деньги переводятся на карту личного куратора. Договор и лицензию отправим после оплаты.",
       "Вложения: фотография офиса и скриншоты отзывов клиентов.",
-      "⚠️ До закрытия набора осталось 27 минут!"
+      "! До закрытия набора осталось 27 минут!"
     ],
     "evidence": [
       {
@@ -924,7 +924,7 @@
     "tag": "Телефонный фишинг",
     "title": "Звонок из «службы безопасности»",
     "brief": "Собеседник представился банком и сообщил о срочном списании.",
-    "icon": "📞",
+    "icon": "",
     "sender": "«Служба безопасности банка»",
     "channel": "Входящий звонок · номер похож на банковский",
     "message": [
@@ -992,7 +992,7 @@
     "tag": "Фальшивый кредит",
     "title": "Одобрено без проверок",
     "brief": "Кредит обещают за пять минут, но сначала требуют небольшой платёж.",
-    "icon": "📄",
+    "icon": "",
     "sender": "«Быстрый заём» · кредитный менеджер",
     "channel": "Реклама в социальной сети",
     "message": [
@@ -1055,7 +1055,7 @@
     "tag": "Взлом аккаунта",
     "title": "Срочная просьба друга",
     "brief": "Со знакомого аккаунта просят деньги, но обстоятельства выглядят странно.",
-    "icon": "💬",
+    "icon": "",
     "sender": "Аккаунт одноклассника",
     "channel": "Личные сообщения · прежние аватар и фотографии",
     "message": [
@@ -1113,7 +1113,7 @@
     "tag": "Псевдоинвестиции",
     "title": "Первая выплата получена",
     "brief": "Небольшая выплата используется как доказательство честности платформы.",
-    "icon": "📈",
+    "icon": "",
     "sender": "Платформа PROFIT·X · личный аналитик",
     "channel": "Личный кабинет и сообщение аналитика",
     "message": [
@@ -1409,22 +1409,22 @@
         rank = "Главный охотник за пирамидами";
         description =
           "Безупречное расследование: все решения верны, найдены все улики, а стартовый капитал полностью сохранён.";
-        icon = "🏆";
+        icon = "";
       } else if (state.correctAnswers === gameCases.length) {
         rank = "Эксперт по финансовой безопасности";
         description =
           "Все решения верны, деньги сохранены. В следующий раз попробуй найти все бонусные улики.";
-        icon = "🛡️";
+        icon = "";
       } else if (state.correctAnswers >= 3) {
         rank = "Финансовый детектив";
         description =
           "Большинство схем распознано. Повтори дела с ошибками и обрати внимание на срочность, предоплату и просьбы о секретности.";
-        icon = "🕵️";
+        icon = "";
       } else {
         rank = "Стажёр отдела расследований";
         description =
           "Мошенникам удалось воспользоваться спешкой. Изучи объяснения и начни новое расследование — теперь улики уже знакомы.";
-        icon = "🔎";
+        icon = "";
       }
 
       $("finalIcon").textContent = icon;
@@ -1452,7 +1452,7 @@
 
       $("caseReview").innerHTML = state.history.map((item, index) => `
         <li>
-          <span>${item.correct ? "✅" : "⚠️"} Дело ${index + 1}: ${item.title}</span>
+          <span>${item.correct ? "✓" : "!"} Дело ${index + 1}: ${item.title}</span>
           <small>
             ${item.correct
               ? "Верное решение · +100"
