@@ -709,7 +709,7 @@
       }
     }
   </style>
-<link rel="stylesheet" href="polish.css?v=4.1"><link rel="stylesheet" href="aurora.css?v=5.0"></head>
+<link rel="stylesheet" href="polish.css?v=4.1"><link rel="stylesheet" href="aurora.css?v=5.0"><style>#quiz-verdict-text{white-space:pre-line;overflow-wrap:anywhere}.qg-back{max-width:calc(100% - 24px)}@media(max-width:700px){.qg-back{position:relative!important;inset:auto!important;display:inline-flex!important;margin:12px!important}.qg-cert-float{position:relative!important;inset:auto!important;display:table!important;margin:12px!important}}</style></head>
 
 <body class="qg5-game">
   <div class="app">
@@ -850,7 +850,7 @@
     </footer>
   </div>
 
-  <script src="config.js?v=4.1"></script><script src="certificate.js?v=4.1"></script><script src="game-results.js?v=4.1"></script><script>
+  <script src="config.js?v=4.1"></script><script src="certificate.js?v=7.5"></script><script src="game-results.js?v=4.1"></script><script>
     const gameCases = [
   {
     "tag": "Қаржылық пирамида",
@@ -860,7 +860,7 @@
     "sender": "Túlıp Digital · инвестициялық куратор",
     "channel": "Мессенджердегі хабарлама",
     "message": [
-      "«Жаңа буын инвестициялары! Күн сайын 3% табыс, пайдаға 100% кепілдік.»",
+      "«Жаңа буын инвестициялары! Күн сайын 3% табыс, пайдаға 100% кепілдік».",
       "Ең аз салым — 10 000 ₸. Досыңды шақырсаң, 5 000 ₸ бонус аласың.",
       "Ақшаны жеке куратордың картасына аудар. Шарт пен лицензияны төлемнен кейін жібереміз.",
       "Кеңсе фотосы және клиент пікірлерінің скриншоттары тіркелген.",
@@ -895,7 +895,7 @@
       {
         "text": "Хабарламаның қатесіз жазылуы",
         "flag": false,
-        "note": "Хабарламаның қатесіз жазылуы ұсыныстың қауіпсіз екенін білдірмейді."
+        "note": "Хабарламаның қатесіз жазылуы өздігінен қауіпті белгі емес, бірақ оның сенімді екенін де білдірмейді."
       }
     ],
     "choices": [
@@ -936,7 +936,7 @@
     ],
     "evidence": [
       {
-        "text": "SMS кодын сұрайды",
+        "text": "SMS-кодты сұрайды",
         "flag": true,
         "note": "Код операцияны немесе кіруді растайды. Оны ешкімге айтпа."
       },
@@ -958,17 +958,17 @@
       {
         "text": "Сыпайы сөйлейді",
         "flag": false,
-        "note": "Сыпайылық банк қызметкері екенін дәлелдемейді."
+        "note": "Сыпайы сөйлеу өздігінен қауіпті белгі емес және қоңырау шалушының кім екенін дәлелдемейді."
       },
       {
         "text": "Картаның соңғы цифрларын атайды",
         "flag": false,
-        "note": "Деректер тарап кеткен болуы мүмкін."
+        "note": "Картаның соңғы цифрларын білу өздігінен қауіпті белгі емес, бірақ қоңыраудың банктен екенін де дәлелдемейді."
       }
     ],
     "choices": [
       {
-        "text": "SMS кодын айту, бірақ ақша аударудан бас тарту.",
+        "text": "SMS-кодты айту, бірақ ақша аударудан бас тарту.",
         "loss": 30000
       },
       {
@@ -1026,7 +1026,7 @@
       {
         "text": "Менеджер тез жауап береді",
         "flag": false,
-        "note": "Жауап беру жылдамдығы заңдылықты дәлелдемейді."
+        "note": "Менеджердің тез жауап беруі өздігінен қауіпті белгі емес, бірақ ұсыныстың заңдылығын да растамайды."
       }
     ],
     "choices": [
@@ -1060,7 +1060,7 @@
     "channel": "Жеке хабарламалар",
     "message": [
       "«Сәлем! Шұғыл көмек керек. Танысымның картасына 20 000 ₸ аудара тұршы, кешке қайтарамын».",
-      "«Қоңырауға жауап бере алмаймын, телефонның қуаты бітуге жақын. Тек осында жаз».",
+      "«Қоңырауға жауап бере алмаймын, телефонымның қуаты бітуге жақын. Тек осында жаз».",
       "«Өтінем, ешкімге айтпа, ортақ чатта да талқылама. Ұялып тұрмын».",
       "Аккаунт әдеттегідей көрінеді: суреті, аты және бұрынғы жазбалары орнында.",
       "«Он минут ішінде аударып үлгермесең, үлкен қиындыққа тап боламын!»"
@@ -1084,7 +1084,7 @@
       {
         "text": "Бұрынғы аватар мен жарияланымдар",
         "flag": false,
-        "note": "Аккаунт бұзылғанда сыртқы көрінісі сақталуы мүмкін."
+        "note": "Бұрынғы аватар мен жарияланымдар өздігінен қауіпті белгі емес, бірақ аккаунт бұзылғанда да сақталуы мүмкін."
       }
     ],
     "choices": [
@@ -1112,7 +1112,7 @@
   {
     "tag": "Жалған инвестициялар",
     "title": "Алғашқы төлем алынды",
-    "brief": "Алғашқы шағын төлем арқылы платформаның сенімді екеніне иландыруға тырысады.",
+    "brief": "Платформаның сенімді екеніне иландыру үшін алғашқы шағын төлем жасалады.",
     "icon": "📈",
     "sender": "PROFIT·X платформасы · жеке талдаушы",
     "channel": "Жеке кабинет пен хабарлама",
@@ -1147,7 +1147,7 @@
       {
         "text": "Заманауи жеке кабинет",
         "flag": false,
-        "note": "Әдемі интерфейс нақты операциялардың барын дәлелдемейді."
+        "note": "Заманауи жеке кабинет өздігінен қауіпті белгі емес, бірақ нақты қаржы операцияларының жасалғанын да дәлелдемейді."
       }
     ],
     "choices": [
@@ -1470,5 +1470,5 @@
     $("restartBtn").addEventListener("click", startGame);
     $("nextBtn").addEventListener("click", nextCase);
   </script>
-<style>.qg-back{position:relative;margin:16px 12px 24px;display:inline-flex;align-items:center;gap:7px;text-decoration:none!important;font:700 13px/1.2 system-ui,sans-serif;color:#eaf7ff!important;background:#13263a;border:1px solid #55728a;border-radius:12px;padding:12px 15px;box-shadow:0 4px 20px #0005}.qg-back:focus-visible{outline:3px solid #79ebc6;outline-offset:3px}body{padding-bottom:16px!important}</style><a class="qg-back" href="index-kk.html" aria-label="Ойындар тізіміне оралу">← Барлық ойындар</a><script src="performance.js?v=4.0"></script><script src="language.js?v=4.1"></script><script src="game-motion.js?v=7.1"></script></body>
+<style>.qg-back{position:relative;margin:16px 12px 24px;display:inline-flex;align-items:center;gap:7px;text-decoration:none!important;font:700 13px/1.2 system-ui,sans-serif;color:#eaf7ff!important;background:#13263a;border:1px solid #55728a;border-radius:12px;padding:12px 15px;box-shadow:0 4px 20px #0005}.qg-back:focus-visible{outline:3px solid #79ebc6;outline-offset:3px}body{padding-bottom:16px!important}</style><a class="qg-back" href="index-kk.html" aria-label="Ойындар тізіміне оралу">← Барлық ойындар</a><script src="performance.js?v=4.0"></script><script src="language.js?v=7.5"></script><script src="game-motion.js?v=7.5"></script></body>
 </html>
