@@ -280,7 +280,7 @@
   }
   .tips b { color: #f5c542; display: block; margin-bottom: 8px; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; }
 </style>
-<link rel="stylesheet" href="polish.css?v=4.1"><link rel="stylesheet" href="aurora.css?v=5.0"></head>
+<link rel="stylesheet" href="polish.css?v=4.1"><link rel="stylesheet" href="aurora.css?v=5.0"><style>#quiz-verdict-text{white-space:pre-line;overflow-wrap:anywhere}.qg-back{max-width:calc(100% - 24px)}@media(max-width:700px){.qg-back{position:relative!important;inset:auto!important;display:inline-flex!important;margin:12px!important}.qg-cert-float{position:relative!important;inset:auto!important;display:table!important;margin:12px!important}}</style></head>
 <body class="qg5-game">
 <div class="app">
   <div class="hud">
@@ -292,7 +292,7 @@
   <div id="screen"></div>
 </div>
 
-<script src="config.js?v=4.1"></script><script src="certificate.js?v=4.1"></script><script src="game-results.js?v=4.1"></script><script>
+<script src="config.js?v=4.1"></script><script src="certificate.js?v=7.5"></script><script src="game-results.js?v=4.1"></script><script>
 /* ============================================================
    ДАННЫЕ ИГРЫ
    ============================================================ */
@@ -314,11 +314,11 @@ const rounds = [
         "feedback": "Барлық ақшаңнан айырылдың және досыңды да тарттың. Шақырғаны үшін бонус — пирамиданың классикалық белгісі: төлем жаңа қатысушылардың ақшасынан жасалады."
       },
       {
-        "text": "Ақша салмаймын. Компанияны және қажетті рұқсаттарды ресми тізілімнен тексеріп, шарт пен деректемелерді сұраймын.",
+        "text": "Ақша салмаймын. Компанияны ресми тізілімнен, лицензия нөмірін (лицензия қажет болса), шартты және деректемелерді тексеремін.",
         "correct": true,
         "money": 0,
         "score": 25,
-        "feedback": "Дұрыс! Ұйымды және қажетті рұқсаттарын тиісті реттеушінің ресми тізілімінен тексер, БСН-ды, шарт пен төлем деректемелерін салыстыр. Тексермей ақша аударма."
+        "feedback": "Дұрыс! БСН-ды, лицензия нөмірін, шартты және деректемелерді ресми мәліметтермен салыстыр. Қажетті рұқсаттар расталмаса, ақша аударма."
       },
       {
         "text": "Менеджерден 10 000 ₸ сынақ жарнасына келісуін сұраймын. Төлесе, тағы саламын.",
@@ -339,11 +339,11 @@ const rounds = [
         "feedback": "Достарыңды шақыру құқығы үшін 30 000 ₸ төледің. Тауардан немесе қызметтен табыс жоқ, тек жаңа жарналардан. Бұл — қаржылық пирамида."
       },
       {
-        "text": "Бас тартамын. Кіру жарнасын талап ету және тек жаңа қатысушыларды тартудан табыс табу — қаржылық пирамиданың белгілері.",
+        "text": "Бас тартамын. Кіру жарнасы және шақырылған адамдардан ғана табыс — қаржылық пирамиданың белгілері.",
         "correct": true,
         "money": 0,
         "score": 25,
-        "feedback": "Дұрыс! Қаржылық пирамиданың негізгі белгісі — нақты қызметтен түскен табыстың орнына жаңа қатысушылардың жарналары есебінен төлем жасау. Қаржылық (инвестициялық) пирамиданы құрғаны үшін ҚР ҚК-нің 217-бабында қылмыстық жауаптылық көзделген."
+        "feedback": "Дұрыс! Кіру жарнасы, шақырған адамнан табыс, нақты қызметтің болмауы және оңай ақша уәдесі — қаржылық пирамиданың белгілері. Қазақстанда қаржылық (инвестициялық) пирамиданы құрғаны үшін қылмыстық жауаптылық көзделген (ҚР ҚК-нің 217-бабы)."
       },
       {
         "text": "Қосыламын, бірақ ешкімді шақырмай, ішінен қарап көремін.",
@@ -364,7 +364,7 @@ const rounds = [
     "scenario": "Саған «банктің қауіпсіздік қызметі» қоңырау шалады:\n\n«Сәлеметсіз бе! Шотыңыздан күдікті ақша аудару әрекеті анықталды. Операцияны тоқтату үшін SMS-тегі кодты айтыңыз. Үлгермесек, ақша алаяқтарға кетеді. Қызметкеріміз қаражатты қауіпсіз резервтік шотқа аударуға көмектеседі».\n\nНөмір бейтаныс, бірақ экранда «Bank Service» деп тұр. Қоңырау шалушы асықтырады.",
     "options": [
       {
-        "text": "SMS кодын айтамын, банктен қоңырау шалып тұр, шұғыл екен.",
+        "text": "SMS-кодты айтамын, банктен қоңырау шалып тұр, шұғыл екен.",
         "money": -80000,
         "score": -30,
         "feedback": "SMS-код жүйеге кіруді немесе банк операциясын растауы мүмкін. Қоңырау шалушы өзін банк қызметкері деп таныстырса да, кодты айтпа. Ойында шотыңнан ақша алынды."
@@ -485,7 +485,7 @@ const rounds = [
   },
   {
     "title": "Бас тартпай несие беру туралы уәде",
-    "scenario": "Жарнама: «QARJY CREDIT — 500 000 ₸ несие, бас тартусыз, 0%, 15 минутта!»\n\nӨтінімді толтырған соң бір минуттан кейін қоңырау шалып: «Мақұлданды! 15 000 ₸ сақтандыру ақысын төлесеңіз, ақша бірден картаңызға түседі» дейді.",
+    "scenario": "Жарнама: «QARJY CREDIT — 500 000 ₸ несие, бас тартпай, 0%, 15 минутта!»\n\nӨтінімді толтырған соң бір минуттан кейін қоңырау шалып: «Мақұлданды! 15 000 ₸ сақтандыру ақысын төлесеңіз, ақша бірден картаңызға түседі» дейді.",
     "options": [
       {
         "text": "15 000 ₸ төлеп, 500 000 ₸ аламын. Тиімді ғой.",
@@ -494,11 +494,11 @@ const rounds = [
         "feedback": "Ойында 15 000 ₸ жоғалттың, несие алмадың. Несие мақұлданады деген уәде үшін белгісіз делдалға алдын ала ақша төлеу — қауіпті белгі."
       },
       {
-        "text": "Алдын ала төлем жасаудан бас тартып, кредиторды ресми дереккөздерден тексеремін.",
+        "text": "Бас тартамын. Несие береміз деген уәде үшін алдын ала төлем жасамаймын. Кредиторды ресми дереккөздерден тексеремін.",
         "correct": true,
         "money": 0,
         "score": 25,
-        "feedback": "Дұрыс! Несие беріледі деген уәде үшін белгісіз адамға ақша аударма. Ұйымды, шарт талаптарын және төлемдердің заңдылығын ресми дереккөздерден тексер."
+        "feedback": "Дұрыс! «Алдын ала төлеммен бас тартпай берілетін несие» — алаяқтық белгісі. Белгісіз адамдарға ақша төлеме. Төлемдердің заңдылығы мен несие шарттарын ұйымның ресми құжаттарынан тексер."
       },
       {
         "text": "Төлеймін, кейін сот арқылы ақшамды қайтаруды талап етемін.",
@@ -723,7 +723,7 @@ function renderEnd() {window.QG_recordResult?.("text.html",state.score);window.Q
         • «Кепілді» жоғары табыс уәдесі — алаяқтық белгісі.<br>
         • Алдын ала ақша (салық, сақтандыру, сынақ жарнасы) сұраса, бас тарт.<br>
         • «Бүгін шеш» деп асықтырса, тексеруге уақыт бөл.<br>
-        • SMS кодын айтпа және «қауіпсіз шотқа» ақша аударма.<br>
+        • SMS-кодты айтпа және «қауіпсіз шотқа» ақша аударма.<br>
         • Лицензияны компания сайтынан емес, ҚНРДА немесе Ұлттық банктің ресми тізілімінен тексер.<br>
         • Алғашқы қатысушыларға төлем — адалдықтың дәлелі емес, пирамида белгісі болуы мүмкін.
       </div>
@@ -743,5 +743,5 @@ function renderEnd() {window.QG_recordResult?.("text.html",state.score);window.Q
 updateHUD();
 renderStart();
 </script>
-<style>.qg-back{position:fixed;z-index:9999;bottom:max(12px,env(safe-area-inset-bottom));left:12px;display:inline-flex;align-items:center;gap:7px;text-decoration:none!important;font:700 13px/1.2 system-ui,sans-serif;color:#eaf7ff!important;background:#13263a;border:1px solid #55728a;border-radius:12px;padding:12px 15px;box-shadow:0 4px 20px #0005}.qg-back:focus-visible{outline:3px solid #79ebc6;outline-offset:3px}body{padding-bottom:76px!important}</style><a class="qg-back" href="index-kk.html" aria-label="Ойындар тізіміне оралу">← Барлық ойындар</a><script src="performance.js?v=4.0"></script><script src="language.js?v=4.1"></script><script src="game-motion.js?v=7.1"></script></body>
+<style>.qg-back{position:relative;margin:16px 12px 24px;display:inline-flex;align-items:center;gap:7px;text-decoration:none!important;font:700 13px/1.2 system-ui,sans-serif;color:#eaf7ff!important;background:#13263a;border:1px solid #55728a;border-radius:12px;padding:12px 15px;box-shadow:0 4px 20px #0005}.qg-back:focus-visible{outline:3px solid #79ebc6;outline-offset:3px}body{padding-bottom:76px!important}</style><a class="qg-back" href="index-kk.html" aria-label="Ойындар тізіміне оралу">← Барлық ойындар</a><script src="performance.js?v=4.0"></script><script src="language.js?v=7.5"></script><script src="game-motion.js?v=7.5"></script></body>
 </html>
