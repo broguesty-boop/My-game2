@@ -1365,7 +1365,7 @@
         loss
       });
 
-      $("feedbackText").textContent = current.explanation;
+      $("feedbackText").textContent = isCorrect ? current.explanation : ("Дұрыс жауап: " + current.choices[current.correct].text + "\n" + current.explanation);
       $("feedbackRule").textContent = current.rule;
       $("feedback").hidden = false;
       $("nextBtn").hidden = false;
