@@ -662,7 +662,9 @@
       if (idx === choiceIndex && !c.correct) btn.classList.add("wrong");
     });
 
+    const previousMoney = state.money;
     state.money = Math.max(0, state.money + choice.money);
+    const actualLoss = previousMoney - state.money;
     state.points += choice.points;
 
     if (choice.correct) state.correctCount++;
@@ -671,8 +673,8 @@
     feedback.textContent = choice.feedback;
     feedback.className = "feedback show " + (choice.correct ? "good" : "bad");
 
-    const lossText = choice.money < 0
-      ? "−" + formatMoney(Math.abs(choice.money))
+    const lossText = actualLoss > 0
+      ? "−" + formatMoney(actualLoss)
       : "0 ₸";
 
     hint.textContent = choice.correct
