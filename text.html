@@ -280,7 +280,7 @@
   }
   .tips b { color: #f5c542; display: block; margin-bottom: 8px; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; }
 </style>
-<link rel="stylesheet" href="polish.css?v=4.1"><link rel="stylesheet" href="aurora.css?v=5.0"></head>
+<link rel="stylesheet" href="polish.css?v=4.1"><link rel="stylesheet" href="aurora.css?v=5.0"><style>#quiz-verdict-text{white-space:pre-line;overflow-wrap:anywhere}.qg-back{max-width:calc(100% - 24px)}@media(max-width:700px){.qg-back{position:relative!important;inset:auto!important;display:inline-flex!important;margin:12px!important}.qg-cert-float{position:relative!important;inset:auto!important;display:table!important;margin:12px!important}}</style></head>
 <body class="qg5-game">
 <div class="app">
   <div class="hud">
@@ -292,7 +292,7 @@
   <div id="screen"></div>
 </div>
 
-<script src="config.js?v=4.1"></script><script src="certificate.js?v=4.1"></script><script src="game-results.js?v=4.1"></script><script>
+<script src="config.js?v=4.1"></script><script src="certificate.js?v=7.5"></script><script src="game-results.js?v=4.1"></script><script>
 /* ============================================================
    ДАННЫЕ ИГРЫ
    ============================================================ */
@@ -314,11 +314,11 @@ const rounds = [
         "feedback": "Ты потерял всё и втянул друга. Бонус за приглашение — классический признак пирамиды: выплаты идут за счёт новых участников, а не реальной деятельности компании."
       },
       {
-        "text": "Не буду вкладывать. Проверю компанию и необходимые разрешения в официальном реестре, запрошу договор и реквизиты.",
+        "text": "Не буду вкладывать. Проверю компанию в официальном реестре, номер лицензии (если она необходима), договор и реквизиты.",
         "correct": true,
         "money": 0,
         "score": 25,
-        "feedback": "Верно! Проверь организацию и необходимые разрешения в официальном реестре соответствующего регулятора, сверь БИН, договор и платёжные реквизиты. Не переводи деньги до проверки."
+        "feedback": "Верно! Сверь БИН, номер лицензии, договор и реквизиты с официальными данными. Если необходимые разрешения не подтверждены, не переводи деньги."
       },
       {
         "text": "Уговорю менеджера на «пробный» взнос 10 000 ₸ — если выплатят, добавлю ещё.",
@@ -339,11 +339,11 @@ const rounds = [
         "feedback": "Ты заплатил 30 000 ₸ за право приглашать друзей. Дохода от товара или услуги нет — только от новых взносов. Это финансовая пирамида, и ты стал её частью."
       },
       {
-        "text": "Откажусь. Плата за вход + доход только за приглашённых = финансовая пирамида.",
+        "text": "Откажусь. Плата за вход и доход только за приглашённых — признаки финансовой пирамиды.",
         "correct": true,
         "money": 0,
         "score": 25,
-        "feedback": "Верно! Основной признак финансовой пирамиды — выплаты за счёт взносов новых участников вместо дохода от реальной деятельности. За создание финансовой (инвестиционной) пирамиды предусмотрена уголовная ответственность по статье 217 УК РК."
+        "feedback": "Верно! Входной взнос, доход за приглашённых, отсутствие реальной деятельности и обещание лёгких денег — признаки финансовой пирамиды. За создание финансовой (инвестиционной) пирамиды предусмотрена уголовная ответственность (статья 217 УК РК)."
       },
       {
         "text": "Вступлю, но приглашать никого не буду — просто посмотрю изнутри.",
@@ -494,11 +494,11 @@ const rounds = [
         "feedback": "В игре ты потерял 15 000 ₸ и не получил заём. Предоплата неизвестному посреднику за обещанное одобрение — опасный признак."
       },
       {
-        "text": "Откажусь от предоплаты и проверю кредитора по официальным источникам.",
+        "text": "Откажусь от предоплаты за обещанную выдачу кредита. Проверю кредитора по официальным источникам.",
         "correct": true,
         "money": 0,
         "score": 25,
-        "feedback": "Верно! Не перечисляй неизвестному лицу деньги за обещанную выдачу кредита. Проверяй организацию, условия договора и законность платежей по официальным каналам."
+        "feedback": "Верно! «Кредит без отказа за предоплату» — признак мошенничества. Не плати неизвестным лицам. Законность платежей и все условия кредита проверяй по официальным документам организации."
       },
       {
         "text": "Оплачу, а потом потребую вернуть деньги через суд.",
@@ -743,5 +743,5 @@ function renderEnd() {window.QG_recordResult?.("text.html",state.score);window.Q
 updateHUD();
 renderStart();
 </script>
-<style>.qg-back{position:fixed;z-index:9999;bottom:max(12px,env(safe-area-inset-bottom));left:12px;display:inline-flex;align-items:center;gap:7px;text-decoration:none!important;font:700 13px/1.2 system-ui,sans-serif;color:#eaf7ff!important;background:#13263a;border:1px solid #55728a;border-radius:12px;padding:12px 15px;box-shadow:0 4px 20px #0005}.qg-back:focus-visible{outline:3px solid #79ebc6;outline-offset:3px}body{padding-bottom:76px!important}</style><a class="qg-back" href="index.html" aria-label="Вернуться к выбору игр">← Все игры</a><script src="performance.js?v=4.0"></script><script src="language.js?v=4.1"></script><script src="game-motion.js?v=5.1"></script></body>
+<style>.qg-back{position:relative;margin:16px 12px 24px;display:inline-flex;align-items:center;gap:7px;text-decoration:none!important;font:700 13px/1.2 system-ui,sans-serif;color:#eaf7ff!important;background:#13263a;border:1px solid #55728a;border-radius:12px;padding:12px 15px;box-shadow:0 4px 20px #0005}.qg-back:focus-visible{outline:3px solid #79ebc6;outline-offset:3px}body{padding-bottom:76px!important}</style><a class="qg-back" href="index.html" aria-label="Вернуться к выбору игр">← Все игры</a><script src="performance.js?v=4.0"></script><script src="language.js?v=7.5"></script><script src="game-motion.js?v=7.5"></script></body>
 </html>
