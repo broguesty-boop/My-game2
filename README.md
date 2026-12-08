@@ -25,3 +25,7 @@ The optional international resources section links to English-language originals
 
 ## School edition 8.0
 Главные страницы используют editorial.css; игровые страницы, сертификаты и администрирование — school-games.css. Сохранены прежние сценарии, подсчёт результатов, URL и протокол Supabase. Перед публикацией для школьников проверьте законность сбора ФИО, согласия законных представителей и место хранения данных. Клиентские результаты и сертификаты не являются защищённым экзаменационным подтверждением; публичный рейтинг требует проверки администратором. Не используйте настоящие данные для тестирования.
+
+
+## School edition 9.0
+Added six independent bilingual practice questions (not part of the original five scored games), shuffled choices, a compact responsive catalog, a local guest profile and timeout-safe requests. By default `collectPersonalData: false` keeps student profiles, scores and certificates in the existing demo storage namespace; old cloud data is not deleted. The admin panel still points at the original Supabase project. Enable cloud collection only after school approval, compliant data storage and abuse controls; update the visible consent and privacy text accordingly. Local leaderboard is explicitly per-device. Client-side scores are not proof of official exam results. No OpenAI API or external generation is required.

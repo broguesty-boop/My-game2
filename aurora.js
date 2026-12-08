@@ -8,7 +8,7 @@ d.addEventListener('visibilitychange',visibility);visibility();
 if(!home)return;
 const hero=d.querySelector('.hero-art');if(hero&&!hero.querySelector('.hero-number')&&!hero.querySelector('.qg-orbit')){const orbit=d.createElement('div');orbit.className='qg-orbit';orbit.setAttribute('aria-hidden','true');hero.prepend(orbit);}
 const by=id=>d.getElementById(id),cards=[...d.querySelectorAll('#catalog .game')],sections=['register','catalog','leaders','awards'].map(by).filter(Boolean),nav=[...d.querySelectorAll('.qg-nav a[href^="#"],.qg5-dock a[href^="#"]')];
-const cfg=window.QARJY_CONFIG||{},mode=cfg.supabaseUrl&&cfg.publicKey?'online':'demo';
+const cfg=window.QARJY_CONFIG||{},mode=cfg.collectPersonalData===true&&cfg.supabaseUrl&&cfg.publicKey?'online':'demo';
 const read=(k,f)=>{try{return JSON.parse(localStorage.getItem(k))||f}catch{return f}};
 function updateProgress(){
  const profile=read('qarjy-participants-v2:'+mode,{}),id=profile.players?.find(p=>p.id===profile.active&&p.confirmed)?.id;
