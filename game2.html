@@ -1727,11 +1727,13 @@
       }
 
       // Apply balance & points
+      const balanceBefore = state.balance;
       state.balance = Math.max(0, state.balance + choice.moneyDelta);
+      const actualDelta = state.balance - balanceBefore;
       state.points += choice.pointsDelta;
       if (state.balance <= 0) state.bankrupt = true;
 
-      updateHUD(choice.moneyDelta, choice.pointsDelta);
+      updateHUD(actualDelta, choice.pointsDelta);
 
       // Show feedback
       const fb = $("feedback-box");
@@ -1742,10 +1744,10 @@
 
       // Deltas chips
       let deltasHtml = "";
-      if (choice.moneyDelta > 0) {
-        deltasHtml += `<span class="delta-chip delta-pos">+${formatMoney(choice.moneyDelta)}</span>`;
-      } else if (choice.moneyDelta < 0) {
-        deltasHtml += `<span class="delta-chip delta-neg">-${formatMoney(Math.abs(choice.moneyDelta))}</span>`;
+      if (actualDelta > 0) {
+        deltasHtml += `<span class="delta-chip delta-pos">+${formatMoney(actualDelta)}</span>`;
+      } else if (actualDelta < 0) {
+        deltasHtml += `<span class="delta-chip delta-neg">-${formatMoney(Math.abs(actualDelta))}</span>`;
       } else {
         deltasHtml += `<span class="delta-chip delta-pos">Деньги сохранены</span>`;
       }
