@@ -933,7 +933,7 @@
       .stat-pill { padding: 5px 10px; }
     }
   </style>
-<link rel="stylesheet" href="polish.css?v=4.1"><link rel="stylesheet" href="aurora.css?v=5.0"><style>#quiz-verdict-text{white-space:pre-line;overflow-wrap:anywhere}.qg-back{max-width:calc(100% - 24px)}@media(max-width:700px){.qg-back{position:relative!important;inset:auto!important;display:inline-flex!important;margin:12px!important}.qg-cert-float{position:relative!important;inset:auto!important;display:table!important;margin:12px!important}}</style></head>
+<link rel="stylesheet" href="polish.css?v=4.1"><link rel="stylesheet" href="aurora.css?v=7.7"><style>#quiz-verdict-text{white-space:pre-line;overflow-wrap:anywhere}.qg-back{max-width:calc(100% - 24px)}@media(max-width:700px){.qg-back{position:relative!important;inset:auto!important;display:inline-flex!important;margin:12px!important}.qg-cert-float{position:relative!important;inset:auto!important;display:table!important;margin:12px!important}}</style></head>
 <body class="qg5-game">
 
   <!-- ===== TOP HUD ===== -->
@@ -1052,7 +1052,7 @@
         <div class="choices-list" id="choices-container"></div>
 
         <!-- Verdict / Feedback -->
-        <div class="feedback-box" id="feedback-box">
+        <div class="feedback-box" id="feedback-box" role="status" aria-live="polite" aria-atomic="true">
           <div class="feedback-top">
             <div class="verdict-title" id="verdict-title">Қорытынды</div>
             <div class="deltas" id="verdict-deltas"></div>
@@ -1088,7 +1088,7 @@
         <div class="quiz-question" id="quiz-question">Сұрақ мәтіні</div>
         <div class="choices-list" id="quiz-choices"></div>
 
-        <div class="feedback-box" id="quiz-feedback">
+        <div class="feedback-box" id="quiz-feedback" role="status" aria-live="polite" aria-atomic="true">
           <div class="feedback-top">
             <div class="verdict-title" id="quiz-verdict-title"></div>
             <div class="deltas" id="quiz-deltas"></div>

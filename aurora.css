@@ -98,3 +98,20 @@ body.qg5-game button:focus-visible,body.qg5-game a:focus-visible{outline:3px sol
 
 /* QARJY 6.0 • award polish and accessible motion */
 .qg-award-action{background:linear-gradient(140deg,#3e362b,#29263a)!important;color:#ffe2a1!important;border-color:#b9954f!important}.qg-award-action:hover{background:#51422d!important}.qg5-award .qg-controls{gap:10px}.qg5-award .qg-controls a{min-height:44px}.qg5-interface canvas,.sample-image{image-rendering:auto;transition:box-shadow .3s ease}.qg5-interface #certPanel{overflow:hidden}.qg5-interface #certGame{max-width:100%;min-width:0}.qg5-interface #certDownload:disabled{opacity:.5;cursor:wait}.qg5-interface #certCanvas{aspect-ratio:10/7}.qg5-game button:focus-visible{outline:3px solid #8beed0;outline-offset:3px}.qg5-game .tool-btn,.qg5-game .choice-btn{transition:transform .2s cubic-bezier(.22,1,.36,1),background-color .2s,border-color .2s}.qg5-game .tool-btn:not(:disabled):active,.qg5-game .choice-btn:not(:disabled):active{transform:scale(.985)}@media(max-width:620px){.qg5-award .qg-controls a{flex:1}.qg5-interface .qg-cert-actions{display:flex;flex-wrap:wrap}.qg5-interface .qg-cert-actions select{flex:1 0 100%}}@media(prefers-reduced-motion:reduce){.qg5-interface canvas,.sample-image,.qg5-game .tool-btn,.qg5-game .choice-btn{transition:none!important}}
+
+/* 7.7 — responsive access and interaction safeguards, informed by WCAG 2.2 */
+:where(button,a,input,select,textarea,summary):focus-visible{outline:3px solid #8beed0!important;outline-offset:3px}
+:where(.qg-home,.qg5-game,.qg5-interface) :where(button:not(.icon-btn),.qg-action,.qg-back,.qg-cert-float,.play,summary){min-height:44px;box-sizing:border-box}
+.qg5-game :where(.choice,.choice-btn,.opt,.tool-btn,.clue){max-width:100%;white-space:normal;overflow-wrap:anywhere;min-height:44px}
+.qg5-game :where(.feedback,.feedback-text,.fb-text,#feedbackText,#quiz-verdict-text){overflow-wrap:anywhere}
+.qg5-game :where(#quiz-verdict-text,#feedbackText,.feedback p){white-space:pre-line}
+.qg5-game .qg-back,.qg5-game .qg-cert-float{position:relative!important;inset:auto!important;max-width:calc(100% - 24px)!important;margin:12px!important;z-index:auto!important}
+.qg5-interface :where(canvas,.sample-image){max-width:100%;height:auto}
+.qg-source-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin-top:16px}
+.qg-source{display:flex;flex-direction:column;gap:6px;padding:16px;border:1px solid #456275;border-radius:14px;background:#112336;color:#eef7ff;text-decoration:none;overflow-wrap:anywhere}
+.qg-source:hover{border-color:#8beed0;background:#19384b}
+.qg-source small{color:#b9cedc}
+.qg-international summary{cursor:pointer;padding:12px 0;color:#a5ffe1;font-weight:700}
+@media(max-width:700px){.qg-home{padding-bottom:calc(100px + env(safe-area-inset-bottom,0px))!important}.qg5-game{padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))!important}.qg5-interface .qg-controls{flex-wrap:wrap}.qg5-interface .qg-input{max-width:100%}.qg5-dock a{min-height:44px}.qg-home :where(section,[id]){scroll-margin-bottom:90px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+@media print{.qg-international,.qg5-dock,.qg-back,.qg-cert-float{display:none!important}}
