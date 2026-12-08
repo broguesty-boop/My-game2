@@ -280,11 +280,11 @@
   }
   .tips b { color: #f5c542; display: block; margin-bottom: 8px; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; }
 </style>
-<link rel="stylesheet" href="polish.css?v=4.1"><link rel="stylesheet" href="aurora.css?v=7.7"><style>#quiz-verdict-text{white-space:pre-line;overflow-wrap:anywhere}.qg-back{max-width:calc(100% - 24px)}@media(max-width:700px){.qg-back{position:relative!important;inset:auto!important;display:inline-flex!important;margin:12px!important}.qg-cert-float{position:relative!important;inset:auto!important;display:table!important;margin:12px!important}}</style></head>
+<link rel="stylesheet" href="polish.css?v=4.1"><link rel="stylesheet" href="aurora.css?v=7.7"><link rel="stylesheet" href="school-games.css?v=9.0"><style>#quiz-verdict-text{white-space:pre-line;overflow-wrap:anywhere}.qg-back{max-width:calc(100% - 24px)}@media(max-width:700px){.qg-back{position:relative!important;inset:auto!important;display:inline-flex!important;margin:12px!important}.qg-cert-float{position:relative!important;inset:auto!important;display:table!important;margin:12px!important}}</style></head>
 <body class="qg5-game">
 <div class="app">
   <div class="hud">
-    <div>💰 <span class="v" id="money">100 000</span> ₸</div>
+    <div> <span class="v" id="money">100 000</span> ₸</div>
     <div>⭐ <span class="v" id="score">0</span> очков</div>
     <div>Раунд <span class="v" id="roundNum">1</span>/<span class="v" id="total">8</span></div>
   </div>
@@ -292,7 +292,7 @@
   <div id="screen"></div>
 </div>
 
-<script src="config.js?v=4.1"></script><script src="certificate.js?v=7.5"></script><script src="game-results.js?v=4.1"></script><script>
+<script src="config.js?v=9.0"></script><script src="certificate.js?v=9.0"></script><script src="game-results.js?v=9.0"></script><script>
 /* ============================================================
    ДАННЫЕ ИГРЫ
    ============================================================ */
@@ -576,7 +576,7 @@ function updateHUD() {
 function renderStart() {
   screenEl.innerHTML = `
     <div class="card hero">
-      <div class="badge">🎯 Финансовая безопасность</div>
+      <div class="badge"> Финансовая безопасность</div>
       <h1>QARJY QUEST</h1>
       <div class="subtitle">Охотники за пирамидами</div>
       <p class="desc">
@@ -665,10 +665,10 @@ function renderFeedback(opt, dMoney, dScore) {
 
   screenEl.innerHTML = `
     <div class="card feedback ${ok ? 'ok' : 'bad'}" role="status" aria-live="polite">
-      <div class="fb-title">${ok ? '✅ Верно!' : '❌ Ошибка'}</div>
+      <div class="fb-title">${ok ? '✓ Верно!' : '× Ошибка'}</div>
       <p class="fb-text">${opt.feedback}</p>${ok ? '' : '<p class="fb-text"><strong>Правильный ответ: </strong>'+rounds[state.round].options.find(o=>o.correct).text+'</p>'}
       <div class="deltas">
-        <div class="delta ${moneyCls}">💰 ${moneyTxt}</div>
+        <div class="delta ${moneyCls}"> ${moneyTxt}</div>
         <div class="delta ${scoreCls}">⭐ ${scoreTxt} очков</div>
       </div>
       <button class="btn primary" id="nextBtn">${isLast ? 'Показать результат →' : 'Далее →'}</button>
@@ -691,18 +691,18 @@ function nextRound() {
 function getRank() {
   const s = state.score, m = state.money;
   if (s >= 180 && m >= 100000)
-    return { icon: '🏆', title: 'Эксперт по финансовой безопасности',
+    return { icon: '', title: 'Эксперт по финансовой безопасности',
              desc: 'Ты распознаёшь мошеннические схемы с первого взгляда и не потерял ни тенге. Теперь твой совет стоит денег — и спасёт чьи-то сбережения.' };
   if (s >= 140 && m >= 80000)
-    return { icon: '🥇', title: 'Опытный охотник',
+    return { icon: '', title: 'Опытный охотник',
              desc: 'Ты хорошо видишь уловки мошенников и почти не теряешь деньги. Пара моментов ещё требует внимания — но уровень уже сильный.' };
   if (s >= 90 && m >= 50000)
-    return { icon: '🥈', title: 'Осторожный инвестор',
+    return { icon: '', title: 'Осторожный инвестор',
              desc: 'Ты подозреваешь неладное, но иногда ведёшься на красивые обещания. Главное правило: не спеши и проверяй в официальных реестрах.' };
   if (s >= 40)
-    return { icon: '🥉', title: 'Начинающий охотник',
+    return { icon: '', title: 'Начинающий охотник',
              desc: 'Ты только учишься отличать пирамиду от инвестиций. Хорошая новость: большинство ошибок в этой игре стоят только виртуальных денег.' };
-  return { icon: '🎯', title: 'Лёгкая добыча',
+  return { icon: '', title: 'Лёгкая добыча',
            desc: 'Мошенники любят таких, как ты: спешащих, вежливых и верящих на слово. Но теперь ты знаешь их приёмы — и это меняет всё.' };
 }
 

@@ -933,14 +933,14 @@
       .stat-pill { padding: 5px 10px; }
     }
   </style>
-<link rel="stylesheet" href="polish.css?v=4.1"><link rel="stylesheet" href="aurora.css?v=7.7"><style>#quiz-verdict-text{white-space:pre-line;overflow-wrap:anywhere}.qg-back{max-width:calc(100% - 24px)}@media(max-width:700px){.qg-back{position:relative!important;inset:auto!important;display:inline-flex!important;margin:12px!important}.qg-cert-float{position:relative!important;inset:auto!important;display:table!important;margin:12px!important}}</style></head>
+<link rel="stylesheet" href="polish.css?v=4.1"><link rel="stylesheet" href="aurora.css?v=7.7"><link rel="stylesheet" href="school-games.css?v=9.0"><style>#quiz-verdict-text{white-space:pre-line;overflow-wrap:anywhere}.qg-back{max-width:calc(100% - 24px)}@media(max-width:700px){.qg-back{position:relative!important;inset:auto!important;display:inline-flex!important;margin:12px!important}.qg-cert-float{position:relative!important;inset:auto!important;display:table!important;margin:12px!important}}</style></head>
 <body class="qg5-game">
 
   <!-- ===== TOP HUD ===== -->
   <header class="hud">
     <div class="hud-inner">
       <div class="brand">
-        <div class="brand-icon">🕵️</div>
+        <div class="brand-icon"></div>
         <span>
           QARJY QUEST
           <small>Қаржылық пирамидаларды әшкереле</small>
@@ -949,7 +949,7 @@
 
       <div class="hud-stats">
         <div class="stat-pill" id="pill-money">
-          <span>💰</span>
+          <span></span>
           <div>
             <span class="stat-label">Теңгерім</span>
             <span class="stat-value stat-money" id="hud-money">100 000 ₸</span>
@@ -963,7 +963,7 @@
           </div>
         </div>
         <div class="stat-pill">
-          <span>🎖️</span>
+          <span></span>
           <div>
             <span class="stat-label">Дәреже</span>
             <span class="stat-value stat-rank" id="hud-rank">Тағылымгер</span>
@@ -972,8 +972,8 @@
       </div>
 
       <div class="hud-actions">
-        <button class="icon-btn" id="btn-guide" title="Детектив жадынамасы">📘 Жадынама</button>
-        <button class="icon-btn" id="btn-sound" title="Дыбыс әсерлері">🔊</button>
+        <button class="icon-btn" id="btn-guide" title="Детектив жадынамасы"> Жадынама</button>
+        <button class="icon-btn" id="btn-sound" title="Дыбыс әсерлері">Дыбыс: қосулы</button>
       </div>
     </div>
   </header>
@@ -984,7 +984,7 @@
     <!-- START SCREEN -->
     <section id="screen-start" class="screen active">
       <div class="panel hero">
-        <div class="hero-badge">🔍 Детектив симуляторы және викторина</div>
+        <div class="hero-badge"> Детектив симуляторы және викторина</div>
         <h1>QARJY QUEST:<br>Қаржылық пирамидаларды әшкереле</h1>
         <p class="subtitle">
           Шотыңда <strong>100 000 теңге</strong> бар. Күмәнді ұсыныстарды зертте, деректер базасынан айғақтарды тексер, қаржылық пирамидаларды әшкереле және шынайы инвестицияны алаяқтықтан ажырат!
@@ -992,17 +992,17 @@
 
         <div class="features-grid">
           <div class="feature-box">
-            <div class="f-icon">🗂️</div>
+            <div class="f-icon"></div>
             <h3>Өмірдегі жағдайларға негізделген 5 оқу ісі</h3>
             <p>Криптоботтар, әлеуметтік желідегі «ақшаңды көбейтіп берем» дегендер, жалған кооперативтер, жалған жұмыс ұсыныстары және қаншалықты сақ екеніңді тексеру.</p>
           </div>
           <div class="feature-box">
-            <div class="f-icon">🔬</div>
+            <div class="f-icon"></div>
             <h3>Тергеушінің құралдары</h3>
             <p>ҚНРДА лицензияларын тексер, келісімшарттағы ұсақ жазуларды оқы және тапқан айғақтарың үшін қосымша ұпай жина.</p>
           </div>
           <div class="feature-box">
-            <div class="f-icon">🎓</div>
+            <div class="f-icon"></div>
             <h3>Соңғы сынақ</h3>
             <p>Ойын соңында қысқа викторинадан өтіп, <strong>Қаржылық қауіпсіздік сарапшысы</strong> атағын ал.</p>
           </div>
@@ -1038,7 +1038,7 @@
 
         <!-- Detective Tools -->
         <div class="section-title">
-          <span>🔎 Детективтің құралдары</span>
+          <span> Детективтің құралдары</span>
           <span class="section-hint">Әр тексеру +20 ұпай береді және жаңа айғақтарды ашады</span>
         </div>
         <div class="tools-grid" id="tools-container"></div>
@@ -1046,7 +1046,7 @@
 
         <!-- Decision Choices -->
         <div class="section-title">
-          <span>⚖️ Шешім қабылда</span>
+          <span>⚖ Шешім қабылда</span>
           <span class="section-hint">Қателессең, ойындағы ақшаңнан айырыласың</span>
         </div>
         <div class="choices-list" id="choices-container"></div>
@@ -1102,7 +1102,7 @@
     <!-- END SCREEN -->
     <section id="screen-end" class="screen">
       <div class="panel dossier-card">
-        <div class="rank-medal" id="end-medal">🏆</div>
+        <div class="rank-medal" id="end-medal"></div>
         <div class="hero-badge" id="end-badge">ІС ЖАБЫЛДЫ</div>
         <h2 class="case-title" id="end-title" style="font-size: 1.75rem; margin-bottom: 8px;">Құттықтаймыз!</h2>
         <p style="color: var(--text-muted); max-width: 560px; margin: 0 auto;" id="end-subtitle"></p>
@@ -1127,7 +1127,7 @@
         </div>
 
         <div class="summary-rules">
-          <h3>🛡️ Қаржылық пирамидалардан қорғанудың алтын ережелері:</h3>
+          <h3> Қаржылық пирамидалардан қорғанудың алтын ережелері:</h3>
           <ul>
             <li><strong>Аса жоғары табысқа кепілдік жоқ:</strong> күніне 1–3% немесе бір кеште бес есе табыс уәдесі — қауіпті белгі.</li>
             <li><strong>Лицензияны тексер:</strong> қаржы ұйымдарының лицензиясын ресми дереккөзден тексер (<em>gov.kz</em>, <em>fingramota.kz</em>).</li>
@@ -1137,7 +1137,7 @@
           </ul>
         </div>
 
-        <button class="btn btn-primary" id="btn-restart">🔄 Қайта ойнау</button>
+        <button class="btn btn-primary" id="btn-restart"> Қайта ойнау</button>
       </div>
     </section>
 
@@ -1147,7 +1147,7 @@
   <div class="modal-overlay" id="modal-guide">
     <div class="modal-box">
       <div class="modal-header">
-        <h3>📘 Детектив жадынамасы: пирамида белгілері</h3>
+        <h3> Детектив жадынамасы: пирамида белгілері</h3>
         <button class="close-btn" id="btn-close-guide">✕</button>
       </div>
       <div class="flag-list">
@@ -1173,7 +1173,7 @@
         </div>
       </div>
       <div class="official-tip">
-        <strong>🇰🇿 Қазақстанда компанияны қалай тексеруге болады:</strong><br>
+        <strong> Қазақстанда компанияны қалай тексеруге болады:</strong><br>
         ҚНРДА-ның ресми дереккөздерін (<em>fingramota.kz</em>) және Қаржылық мониторинг агенттігінің тексеру сервистерін пайдалан.
       </div>
     </div>
@@ -1182,7 +1182,7 @@
   <!-- TOAST -->
   <div class="toast" id="toast">Дәлел қосылды!</div>
 
-  <script src="config.js?v=4.1"></script><script src="certificate.js?v=7.5"></script><script src="game-results.js?v=4.1"></script><script>
+  <script src="config.js?v=9.0"></script><script src="certificate.js?v=9.0"></script><script src="game-results.js?v=9.0"></script><script>
     /* ================= SOUND ENGINE (Web Audio API, offline) ================= */
     const Sound = {
       ctx: null,
@@ -1249,24 +1249,24 @@
     "tag": "№1 ІС",
     "title": "«Миллионерлердің құпия клубы»",
     "category": "Криптопирамида",
-    "evidenceHtml": "<div class=\"evidence-box evidence-chat\"><div class=\"chat-top\"><div class=\"avatar\">А</div><div class=\"chat-sender\"><strong>Арман (бұрыннан танитын танысың)</strong><span>● Желіде</span></div></div><div class=\"chat-bubble\">Сәлем! Ақша табудың күшті жолын таптым! Жобаның аты — <strong>Altyn-Crypto Club</strong>. Мен ақша салып қойдым, кеше алғашқы 15 000 ₸ ақшамды шығарып алдым! Шарттары мынадай:<ul><li>Қосылу үшін кемінде <strong>50 000 ₸</strong> салу керек;</li><li>Күніне <strong>3% табысқа кепілдік</strong> береді (құпия AI-бот криптовалютамен сауданы өзі жасайды);</li><li>Келісімшарт керек емес — біз артық қағазбастылығы жоқ жабық халықаралық клубпыз;</li><li>Үш досыңды шақыр — олар салған ақшаның <strong>20%-ын</strong> бірден картаңа аласың!</li></ul>Тезірек шешім қабылда, бүгін сағат 20:00-де топқа адам қабылдау аяқталады! 🔥<div class=\"chat-time\">11:42 ✓✓</div></div></div>",
+    "evidenceHtml": "<div class=\"evidence-box evidence-chat\"><div class=\"chat-top\"><div class=\"avatar\">А</div><div class=\"chat-sender\"><strong>Арман (бұрыннан танитын танысың)</strong><span>● Желіде</span></div></div><div class=\"chat-bubble\">Сәлем! Ақша табудың күшті жолын таптым! Жобаның аты — <strong>Altyn-Crypto Club</strong>. Мен ақша салып қойдым, кеше алғашқы 15 000 ₸ ақшамды шығарып алдым! Шарттары мынадай:<ul><li>Қосылу үшін кемінде <strong>50 000 ₸</strong> салу керек;</li><li>Күніне <strong>3% табысқа кепілдік</strong> береді (құпия AI-бот криптовалютамен сауданы өзі жасайды);</li><li>Келісімшарт керек емес — біз артық қағазбастылығы жоқ жабық халықаралық клубпыз;</li><li>Үш досыңды шақыр — олар салған ақшаның <strong>20%-ын</strong> бірден картаңа аласың!</li></ul>Тезірек шешім қабылда, бүгін сағат 20:00-де топқа адам қабылдау аяқталады! <div class=\"chat-time\">11:42 ✓✓</div></div></div>",
     "tools": [
       {
-        "icon": "🏛️",
+        "icon": "",
         "label": "ҚНРДА лицензиясын тексеру",
         "type": "danger",
         "badge": "Қауіпті белгі",
         "text": "Оқу сценарийінде Altyn-Crypto Club жобасының қажетті лицензиясы расталмады. Ұйымды ресми тізілімдерден және қаржылық пирамида белгілері бар жобалар тізбесінен тексер."
       },
       {
-        "icon": "📊",
+        "icon": "",
         "label": "Табысты есептеу",
         "type": "danger",
         "badge": "Есептеп көр",
         "text": "Күніне 3% табыс жай пайызбен есептегенде 365 күнде 1 095%-ды құрайды. Аса жоғары табысқа кепілдік беру — қауіпті белгі."
       },
       {
-        "icon": "💳",
+        "icon": "",
         "label": "Ақшаның қайда кететінін білу",
         "type": "warn",
         "badge": "Күмәнді жағдай",
@@ -1307,24 +1307,24 @@
     "tag": "№2 ІС",
     "title": "«3 сағатта ақшаңды көбейтіп берем»",
     "category": "Әлеуметтік желідегі алаяқтық",
-    "evidenceHtml": "<div class=\"evidence-box evidence-social\"><span class=\"social-badge\">Сторис • Жарнама</span><h3>@Aigerim_Lux_Invest ✨ (184 мың жазылушы)</h3><p>«Достар, бүгін ақшасын көбейтіп беруге тек <strong>5 адамды</strong> аламын! Өзімнің трейдерлер тобыммен халал тәсілмен жұмыс істеймін, <strong>100% тәуекелсіз!</strong> 💸</p><div class=\"highlight-list\"><div class=\"highlight-item\">Сен аударатын ақша:<strong>30 000 ₸</strong></div><div class=\"highlight-item\">3 сағаттан кейін алатының:<strong>180 000 ₸</strong></div><div class=\"highlight-item\">Кепілдік:<strong>«Абыройымды кепіл етемін!»</strong></div></div><p>Стористе — бума-бума ақша, қымбат көліктің жанындағы суреттер және риза болған адамдармен жазысқан хаттардың ондаған скриншоты. Жазбаларға пікір қалдыру мүмкіндігі өшірілген.</p></div>",
+    "evidenceHtml": "<div class=\"evidence-box evidence-social\"><span class=\"social-badge\">Сторис • Жарнама</span><h3>@Aigerim_Lux_Invest ✨ (184 мың жазылушы)</h3><p>«Достар, бүгін ақшасын көбейтіп беруге тек <strong>5 адамды</strong> аламын! Өзімнің трейдерлер тобыммен халал тәсілмен жұмыс істеймін, <strong>100% тәуекелсіз!</strong> </p><div class=\"highlight-list\"><div class=\"highlight-item\">Сен аударатын ақша:<strong>30 000 ₸</strong></div><div class=\"highlight-item\">3 сағаттан кейін алатының:<strong>180 000 ₸</strong></div><div class=\"highlight-item\">Кепілдік:<strong>«Абыройымды кепіл етемін!»</strong></div></div><p>Стористе — бума-бума ақша, қымбат көліктің жанындағы суреттер және риза болған адамдармен жазысқан хаттардың ондаған скриншоты. Жазбаларға пікір қалдыру мүмкіндігі өшірілген.</p></div>",
     "tools": [
       {
-        "icon": "🖼️",
+        "icon": "",
         "label": "Суреттер мен пікірлерді тексеру",
         "type": "danger",
         "badge": "Жалған",
         "text": "Оқу сценарийінде сурет арқылы іздегенде, көліктің фотолары Дубайдағы көлікті жалға беру сервисінен алынғаны, ал бейнепікірлер 2 000 ₸-ге сатып алынғаны анықталды. Ақша аударымдарының скриншоттарын қолдан жасауға болады."
       },
       {
-        "icon": "💬",
+        "icon": "",
         "label": "Блогердің аккаунтын тексеру",
         "type": "danger",
         "badge": "Қауіпті белгі",
         "text": "Алданған адамдар шындықты жаза алмасын деп пікірлерді өшіріп қойған. Мұндай аккаунттарды көбіне бұзып алады немесе жазылушы саны қолдан көбейтілген аккаунттарды сатып алады."
       },
       {
-        "icon": "🧠",
+        "icon": "",
         "label": "Ақшаны қалай көбейтетінін түсініп көру",
         "type": "warn",
         "badge": "Тұзақ",
@@ -1365,24 +1365,24 @@
     "tag": "№3 ІС",
     "title": "«0%-бен пәтер — „Шанырак-Удача“ ТК»",
     "category": "Тұрғын үй пирамидасы",
-    "evidenceHtml": "<div class=\"evidence-box evidence-doc\"><h3>🏢 «Шанырак-Удача» тұтыну кооперативі</h3><p>Банктің ипотекасынан шаршадың ба? Жаңа тұрғын үй кешенінен <strong>жылдық 0%-бен</strong> пәтер ал!</p><div class=\"highlight-list\"><div class=\"highlight-item\">Кіру жарнасы:<strong>40 000 ₸</strong></div><div class=\"highlight-item\">Артық төлем:<strong>0%!</strong></div><div class=\"highlight-item\">Кезегіңді жылжыту үшін:<strong>Жарна төлейтін 3 адамды шақыр</strong></div></div><p>Кеңседегі менеджер қолына кілт ұстаған 3 бақытты отбасының суретін көрсетіп, «жарнаға жеңілдік» бар кезде келісімшартқа дәл қазір қол қоюды ұсынады.</p></div>",
+    "evidenceHtml": "<div class=\"evidence-box evidence-doc\"><h3> «Шанырак-Удача» тұтыну кооперативі</h3><p>Банктің ипотекасынан шаршадың ба? Жаңа тұрғын үй кешенінен <strong>жылдық 0%-бен</strong> пәтер ал!</p><div class=\"highlight-list\"><div class=\"highlight-item\">Кіру жарнасы:<strong>40 000 ₸</strong></div><div class=\"highlight-item\">Артық төлем:<strong>0%!</strong></div><div class=\"highlight-item\">Кезегіңді жылжыту үшін:<strong>Жарна төлейтін 3 адамды шақыр</strong></div></div><p>Кеңседегі менеджер қолына кілт ұстаған 3 бақытты отбасының суретін көрсетіп, «жарнаға жеңілдік» бар кезде келісімшартқа дәл қазір қол қоюды ұсынады.</p></div>",
     "tools": [
       {
-        "icon": "📄",
+        "icon": "",
         "label": "Келісімшарттағы ұсақ жазуларды оқу",
         "type": "danger",
         "badge": "Келісімшарттағы тұзақ",
         "text": "7.4-тармақта 40 000 ₸ кіру жарнасы қайтарылмайтыны, тұрғын үй алу күніне кепілдік берілмейтіні және жаңа қатысушыларға тәуелді екені көрсетілген."
       },
       {
-        "icon": "🏛️",
+        "icon": "",
         "label": "Ұйымның мәртебесін тексеру",
         "type": "danger",
         "badge": "Кепілдік жоқ",
         "text": "Кооператив жарналарына банктік депозиттер сияқты кепілдік берілмейді. Ұйымның мәртебесін және жарналарды қайтару шарттарын тексер."
       },
       {
-        "icon": "📈",
+        "icon": "",
         "label": "Кезектің қалай жылжитынын тексеру",
         "type": "danger",
         "badge": "Пирамида",
@@ -1423,24 +1423,24 @@
     "tag": "№4 ІС",
     "title": "«Сақтықты тексеру: мерзімсіз депозит»",
     "category": "Ерекше іс",
-    "evidenceHtml": "<div class=\"evidence-box evidence-bank\"><h3>🏦 Қазақстандағы ірі банктің қосымшасындағы ұсыныс</h3><p>Ресми электрондық шартпен теңгеде мерзімсіз депозит ашу.</p><div class=\"highlight-list\"><div class=\"highlight-item\">ЖТСМ:<strong>Жылына 14,5%</strong></div><div class=\"highlight-item\">Депозит ашу сомасы:<strong>10 000 ₸-ден бастап</strong></div><div class=\"highlight-item\">Кепілдік:<strong>ҚДКБҚ арқылы 10 млн ₸-ге дейін</strong></div></div><p>«Досыңды шақыр» деген бонустар жоқ. Сыйақы ай сайын есептеледі, ақшаны шарт талаптарына сай алуға болады. Бұл — оқу сценарийіндегі шарттар.</p></div>",
+    "evidenceHtml": "<div class=\"evidence-box evidence-bank\"><h3> Қазақстандағы ірі банктің қосымшасындағы ұсыныс</h3><p>Ресми электрондық шартпен теңгеде мерзімсіз депозит ашу.</p><div class=\"highlight-list\"><div class=\"highlight-item\">ЖТСМ:<strong>Жылына 14,5%</strong></div><div class=\"highlight-item\">Депозит ашу сомасы:<strong>10 000 ₸-ден бастап</strong></div><div class=\"highlight-item\">Кепілдік:<strong>ҚДКБҚ арқылы 10 млн ₸-ге дейін</strong></div></div><p>«Досыңды шақыр» деген бонустар жоқ. Сыйақы ай сайын есептеледі, ақшаны шарт талаптарына сай алуға болады. Бұл — оқу сценарийіндегі шарттар.</p></div>",
     "tools": [
       {
-        "icon": "🏛️",
+        "icon": "",
         "label": "ҚНРДА лицензиясын тексеру",
         "type": "safe",
         "badge": "Тексерілді",
         "text": "Ойын сценарийінде банктің банктік операцияларды жүргізуге арналған жарамды лицензиясы бар. Банк нарықта 15 жылдан астам жұмыс істейді."
       },
       {
-        "icon": "🛡️",
+        "icon": "",
         "label": "ҚДКБҚ кепілдігін тексеру",
         "type": "safe",
         "badge": "Қорғалған",
         "text": "Сценарийдегі банк депозиттерге кепілдік беру жүйесіне қатысады. Теңгедегі мерзімсіз салымдар бойынша ҚДКБҚ кепілдігі тиісті шарттарды ескере отырып, бір банкте 10 млн теңгеге дейін беріледі."
       },
       {
-        "icon": "📊",
+        "icon": "",
         "label": "Пайыздық мөлшерлемені басқа банктермен салыстыру",
         "type": "safe",
         "badge": "Қалыпты мөлшерлеме",
@@ -1484,21 +1484,21 @@
     "evidenceHtml": "<div class=\"evidence-box evidence-chat\"><div class=\"chat-top\"><div class=\"avatar\">HR</div><div class=\"chat-sender\"><strong>Алина • Маркетплейс менеджері</strong><span>● Белгісіз байланыс</span></div></div><div class=\"chat-bubble\">Сәлеметсіз бе! Сынақ тапсырмасын орындап, тауарларға лайк басқаныңыз үшін <strong>2 000 ₸</strong> алдыңыз! Енді VIP тапсырма ашылды: сатушының рейтингін көтеру үшін тауарды «сатып алу» керек.<ul><li>Жеткізушінің жеке картасына <strong>35 000 ₸</strong> аударыңыз;</li><li>15 минуттан кейін <strong>45 000 ₸</strong> қайтарамыз;</li><li>Жалақы кабинетін қосу үшін картаның екі жағының фотосын жіберіңіз.</li></ul><div class=\"chat-time\">16:08 ✓✓</div></div></div>",
     "tools": [
       {
-        "icon": "🌐",
+        "icon": "",
         "label": "Сайт сілтемесін тексеру",
         "type": "danger",
         "badge": "Фишинг",
         "text": "Ойын сценарийінде «market-vip-tasks.xyz» сайты 4 күн бұрын ашылған және шынайы маркетплейске еш қатысы жоқ. Бұл — адамдарды алдау үшін жасалған жалған көшірме сайт."
       },
       {
-        "icon": "💳",
+        "icon": "",
         "label": "Төлем деректерін және карта суретін не үшін сұрағанын тексеру",
         "type": "danger",
         "badge": "Қауіпті!",
         "text": "Ақшаны бейтаныс адамның (дроппер болуы мүмкін) картасына аударуды сұрайды. Картаңның артқы бетіндегі CVV/CVC кодын және карта суретін берсең, алаяқтар шотыңдағы ақшаны ұрлап алуы мүмкін!"
       },
       {
-        "icon": "📞",
+        "icon": "",
         "label": "Маркетплейстің ережелерін тексеру",
         "type": "danger",
         "badge": "Алаяқтық тәсілі",
@@ -1686,11 +1686,11 @@ const QUIZ_QUESTIONS = [
 
       Sound.play("clue");
       updateHUD(0, 20);
-      showToast("🔎 Дәлел табылды! +20 ұпай");
+      showToast(" Дәлел табылды! +20 ұпай");
 
       btn.classList.add("used");
       btn.disabled = true;
-      btn.querySelector(".t-icon").textContent = "✅";
+      btn.querySelector(".t-icon").textContent = "✓";
 
       const tool = CASES[state.caseIndex].tools[idx];
       const clueDiv = document.createElement("div");
@@ -1738,7 +1738,7 @@ const QUIZ_QUESTIONS = [
       const fb = $("feedback-box");
       fb.className = `feedback-box show feedback-${choice.outcome}`;
 
-      const icon = choice.outcome === "good" ? "✅" : choice.outcome === "bad" ? "❌" : "⚠️";
+      const icon = choice.outcome === "good" ? "✓" : choice.outcome === "bad" ? "×" : "!";
       $("verdict-title").textContent = `${icon} ${choice.verdict}`;
 
       // Deltas chips
@@ -1757,7 +1757,7 @@ const QUIZ_QUESTIONS = [
       $("verdict-deltas").innerHTML = deltasHtml;
 
       $("verdict-text").textContent = choice.explanation;
-      $("verdict-lesson").innerHTML = `<strong>💡 Детективтің сабағы:</strong> ${choice.lesson}`;
+      $("verdict-lesson").innerHTML = `<strong> Детективтің сабағы:</strong> ${choice.lesson}`;
 
       const nextBtn = $("btn-next");
       if (state.bankrupt) {
@@ -1831,7 +1831,7 @@ const QUIZ_QUESTIONS = [
         updateHUD(0, 100);
 
         fb.className = "feedback-box show feedback-good";
-        $("quiz-verdict-title").textContent = "✅ Дұрыс жауап!";
+        $("quiz-verdict-title").textContent = "✓ Дұрыс жауап!";
         $("quiz-deltas").innerHTML = `<span class="delta-chip delta-pts">+100 ұпай</span>`;
       } else {
         clickedBtn.classList.add("selected-bad");
@@ -1843,7 +1843,7 @@ const QUIZ_QUESTIONS = [
         updateHUD(-penalty, 0);
 
         fb.className = "feedback-box show feedback-bad";
-        $("quiz-verdict-title").textContent = "❌ Қате жауап!";
+        $("quiz-verdict-title").textContent = "× Қате жауап!";
         $("quiz-deltas").innerHTML = `<span class="delta-chip delta-neg">-${formatMoney(penalty)}</span>`;
       }
 
@@ -1880,27 +1880,27 @@ const QUIZ_QUESTIONS = [
 
       if (state.bankrupt) {
         medal.className = "rank-medal bankrupt";
-        medal.textContent = "💸";
+        medal.textContent = "";
         $("end-badge").textContent = "ОЙЫН АЯҚТАЛДЫ • БАНКРОТТЫҚ";
         $("end-title").textContent = "Алаяқтар шотыңдағы ақшаны тауысты!";
         $("end-subtitle").textContent = "Бұл тек оқу ойыны. Жадынаманы оқып, қайта ойнап көр!";
       } else if (rank === "Қауіпсіздік сарапшысы") {
         medal.className = "rank-medal";
-        medal.textContent = "🏆";
+        medal.textContent = "";
         $("end-badge").textContent = "ЕҢ ЖОҒАРЫ ДӘРЕЖЕ АЛЫНДЫ";
         $("end-title").textContent = "Сен — қаржылық қауіпсіздік сарапшысысың!";
         $("end-subtitle").textContent = "Керемет нәтиже! Капиталыңды сақтап, дәлелдерді жинадың және алаяқтарды таныдың.";
         Sound.play("good");
       } else if (state.balance >= 70000) {
         medal.className = "rank-medal";
-        medal.textContent = "🎖️";
+        medal.textContent = "";
         $("end-badge").textContent = `ДӘРЕЖЕ: ${rank.toUpperCase()}`;
         $("end-title").textContent = "Жарайсың, детектив!";
         $("end-subtitle").textContent = "Капиталыңның көп бөлігін сақтап, қауіпті схемаларды әшкереледің. Сарапшы болу үшін қайта ойнап көр!";
         Sound.play("good");
       } else {
         medal.className = "rank-medal";
-        medal.textContent = "🔎";
+        medal.textContent = "";
         $("end-badge").textContent = `ДӘРЕЖЕ: ${rank.toUpperCase()}`;
         $("end-title").textContent = "Тергеу шығынмен аяқталды";
         $("end-subtitle").textContent = "Ақшаңның бір бөлігі алаяқтарға кетті, бірақ тәжірибе жинадың. Шешім қабылдамас бұрын барлық тексеру құралдарын пайдалан.";
@@ -1952,7 +1952,7 @@ const QUIZ_QUESTIONS = [
     // Sound toggle
     $("btn-sound").addEventListener("click", () => {
       Sound.enabled = !Sound.enabled;
-      $("btn-sound").textContent = Sound.enabled ? "🔊" : "🔇";
+      $("btn-sound").textContent = Sound.enabled ? "Дыбыс: қосулы" : "Дыбыс: өшірулі";
       if (Sound.enabled) Sound.play("click");
     });
   </script>

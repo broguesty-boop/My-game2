@@ -933,14 +933,14 @@
       .stat-pill { padding: 5px 10px; }
     }
   </style>
-<link rel="stylesheet" href="polish.css?v=4.1"><link rel="stylesheet" href="aurora.css?v=7.7"><style>#quiz-verdict-text{white-space:pre-line;overflow-wrap:anywhere}.qg-back{max-width:calc(100% - 24px)}@media(max-width:700px){.qg-back{position:relative!important;inset:auto!important;display:inline-flex!important;margin:12px!important}.qg-cert-float{position:relative!important;inset:auto!important;display:table!important;margin:12px!important}}</style></head>
+<link rel="stylesheet" href="polish.css?v=4.1"><link rel="stylesheet" href="aurora.css?v=7.7"><link rel="stylesheet" href="school-games.css?v=9.0"><style>#quiz-verdict-text{white-space:pre-line;overflow-wrap:anywhere}.qg-back{max-width:calc(100% - 24px)}@media(max-width:700px){.qg-back{position:relative!important;inset:auto!important;display:inline-flex!important;margin:12px!important}.qg-cert-float{position:relative!important;inset:auto!important;display:table!important;margin:12px!important}}</style></head>
 <body class="qg5-game">
 
   <!-- ===== TOP HUD ===== -->
   <header class="hud">
     <div class="hud-inner">
       <div class="brand">
-        <div class="brand-icon">🕵️</div>
+        <div class="brand-icon"></div>
         <span>
           QARJY QUEST
           <small>Охотники за пирамидами</small>
@@ -949,7 +949,7 @@
 
       <div class="hud-stats">
         <div class="stat-pill" id="pill-money">
-          <span>💰</span>
+          <span></span>
           <div>
             <span class="stat-label">Баланс</span>
             <span class="stat-value stat-money" id="hud-money">100 000 ₸</span>
@@ -963,7 +963,7 @@
           </div>
         </div>
         <div class="stat-pill">
-          <span>🎖️</span>
+          <span></span>
           <div>
             <span class="stat-label">Звание</span>
             <span class="stat-value stat-rank" id="hud-rank">Стажёр</span>
@@ -972,8 +972,8 @@
       </div>
 
       <div class="hud-actions">
-        <button class="icon-btn" id="btn-guide" title="Памятка детектива">📘 Памятка</button>
-        <button class="icon-btn" id="btn-sound" title="Звуковые эффекты">🔊</button>
+        <button class="icon-btn" id="btn-guide" title="Памятка детектива"> Памятка</button>
+        <button class="icon-btn" id="btn-sound" title="Звуковые эффекты">Звук: вкл</button>
       </div>
     </div>
   </header>
@@ -984,7 +984,7 @@
     <!-- START SCREEN -->
     <section id="screen-start" class="screen active">
       <div class="panel hero">
-        <div class="hero-badge">🔍 Детективный симулятор + викторина</div>
+        <div class="hero-badge"> Детективный симулятор + викторина</div>
         <h1>QARJY QUEST:<br>Охотники за пирамидами</h1>
         <p class="subtitle">
           На твоём счету <strong>100 000 тенге</strong>. Изучай подозрительные предложения, проверяй улики по базам, разоблачай финансовые пирамиды и отличи настоящие инвестиции от мошенников!
@@ -992,17 +992,17 @@
 
         <div class="features-grid">
           <div class="feature-box">
-            <div class="f-icon">🗂️</div>
+            <div class="f-icon"></div>
             <h3>5 учебных дел</h3>
             <p>Крипто-боты, «раскрутка» в соцсетях, лже-кооперативы, фейк-работа и проверка на бдительность.</p>
           </div>
           <div class="feature-box">
-            <div class="f-icon">🔬</div>
+            <div class="f-icon"></div>
             <h3>Инструменты сыщика</h3>
             <p>Проверяй необходимые разрешения по официальным реестрам, читай условия договоров и получай бонусные очки за улики.</p>
           </div>
           <div class="feature-box">
-            <div class="f-icon">🎓</div>
+            <div class="f-icon"></div>
             <h3>Финальный экзамен</h3>
             <p>Пройди блиц-викторину в конце и получи звание <strong>Эксперта по финансовой безопасности</strong>.</p>
           </div>
@@ -1038,7 +1038,7 @@
 
         <!-- Detective Tools -->
         <div class="section-title">
-          <span>🔎 Инструменты детектива</span>
+          <span> Инструменты детектива</span>
           <span class="section-hint">Каждая проверка даёт +20 очков и раскрывает улики</span>
         </div>
         <div class="tools-grid" id="tools-container"></div>
@@ -1046,7 +1046,7 @@
 
         <!-- Decision Choices -->
         <div class="section-title">
-          <span>⚖️ Прими решение</span>
+          <span>⚖ Прими решение</span>
           <span class="section-hint">Ошибки стоят виртуальных тенге</span>
         </div>
         <div class="choices-list" id="choices-container"></div>
@@ -1102,7 +1102,7 @@
     <!-- END SCREEN -->
     <section id="screen-end" class="screen">
       <div class="panel dossier-card">
-        <div class="rank-medal" id="end-medal">🏆</div>
+        <div class="rank-medal" id="end-medal"></div>
         <div class="hero-badge" id="end-badge">ДОСЬЕ ЗАКРЫТО</div>
         <h2 class="case-title" id="end-title" style="font-size: 1.75rem; margin-bottom: 8px;">Поздравляем!</h2>
         <p style="color: var(--text-muted); max-width: 560px; margin: 0 auto;" id="end-subtitle"></p>
@@ -1127,7 +1127,7 @@
         </div>
 
         <div class="summary-rules">
-          <h3>🛡️ Золотые правила охотника за пирамидами:</h3>
+          <h3> Золотые правила охотника за пирамидами:</h3>
           <ul>
             <li><strong>Нет гарантий сверхдохода:</strong> обещания 1–3% в день или «×5 за вечер» — серьёзный признак мошенничества.</li>
             <li><strong>Проверяй лицензию:</strong> проверяй разрешения, необходимые для конкретной деятельности, в официальном реестре соответствующего регулятора: АРРФР или AFSA для МФЦА.</li>
@@ -1137,7 +1137,7 @@
           </ul>
         </div>
 
-        <button class="btn btn-primary" id="btn-restart">🔄 Пройти заново</button>
+        <button class="btn btn-primary" id="btn-restart"> Пройти заново</button>
       </div>
     </section>
 
@@ -1147,7 +1147,7 @@
   <div class="modal-overlay" id="modal-guide">
     <div class="modal-box">
       <div class="modal-header">
-        <h3>📘 Памятка детектива: признаки пирамиды</h3>
+        <h3> Памятка детектива: признаки пирамиды</h3>
         <button class="close-btn" id="btn-close-guide">✕</button>
       </div>
       <div class="flag-list">
@@ -1173,7 +1173,7 @@
         </div>
       </div>
       <div class="official-tip">
-        <strong>🇰🇿 Как проверить компанию в Казахстане:</strong><br>
+        <strong> Как проверить компанию в Казахстане:</strong><br>
         Используй официальный список компаний с признаками нелегальной деятельности на сайте <strong>АРРФР</strong> (<em>fingramota.kz</em>) и сервис проверки Агентства по финансовому мониторингу (<strong>АФМ РК</strong> — Telegram-бот <em>«Baiqa, piramida!»</em>).
       </div>
     </div>
@@ -1182,7 +1182,7 @@
   <!-- TOAST -->
   <div class="toast" id="toast">Улика добавлена!</div>
 
-  <script src="config.js?v=4.1"></script><script src="certificate.js?v=7.5"></script><script src="game-results.js?v=4.1"></script><script>
+  <script src="config.js?v=9.0"></script><script src="certificate.js?v=9.0"></script><script src="game-results.js?v=9.0"></script><script>
     /* ================= SOUND ENGINE (Web Audio API, offline) ================= */
     const Sound = {
       ctx: null,
@@ -1249,24 +1249,24 @@
     "tag": "ДЕЛО №1",
     "title": "«Секретный клуб миллионеров»",
     "category": "Крипто-пирамида",
-    "evidenceHtml": "\n          <div class=\"evidence-box evidence-chat\">\n            <div class=\"chat-top\">\n              <div class=\"avatar\">А</div>\n              <div class=\"chat-sender\">\n                <strong>Арман (старый знакомый)</strong>\n                <span>● в сети</span>\n              </div>\n            </div>\n            <div class=\"chat-bubble\">\n              Привет! Наконец-то нашёл тему, где реально можно поднять денег! Проект называется <strong>Altyn-Crypto Club</strong>. Я уже закинул туда деньги и вчера вывел первые 15 000 ₸! Вот условия:\n              <ul>\n                <li>Вход от <strong>50 000 ₸</strong>;</li>\n                <li>Гарантированный доход <strong>3% в день</strong> (секретный AI-бот сам торгует криптовалютой);</li>\n                <li>Договор не нужен — мы закрытый международный клуб без лишней бюрократии;</li>\n                <li>Приведи троих друзей — сразу получишь <strong>20% от их вклада</strong> на карту!</li>\n              </ul>\n              Решайся быстрее, набор в группу закрывают сегодня в 20:00! 🔥\n              <div class=\"chat-time\">11:42 ✓✓</div>\n            </div>\n          </div>\n        ",
+    "evidenceHtml": "\n          <div class=\"evidence-box evidence-chat\">\n            <div class=\"chat-top\">\n              <div class=\"avatar\">А</div>\n              <div class=\"chat-sender\">\n                <strong>Арман (старый знакомый)</strong>\n                <span>● в сети</span>\n              </div>\n            </div>\n            <div class=\"chat-bubble\">\n              Привет! Наконец-то нашёл тему, где реально можно поднять денег! Проект называется <strong>Altyn-Crypto Club</strong>. Я уже закинул туда деньги и вчера вывел первые 15 000 ₸! Вот условия:\n              <ul>\n                <li>Вход от <strong>50 000 ₸</strong>;</li>\n                <li>Гарантированный доход <strong>3% в день</strong> (секретный AI-бот сам торгует криптовалютой);</li>\n                <li>Договор не нужен — мы закрытый международный клуб без лишней бюрократии;</li>\n                <li>Приведи троих друзей — сразу получишь <strong>20% от их вклада</strong> на карту!</li>\n              </ul>\n              Решайся быстрее, набор в группу закрывают сегодня в 20:00! \n              <div class=\"chat-time\">11:42 ✓✓</div>\n            </div>\n          </div>\n        ",
     "tools": [
       {
-        "icon": "🏛️",
+        "icon": "",
         "label": "Проверить разрешения и реестры",
         "type": "danger",
         "badge": "Красный флаг",
         "text": "В учебном сценарии необходимые разрешения не подтверждены. В реальности проверяй организацию в реестрах соответствующего регулятора (АРРФР или AFSA для МФЦА, в зависимости от деятельности) и в перечнях АФМ. Отсутствие в перечне АФМ не означает, что проект безопасен."
       },
       {
-        "icon": "📊",
+        "icon": "",
         "label": "Посчитать доходность",
         "type": "danger",
         "badge": "Математика",
         "text": "3% в день при простом пересчёте составляют 1 095% за 365 дней. Обещание гарантированного сверхдохода — серьёзный признак риска."
       },
       {
-        "icon": "💳",
+        "icon": "",
         "label": "Узнать, куда идут деньги",
         "type": "warn",
         "badge": "Подозрительно",
@@ -1307,24 +1307,24 @@
     "tag": "ДЕЛО №2",
     "title": "«Раскрутка счёта за 3 часа»",
     "category": "Афера в соцсетях",
-    "evidenceHtml": "\n          <div class=\"evidence-box evidence-social\">\n            <span class=\"social-badge\">Stories • Реклама</span>\n            <h3 style=\"margin-bottom: 8px;\">@Aigerim_Lux_Invest ✨ (184 тыс. подписчиков)</h3>\n            <p style=\"font-size: 0.94rem; margin-bottom: 12px;\">\n              «Ребята, беру сегодня только <strong>5 человек</strong> на личную раскрутку счёта! Работаю со своей командой трейдеров по халяль-стратегии, <strong>100% без риска</strong>! 💸\n            </p>\n            <div class=\"highlight-list\">\n              <div class=\"highlight-item\">Твой перевод:<strong>30 000 ₸</strong></div>\n              <div class=\"highlight-item\">Выплата через 3 часа:<strong>180 000 ₸</strong></div>\n              <div class=\"highlight-item\">Гарантия:<strong>«Отвечаю репутацией!»</strong></div>\n            </div>\n            <p style=\"font-size: 0.85rem; color: var(--text-muted); margin-top: 12px;\">\n              В сторис — пачки купюр, фото у дорогой машины и десятки восторженных скриншотов переписок. Комментарии под постами закрыты.\n            </p>\n          </div>\n        ",
+    "evidenceHtml": "\n          <div class=\"evidence-box evidence-social\">\n            <span class=\"social-badge\">Stories • Реклама</span>\n            <h3 style=\"margin-bottom: 8px;\">@Aigerim_Lux_Invest ✨ (184 тыс. подписчиков)</h3>\n            <p style=\"font-size: 0.94rem; margin-bottom: 12px;\">\n              «Ребята, беру сегодня только <strong>5 человек</strong> на личную раскрутку счёта! Работаю со своей командой трейдеров по халяль-стратегии, <strong>100% без риска</strong>! \n            </p>\n            <div class=\"highlight-list\">\n              <div class=\"highlight-item\">Твой перевод:<strong>30 000 ₸</strong></div>\n              <div class=\"highlight-item\">Выплата через 3 часа:<strong>180 000 ₸</strong></div>\n              <div class=\"highlight-item\">Гарантия:<strong>«Отвечаю репутацией!»</strong></div>\n            </div>\n            <p style=\"font-size: 0.85rem; color: var(--text-muted); margin-top: 12px;\">\n              В сторис — пачки купюр, фото у дорогой машины и десятки восторженных скриншотов переписок. Комментарии под постами закрыты.\n            </p>\n          </div>\n        ",
     "tools": [
       {
-        "icon": "🖼️",
+        "icon": "",
         "label": "Проверить фото и отзывы",
         "type": "danger",
         "badge": "Фейк",
         "text": "По учебному сценарию фотографии автомобиля взяты из сервиса проката в Дубае, видеоотзывы куплены за 2 000 ₸. Скриншоты переводов могут быть подделаны."
       },
       {
-        "icon": "💬",
+        "icon": "",
         "label": "Проверить аккаунт блогера",
         "type": "danger",
         "badge": "Красный флаг",
         "text": "Закрытые комментарии не доказывают мошенничество, но мешают оценить отзывы. Число подписчиков и изображения переводов не подтверждают надёжность; аккаунт может быть взломан."
       },
       {
-        "icon": "🧠",
+        "icon": "",
         "label": "Проверить логику схемы",
         "type": "warn",
         "badge": "Ловушка",
@@ -1365,24 +1365,24 @@
     "tag": "ДЕЛО №3",
     "title": "«Квартира под 0% — ПК „Шанырак-Удача“»",
     "category": "Жилищная пирамида",
-    "evidenceHtml": "\n          <div class=\"evidence-box evidence-doc\">\n            <h3 style=\"color: var(--gold); margin-bottom: 8px;\">🏢 Потребительский кооператив «Шанырак-Удача»</h3>\n            <p style=\"font-size: 0.94rem;\">\n              Устали от банковской ипотеки? Получите квартиру в новом ЖК <strong>под 0% годовых</strong>!\n            </p>\n            <div class=\"highlight-list\">\n              <div class=\"highlight-item\">Вступительный взнос:<strong>40 000 ₸</strong></div>\n              <div class=\"highlight-item\">Переплата:<strong>0% навсегда!</strong></div>\n              <div class=\"highlight-item\">Ускорение очереди:<strong>Приведи 3 пайщиков</strong></div>\n            </div>\n            <p style=\"font-size: 0.85rem; color: var(--text-muted); margin-top: 12px;\">\n              Менеджер в офисе показывает фото 3 счастливых семей с ключами и предлагает подписать договор прямо сейчас, пока действует «скидка на взнос».\n            </p>\n          </div>\n        ",
+    "evidenceHtml": "\n          <div class=\"evidence-box evidence-doc\">\n            <h3 style=\"color: var(--gold); margin-bottom: 8px;\"> Потребительский кооператив «Шанырак-Удача»</h3>\n            <p style=\"font-size: 0.94rem;\">\n              Устали от банковской ипотеки? Получите квартиру в новом ЖК <strong>под 0% годовых</strong>!\n            </p>\n            <div class=\"highlight-list\">\n              <div class=\"highlight-item\">Вступительный взнос:<strong>40 000 ₸</strong></div>\n              <div class=\"highlight-item\">Переплата:<strong>0% навсегда!</strong></div>\n              <div class=\"highlight-item\">Ускорение очереди:<strong>Приведи 3 пайщиков</strong></div>\n            </div>\n            <p style=\"font-size: 0.85rem; color: var(--text-muted); margin-top: 12px;\">\n              Менеджер в офисе показывает фото 3 счастливых семей с ключами и предлагает подписать договор прямо сейчас, пока действует «скидка на взнос».\n            </p>\n          </div>\n        ",
     "tools": [
       {
-        "icon": "📄",
+        "icon": "",
         "label": "Прочитать мелкий шрифт договора",
         "type": "danger",
         "badge": "Ловушка в договоре",
         "text": "В пункте 7.4 указано: «Вступительный взнос 40 000 ₸ является безвозвратным. Конкретная дата получения жилья не гарантируется и зависит от притока новых пайщиков»."
       },
       {
-        "icon": "🏛️",
+        "icon": "",
         "label": "Проверить статус организации",
         "type": "danger",
         "badge": "Нет гарантии КФГД",
         "text": "Взносы в потребительский кооператив не являются банковскими депозитами и не защищены гарантией КФГД. Проверь статус организации и условия возврата взносов."
       },
       {
-        "icon": "📈",
+        "icon": "",
         "label": "Проверить принцип очереди",
         "type": "danger",
         "badge": "Пирамида",
@@ -1423,24 +1423,24 @@
     "tag": "ДЕЛО №4",
     "title": "«Проверка на бдительность: несрочный депозит»",
     "category": "Особое дело",
-    "evidenceHtml": "\n          <div class=\"evidence-box evidence-bank\">\n            <h3 style=\"color: var(--green); margin-bottom: 8px;\">🏦 Предложение в приложении крупного банка РК</h3>\n            <p style=\"font-size: 0.94rem;\">\n              Открытие несрочного банковского вклада в тенге с официальным электронным договором.\n            </p>\n            <div class=\"highlight-list\">\n              <div class=\"highlight-item\">Ставка (ГЭСВ):<strong style=\"color: var(--green);\">14,5% годовых</strong></div>\n              <div class=\"highlight-item\">Сумма открытия:<strong>от 10 000 ₸</strong></div>\n              <div class=\"highlight-item\">Гарантия:<strong>КФГД до 10 млн ₸</strong></div>\n            </div>\n            <p style=\"font-size: 0.85rem; color: var(--text-muted); margin-top: 12px;\">\n              Бонусов за «приведи друзей» нет. Доход начисляется ежемесячно, снимать деньги можно по условиям договора в пределах неснижаемого остатка. Ставка 14,5% приведена исключительно для учебного примера.\n            </p>\n          </div>\n        ",
+    "evidenceHtml": "\n          <div class=\"evidence-box evidence-bank\">\n            <h3 style=\"color: var(--green); margin-bottom: 8px;\"> Предложение в приложении крупного банка РК</h3>\n            <p style=\"font-size: 0.94rem;\">\n              Открытие несрочного банковского вклада в тенге с официальным электронным договором.\n            </p>\n            <div class=\"highlight-list\">\n              <div class=\"highlight-item\">Ставка (ГЭСВ):<strong style=\"color: var(--green);\">14,5% годовых</strong></div>\n              <div class=\"highlight-item\">Сумма открытия:<strong>от 10 000 ₸</strong></div>\n              <div class=\"highlight-item\">Гарантия:<strong>КФГД до 10 млн ₸</strong></div>\n            </div>\n            <p style=\"font-size: 0.85rem; color: var(--text-muted); margin-top: 12px;\">\n              Бонусов за «приведи друзей» нет. Доход начисляется ежемесячно, снимать деньги можно по условиям договора в пределах неснижаемого остатка. Ставка 14,5% приведена исключительно для учебного примера.\n            </p>\n          </div>\n        ",
     "tools": [
       {
-        "icon": "🏛️",
+        "icon": "",
         "label": "Проверить лицензию АРРФР",
         "type": "safe",
         "badge": "Проверено",
         "text": "По условиям учебной задачи у банка есть действующая лицензия на соответствующие операции. В реальности нужно проверить её актуальный статус в официальном реестре."
       },
       {
-        "icon": "🛡️",
+        "icon": "",
         "label": "Проверить гарантию КФГД",
         "type": "safe",
         "badge": "Защищено",
         "text": "В учебной задаче банк участвует в системе гарантирования. Для несрочных вкладов в тенге лимит гарантии КФГД — 10 млн ₸ на вкладчика в одном банке, включая начисленное вознаграждение, с учётом общих правил по нескольким вкладам."
       },
       {
-        "icon": "📊",
+        "icon": "",
         "label": "Сравнить ставку с рынком",
         "type": "safe",
         "badge": "Учебная ставка",
@@ -1481,24 +1481,24 @@
     "tag": "ДЕЛО №5",
     "title": "«VIP-задания на маркетплейсе»",
     "category": "Мошенничество с выкупами",
-    "evidenceHtml": "\n          <div class=\"evidence-box evidence-chat\">\n            <div class=\"chat-top\">\n              <div class=\"avatar\" style=\"background: linear-gradient(135deg, #ec4899, #f43f5e);\">HR</div>\n              <div class=\"chat-sender\">\n                <strong>Алина • Менеджер маркетплейса</strong>\n                <span>● неизвестный контакт</span>\n              </div>\n            </div>\n            <div class=\"chat-bubble\">\n              Здравствуйте! Вы отлично справились с пробным заданием (лайки товаров) и уже получили от нас <strong>2 000 ₸</strong>! 🎉<br><br>\n              Теперь вам открыто <strong>VIP-задание с высоким доходом</strong>: нужно «выкупить» товар для поднятия рейтинга продавца.\n              <ul>\n                <li>Вы переводите <strong>35 000 ₸</strong> на карту нашего поставщика (физлицо);</li>\n                <li>Через 15 минут мы возвращаем вам <strong>45 000 ₸</strong> (+10 000 ₸ ваша прибыль!);</li>\n                <li>Также для привязки зарплатного кабинета пришлите фото карты с двух сторон.</li>\n              </ul>\n              <div class=\"chat-time\">16:08 ✓✓</div>\n            </div>\n          </div>\n        ",
+    "evidenceHtml": "\n          <div class=\"evidence-box evidence-chat\">\n            <div class=\"chat-top\">\n              <div class=\"avatar\" style=\"background: linear-gradient(135deg, #ec4899, #f43f5e);\">HR</div>\n              <div class=\"chat-sender\">\n                <strong>Алина • Менеджер маркетплейса</strong>\n                <span>● неизвестный контакт</span>\n              </div>\n            </div>\n            <div class=\"chat-bubble\">\n              Здравствуйте! Вы отлично справились с пробным заданием (лайки товаров) и уже получили от нас <strong>2 000 ₸</strong>! <br><br>\n              Теперь вам открыто <strong>VIP-задание с высоким доходом</strong>: нужно «выкупить» товар для поднятия рейтинга продавца.\n              <ul>\n                <li>Вы переводите <strong>35 000 ₸</strong> на карту нашего поставщика (физлицо);</li>\n                <li>Через 15 минут мы возвращаем вам <strong>45 000 ₸</strong> (+10 000 ₸ ваша прибыль!);</li>\n                <li>Также для привязки зарплатного кабинета пришлите фото карты с двух сторон.</li>\n              </ul>\n              <div class=\"chat-time\">16:08 ✓✓</div>\n            </div>\n          </div>\n        ",
     "tools": [
       {
-        "icon": "🌐",
+        "icon": "",
         "label": "Проверить ссылку на сайт",
         "type": "danger",
         "badge": "Фишинг",
         "text": "В учебном сценарии сайт «market-vip-tasks.xyz» создан 4 дня назад и не связан с настоящим маркетплейсом. Это поддельный сайт для обмана."
       },
       {
-        "icon": "💳",
+        "icon": "",
         "label": "Проверить реквизиты и запрос фото карты",
         "type": "danger",
         "badge": "Опасно!",
         "text": "Деньги просят перевести на карту незнакомого человека, который может быть дроппером. Передача CVV/CVC и фотографии карты создаёт риск хищения денег со счёта."
       },
       {
-        "icon": "📞",
+        "icon": "",
         "label": "Проверить политику маркетплейса",
         "type": "danger",
         "badge": "Схема обмана",
@@ -1687,11 +1687,11 @@
 
       Sound.play("clue");
       updateHUD(0, 20);
-      showToast("🔎 Улика найдена! +20 очков");
+      showToast(" Улика найдена! +20 очков");
 
       btn.classList.add("used");
       btn.disabled = true;
-      btn.querySelector(".t-icon").textContent = "✅";
+      btn.querySelector(".t-icon").textContent = "✓";
 
       const tool = CASES[state.caseIndex].tools[idx];
       const clueDiv = document.createElement("div");
@@ -1739,7 +1739,7 @@
       const fb = $("feedback-box");
       fb.className = `feedback-box show feedback-${choice.outcome}`;
 
-      const icon = choice.outcome === "good" ? "✅" : choice.outcome === "bad" ? "❌" : "⚠️";
+      const icon = choice.outcome === "good" ? "✓" : choice.outcome === "bad" ? "×" : "!";
       $("verdict-title").textContent = `${icon} ${choice.verdict}`;
 
       // Deltas chips
@@ -1758,7 +1758,7 @@
       $("verdict-deltas").innerHTML = deltasHtml;
 
       $("verdict-text").textContent = choice.explanation;
-      $("verdict-lesson").innerHTML = `<strong>💡 Урок детектива:</strong> ${choice.lesson}`;
+      $("verdict-lesson").innerHTML = `<strong> Урок детектива:</strong> ${choice.lesson}`;
 
       const nextBtn = $("btn-next");
       if (state.bankrupt) {
@@ -1832,7 +1832,7 @@
         updateHUD(0, 100);
 
         fb.className = "feedback-box show feedback-good";
-        $("quiz-verdict-title").textContent = "✅ Верный ответ!";
+        $("quiz-verdict-title").textContent = "✓ Верный ответ!";
         $("quiz-deltas").innerHTML = `<span class="delta-chip delta-pts">+100 очков</span>`;
       } else {
         clickedBtn.classList.add("selected-bad");
@@ -1844,7 +1844,7 @@
         updateHUD(-penalty, 0);
 
         fb.className = "feedback-box show feedback-bad";
-        $("quiz-verdict-title").textContent = "❌ Ошибка на экзамене!";
+        $("quiz-verdict-title").textContent = "× Ошибка на экзамене!";
         $("quiz-deltas").innerHTML = `<span class="delta-chip delta-neg">-${formatMoney(penalty)}</span>`;
       }
 
@@ -1881,27 +1881,27 @@
 
       if (state.bankrupt) {
         medal.className = "rank-medal bankrupt";
-        medal.textContent = "💸";
+        medal.textContent = "";
         $("end-badge").textContent = "ИГРА ОКОНЧЕНА • БАНКРОТСТВО";
         $("end-title").textContent = "Мошенники обнулили твой счёт!";
         $("end-subtitle").textContent = "Не переживай — лучше потерять виртуальные тенге в игре, чем настоящие в жизни. Изучи памятку детектива и попробуй снова!";
       } else if (rank === "Эксперт безопасности") {
         medal.className = "rank-medal";
-        medal.textContent = "🏆";
+        medal.textContent = "";
         $("end-badge").textContent = "ВЫСШЕЕ ЗВАНИЕ ПОЛУЧЕНО";
         $("end-title").textContent = "Ты — Эксперт по финансовой безопасности!";
         $("end-subtitle").textContent = "Блестящий результат! Ты сохранил и приумножил капитал, собрал улики и не оставил аферистам ни единого шанса.";
         Sound.play("good");
       } else if (state.balance >= 70000) {
         medal.className = "rank-medal";
-        medal.textContent = "🎖️";
+        medal.textContent = "";
         $("end-badge").textContent = `ЗВАНИЕ: ${rank.toUpperCase()}`;
         $("end-title").textContent = "Отличная работа, детектив!";
         $("end-subtitle").textContent = "Ты сохранил большую часть капитала и раскрыл опасные схемы. Попробуй пройти ещё раз без единой ошибки, чтобы стать Экспертом!";
         Sound.play("good");
       } else {
         medal.className = "rank-medal";
-        medal.textContent = "🔎";
+        medal.textContent = "";
         $("end-badge").textContent = `ЗВАНИЕ: ${rank.toUpperCase()}`;
         $("end-title").textContent = "Расследование завершено с потерями";
         $("end-subtitle").textContent = "Часть денег ушла аферистам, но ты получил ценный опыт! Используй все инструменты проверки перед принятием решений.";
@@ -1953,7 +1953,7 @@
     // Sound toggle
     $("btn-sound").addEventListener("click", () => {
       Sound.enabled = !Sound.enabled;
-      $("btn-sound").textContent = Sound.enabled ? "🔊" : "🔇";
+      $("btn-sound").textContent = Sound.enabled ? "Звук: вкл" : "Звук: выкл";
       if (Sound.enabled) Sound.play("click");
     });
   </script>

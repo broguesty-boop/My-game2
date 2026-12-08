@@ -709,7 +709,7 @@
       }
     }
   </style>
-<link rel="stylesheet" href="polish.css?v=4.1"><link rel="stylesheet" href="aurora.css?v=7.7"><style>#quiz-verdict-text{white-space:pre-line;overflow-wrap:anywhere}.qg-back{max-width:calc(100% - 24px)}@media(max-width:700px){.qg-back{position:relative!important;inset:auto!important;display:inline-flex!important;margin:12px!important}.qg-cert-float{position:relative!important;inset:auto!important;display:table!important;margin:12px!important}}</style></head>
+<link rel="stylesheet" href="polish.css?v=4.1"><link rel="stylesheet" href="aurora.css?v=7.7"><link rel="stylesheet" href="school-games.css?v=9.0"><style>#quiz-verdict-text{white-space:pre-line;overflow-wrap:anywhere}.qg-back{max-width:calc(100% - 24px)}@media(max-width:700px){.qg-back{position:relative!important;inset:auto!important;display:inline-flex!important;margin:12px!important}.qg-cert-float{position:relative!important;inset:auto!important;display:table!important;margin:12px!important}}</style></head>
 
 <body class="qg5-game">
   <div class="app">
@@ -754,7 +754,7 @@
         </div>
 
         <aside class="dossier">
-          <div class="dossier-icon" aria-hidden="true">🕵️</div>
+          <div class="dossier-icon" aria-hidden="true"></div>
           <h2>Детектив жадынамасы</h2>
           <ul class="mission-list">
             <li>Асықпа: қысым — алаяқтардың жиі қолданатын тәсілі.</li>
@@ -793,7 +793,7 @@
 
           <section class="evidence-panel">
             <h3 class="panel-title">
-              <span>🔎 Айғақтарды тап</span>
+              <span> Айғақтарды тап</span>
               <span class="bonus">Әр айғақ үшін +10 ұпай</span>
             </h3>
             <p class="panel-description">
@@ -829,7 +829,7 @@
       <!-- Финальный экран -->
       <section class="screen" id="endScreen" hidden>
         <div class="final-card">
-          <div class="final-icon" id="finalIcon" aria-hidden="true">🛡️</div>
+          <div class="final-icon" id="finalIcon" aria-hidden="true"></div>
           <div class="eyebrow">Тергеу аяқталды</div>
           <h2 id="finalRank"></h2>
           <p class="final-description" id="finalDescription"></p>
@@ -850,13 +850,13 @@
     </footer>
   </div>
 
-  <script src="config.js?v=4.1"></script><script src="certificate.js?v=7.5"></script><script src="game-results.js?v=4.1"></script><script>
+  <script src="config.js?v=9.0"></script><script src="certificate.js?v=9.0"></script><script src="game-results.js?v=9.0"></script><script>
     const gameCases = [
   {
     "tag": "Қаржылық пирамида",
     "title": "Кепілді пайда",
     "brief": "Бейтаныс куратор тез табыс уәде етіп, ақша аударуға асықтырады.",
-    "icon": "💸",
+    "icon": "",
     "sender": "Túlıp Digital · инвестициялық куратор",
     "channel": "Мессенджердегі хабарлама",
     "message": [
@@ -924,7 +924,7 @@
     "tag": "Телефон фишингі",
     "title": "«Қауіпсіздік қызметінен» қоңырау",
     "brief": "Қоңырау шалған адам өзін банк қызметкерімін деп таныстырып, картаңнан қазір ақша алынатынын айтты.",
-    "icon": "📞",
+    "icon": "",
     "sender": "«Банктің қауіпсіздік қызметі»",
     "channel": "Кіріс қоңырау",
     "message": [
@@ -992,7 +992,7 @@
     "tag": "Жалған несие",
     "title": "Тексерусіз мақұлданды",
     "brief": "Бес минутта несие береміз дейді, бірақ алдымен аздап ақша төлеуді талап етеді.",
-    "icon": "📄",
+    "icon": "",
     "sender": "«Жедел несие» · несие менеджері",
     "channel": "Әлеуметтік желідегі жарнама",
     "message": [
@@ -1055,7 +1055,7 @@
     "tag": "Аккаунтты бұзу",
     "title": "Досыңның шұғыл өтініші",
     "brief": "Танысыңның аккаунтынан ақша сұрап жазды, бірақ жағдай біртүрлі көрінеді.",
-    "icon": "💬",
+    "icon": "",
     "sender": "Сыныптастың аккаунты",
     "channel": "Жеке хабарламалар",
     "message": [
@@ -1113,7 +1113,7 @@
     "tag": "Жалған инвестициялар",
     "title": "Алғашқы төлем алынды",
     "brief": "Платформаның сенімді екеніне иландыру үшін алғашқы шағын төлем жасалады.",
-    "icon": "📈",
+    "icon": "",
     "sender": "PROFIT·X платформасы · жеке талдаушы",
     "channel": "Жеке кабинет пен хабарлама",
     "message": [
@@ -1409,22 +1409,22 @@
         rank = "Бас детектив";
         description =
           "Мінсіз тергеу: барлық шешім дұрыс, айғақтар табылды, капитал сақталды.";
-        icon = "🏆";
+        icon = "";
       } else if (state.correctAnswers === gameCases.length) {
         rank = "Қаржылық қауіпсіздік сарапшысы";
         description =
           "Барлық шешім дұрыс, ақша сақталды. Келесі жолы барлық айғақты табуға тырыс.";
-        icon = "🛡️";
+        icon = "";
       } else if (state.correctAnswers >= 3) {
         rank = "Қаржы детективі";
         description =
           "Көптеген схемаларды таныдың. Қате істерді қайтала, асықтыруға, алдын ала төлемге және құпиялылыққа назар аудар.";
-        icon = "🕵️";
+        icon = "";
       } else {
         rank = "Тергеу бөлімінің тағылымгері";
         description =
           "Алаяқтар асығыстықты пайдаланды. Түсіндірмелерді оқып, қайта ойна.";
-        icon = "🔎";
+        icon = "";
       }
 
       $("finalIcon").textContent = icon;
@@ -1452,7 +1452,7 @@
 
       $("caseReview").innerHTML = state.history.map((item, index) => `
         <li>
-          <span>${item.correct ? "✅" : "⚠️"} ${index + 1}-іс: ${item.title}</span>
+          <span>${item.correct ? "✓" : "!"} ${index + 1}-іс: ${item.title}</span>
           <small>
             ${item.correct
               ? "Дұрыс шешім · +100"
