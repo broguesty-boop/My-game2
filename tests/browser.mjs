@@ -10,7 +10,7 @@ try{
  for(const viewport of [{width:360,height:800},{width:1280,height:900}]){
  const context=await browser.newContext({viewport,acceptDownloads:true});
  await context.route('**/*',route=>route.request().url().startsWith(host)||route.request().url().startsWith('data:')?route.continue():route.abort());
- const page=await context.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));
+ const page=await context.newPage();page.on('dialog',dialog=>dialog.accept());const errors=[];page.on('pageerror',e=>errors.push(e.message));
  const go=async p=>{await page.goto(host+'/'+p,{waitUntil:'domcontentloaded'});await page.waitForTimeout(80);};
  for(const kk of [false,true]){
   const suffix=kk?'-kk.html':'.html',lang=kk?'kk':'ru';
@@ -23,7 +23,7 @@ try{
   assert((await page.locator('.practice-result').textContent()).includes('/ 6'));
   await page.locator('#practiceNext').click();assert.equal(await page.locator('#practiceAnswers button').count(),3);
   for(const [game,start,choice] of [['text','#startBtn','.opt'],['game2','#btn-start','#choices-container button'],['game3','#startBtn','#answers button'],['game4',null,'#choices button'],['qarjy_quest_deluxe','#start','#clues button']]){
-    await go(game+suffix);if(start)await page.locator(start).click();assert(await page.locator(choice).first().isVisible(),game+suffix);
+    await go(game+suffix);if(start)await page.locator(start).click();await page.locator(choice).first().waitFor({state:'visible',timeout:5000});assert(await page.locator(choice).first().isVisible(),game+suffix);
   }
   await go('text'+suffix);await page.locator('#startBtn').click();
   for(let i=0;i<8;i++){await page.locator('.opt').first().click();await page.locator('#nextBtn').click();}
