@@ -24,7 +24,7 @@ function updateProgress(){
  const bar=by('qg5Progress'),value=by('qg5Count'),hint=by('qg5Hint');
  if(bar)bar.value=count;
  if(value)value.textContent=count+' / '+cards.length;
- if(hint)hint.textContent=id?(count===cards.length?tr('Все игры завершены! Открой свою почётную грамоту.','Барлық ойын аяқталды! Мақтау қағазыңды аш.'):tr('Завершай игры и собирай учебные сертификаты.','Ойындарды аяқтап, оқу сертификаттарын жина.')):tr('Зарегистрируйся, чтобы видеть свой прогресс.','Ілгерілеуіңді көру үшін тіркел.');
+ if(hint)hint.textContent=id?(count===cards.length?tr('Все игры завершены! Открой свою почётную грамоту.','Барлық ойын аяқталды! Мақтау қағазыңды аш.'):tr('Завершай игры и собирай учебные сертификаты.','Ойындарды аяқтап, оқу сертификаттарын жина.')):tr('Зарегистрируйся, чтобы видеть свой прогресс.','Жетістіктеріңді көру үшін тіркел');
 }
 updateProgress();window.addEventListener('pageshow',updateProgress);window.addEventListener('storage',updateProgress);
 const profile=by('profile');if(profile&&'MutationObserver'in window)new MutationObserver(updateProgress).observe(profile,{attributes:true,attributeFilter:['hidden']});
