@@ -350,7 +350,7 @@
   </main>
 </div>
 
-<script src="config.js?v=9.0"></script><script src="certificate.js?v=9.0"></script><script src="game-results.js?v=9.0"></script><script>
+<script src="config.js?v=9.1"></script><script src="certificate.js?v=9.1"></script><script src="game-results.js?v=9.1"></script><script>
   const cases = [
   {
     "id": 1,
@@ -630,11 +630,19 @@
 
     const choicesEl = $("choices");
 
-    item.choices.forEach((choice, index) => {
+    // Shuffle only the presentation; original answer indices remain stable.
+    const order = item.choices.map((_, index) => index);
+    for (let i = order.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [order[i], order[j]] = [order[j], order[i]];
+    }
+    order.forEach((index, position) => {
+      const choice = item.choices[index];
       const btn = document.createElement("button");
       btn.className = "choice";
       btn.type = "button";
-      btn.textContent = choice.text;
+      btn.dataset.choiceIndex = String(index);
+      btn.textContent = String.fromCharCode(65 + position) + ") " + choice.text.replace(/^[A-D]\)\s*/, "");
       btn.addEventListener("click", () => answer(index));
       choicesEl.appendChild(btn);
     });
@@ -654,8 +662,9 @@
     const nextBtn = $("nextBtn");
     const hint = $("hint");
 
-    buttons.forEach((btn, idx) => {
+    buttons.forEach((btn) => {
       btn.disabled = true;
+      const idx = Number(btn.dataset.choiceIndex);
       const c = item.choices[idx];
 
       if (c.correct) btn.classList.add("correct");
@@ -699,7 +708,7 @@
     }
   }
 
-  function renderResult() {window.QG_recordResult?.("game4.html",state.points);window.QG_certificateRecord?.("game4.html",state.points);
+  function renderResult() {window.QG_recordResult?.("game4.html",Math.max(0,state.points));window.QG_certificateRecord?.("game4.html",Math.max(0,state.points));
     progressBar.style.width = "100%";
     caseCounterEl.textContent = `${cases.length} / ${cases.length}`;
     updateStats();

@@ -29,3 +29,10 @@ The optional international resources section links to English-language originals
 
 ## School edition 9.0
 Added six independent bilingual practice questions (not part of the original five scored games), shuffled choices, a compact responsive catalog, a local guest profile and timeout-safe requests. By default `collectPersonalData: false` keeps student profiles, scores and certificates in the existing demo storage namespace; old cloud data is not deleted. The admin panel still points at the original Supabase project. Enable cloud collection only after school approval, compliant data storage and abuse controls; update the visible consent and privacy text accordingly. Local leaderboard is explicitly per-device. Client-side scores are not proof of official exam results. No OpenAI API or external generation is required.
+
+
+## School audit 9.1
+- Local-only mode remains the default. Opening a game URL directly now creates a guest profile on the first saved result; no personal data is sent. Storage denial is reported rather than silently claiming success.
+- Golden answers are recorded in `content/answers.v7.3.json` from the corrected 7.3 source. Run `node tests/audit.mjs` to verify 68 keys, JS syntax, local resources, timeout and guest handling. GitHub Actions also runs a Chromium mobile/desktop smoke test (see `.github/workflows/qa.yml`).
+- **Database owner action:** after confirming that the school uses local mode, run `supabase_school_lockdown.sql` in the existing Supabase SQL Editor to revoke access to legacy public RPCs. This is not applied by GitHub Pages, does not delete data and preserves admin operations. Do not run `supabase_setup.sql` again after the lockdown, because it re-grants public functions. Do not re-enable public writes without server-side identity, rate limiting and verified scoring. Client-side results are educational only, not official competition results.
+- Real Android/Samsung Internet and Firefox, full-game completion in all languages and live database checks remain release follow-ups; CI browser tests do not replace them.
