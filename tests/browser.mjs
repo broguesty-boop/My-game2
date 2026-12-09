@@ -25,6 +25,17 @@ try{
   for(const [game,start,choice] of [['text','#startBtn','.opt'],['game2','#btn-start','#choices-container button'],['game3','#startBtn','#answers button'],['game4',null,'#choices button'],['qarjy_quest_deluxe','#start','#clues button']]){
     await go(game+suffix);if(start)await page.locator(start).click();await page.locator(choice).first().waitFor({state:'visible',timeout:5000});assert(await page.locator(choice).first().isVisible(),game+suffix);
   }
+  await go('game4'+suffix);
+  for(let i=0;i<6;i++){
+    const options=page.locator('#choices button');
+    assert.equal(await options.count(),4);
+    const correct=page.locator('#choices button[data-choice-index="1"]');
+    await correct.click();
+    assert(await correct.evaluate(b=>b.classList.contains('correct')));
+    assert.equal(await page.locator('#choices button.correct').count(),1);
+    await page.locator('#nextBtn').click();
+  }
+  await page.waitForSelector('#qgCertLink');
   await go('text'+suffix);await page.locator('#startBtn').click();
   for(let i=0;i<8;i++){await page.locator('.opt').first().click();await page.locator('#nextBtn').click();}
   await page.waitForSelector('#qgCertLink');
