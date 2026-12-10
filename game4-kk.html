@@ -318,8 +318,16 @@
     }
   }
 </style>
-<link rel="stylesheet" href="polish.css?v=4.1"><link rel="stylesheet" href="aurora.css?v=7.7"><link rel="stylesheet" href="school-games.css?v=9.0"><style>#quiz-verdict-text{white-space:pre-line;overflow-wrap:anywhere}.qg-back{max-width:calc(100% - 24px)}@media(max-width:700px){.qg-back{position:relative!important;inset:auto!important;display:inline-flex!important;margin:12px!important}.qg-cert-float{position:relative!important;inset:auto!important;display:table!important;margin:12px!important}}</style></head>
-<body class="qg5-game">
+<link rel="stylesheet" href="polish.css?v=4.1"><link rel="stylesheet" href="aurora.css?v=7.7"><link rel="stylesheet" href="school-games.css?v=9.0"><style>#quiz-verdict-text{white-space:pre-line;overflow-wrap:anywhere}.qg-back{max-width:calc(100% - 24px)}@media(max-width:700px){.qg-back{position:relative!important;inset:auto!important;display:inline-flex!important;margin:12px!important}.qg-cert-float{position:relative!important;inset:auto!important;display:table!important;margin:12px!important}}</style><style id="qg-detective-layout-fix">
+body.qg5-game.qg-detective{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;gap:0;min-width:0;padding:clamp(12px,3vw,24px)!important;padding-bottom:32px!important}
+body.qg-detective>.game{flex:0 0 auto;width:100%;max-width:920px;min-width:0}
+body.qg-detective>.qg-back{position:static!important;align-self:center;max-width:100%;margin:16px 0!important}
+body.qg-detective>.qg-ru-sources{flex:0 0 auto;width:100%;max-width:920px!important;min-width:0;margin:8px 0 24px!important}
+body.qg-detective :is(.top,.stats,.card,.choices,.choice,#gameContent){min-width:0;max-width:100%}
+body.qg-detective :is(.case-title,.case-text,.choice,.feedback){overflow-wrap:break-word;word-break:normal}
+@media(max-width:620px){body.qg-detective .top{display:block}body.qg-detective .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:12px;width:100%}body.qg-detective .stat{min-width:0;padding:8px 5px}body.qg-detective .stat-label{font-size:10px;letter-spacing:.04em}body.qg-detective .stat-value{font-size:clamp(13px,4vw,18px);white-space:nowrap}body.qg-detective .card{padding:14px}body.qg-detective .choice{padding:12px}}
+</style></head>
+<body class="qg5-game qg-detective">
 
 <div class="game">
   <header class="top">
