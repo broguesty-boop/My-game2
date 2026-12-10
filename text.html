@@ -280,8 +280,19 @@
   }
   .tips b { color: #f5c542; display: block; margin-bottom: 8px; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; }
 </style>
-<link rel="stylesheet" href="polish.css?v=4.1"><link rel="stylesheet" href="aurora.css?v=7.7"><link rel="stylesheet" href="school-games.css?v=9.0"><style>#quiz-verdict-text{white-space:pre-line;overflow-wrap:anywhere}.qg-back{max-width:calc(100% - 24px)}@media(max-width:700px){.qg-back{position:relative!important;inset:auto!important;display:inline-flex!important;margin:12px!important}.qg-cert-float{position:relative!important;inset:auto!important;display:table!important;margin:12px!important}}</style></head>
-<body class="qg5-game">
+<link rel="stylesheet" href="polish.css?v=4.1"><link rel="stylesheet" href="aurora.css?v=7.7"><link rel="stylesheet" href="school-games.css?v=9.0"><style>#quiz-verdict-text{white-space:pre-line;overflow-wrap:anywhere}.qg-back{max-width:calc(100% - 24px)}@media(max-width:700px){.qg-back{position:relative!important;inset:auto!important;display:inline-flex!important;margin:12px!important}.qg-cert-float{position:relative!important;inset:auto!important;display:table!important;margin:12px!important}}</style><style id="qg-pyramid-layout-fix">
+/* Keep the game, navigation and source notes in one vertical flow. */
+body.qg5-game.qg-pyramid{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;gap:0;min-width:0;padding:clamp(12px,3vw,24px)!important;padding-bottom:32px!important}
+body.qg-pyramid>.app{flex:0 0 auto;width:100%;max-width:720px;min-width:0;padding-bottom:0}
+body.qg-pyramid>.qg-back{position:static!important;align-self:center;max-width:100%;margin:16px 0!important}
+body.qg-pyramid>.qg-ru-sources{flex:0 0 auto;width:100%;max-width:720px!important;min-width:0;margin:8px 0 24px!important}
+body.qg-pyramid .hud{flex-wrap:wrap;gap:8px 12px;justify-content:space-between}
+body.qg-pyramid :is(#screen,.card,.scenario,.options,.opt){min-width:0;max-width:100%}
+body.qg-pyramid :is(.round-title,.scenario,.opt,.fb-text){overflow-wrap:break-word;word-break:normal}
+body.qg-pyramid .opt>span:last-child{min-width:0}
+@media(max-width:480px){body.qg-pyramid .card{padding:16px}body.qg-pyramid .scenario{padding:12px}body.qg-pyramid .hud{padding:10px;font-size:12px}body.qg-pyramid .hud .v{font-size:13px}body.qg-pyramid .opt{padding:12px;gap:9px}body.qg-pyramid .start-stats{gap:6px}}
+</style></head>
+<body class="qg5-game qg-pyramid">
 <div class="app">
   <div class="hud">
     <div> <span class="v" id="money">100 000</span> ₸</div>
